@@ -1,0 +1,26 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "windows": {
+    "DisplayVersion": "26H2",
+    "CurrentBuild": "26300",
+    "UBR": 9974,
+    "EditionID": "Professional"
+  },
+  "network": "HTTP over loopback, per-slot source pacing, direct host/UDP WebRTC, one Windows PC",
+  "runs": [
+    {
+      "mode": "wrong-reference",
+      "size": 12583032,
+      "browsers": {
+        "A": {
+          "browser": "msedge",
+          "product": "Edg/158.0.4370.61"
+        }
+      },
+      "expectedSha256": "fb8a7d232b2173323df46fb0f1d015756725e9eece1a6ed471bee81715a66a0d",
+      "enteredSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "finalFileSize": 0,
+      "visibleError": "Failed · SHA-256 собранного файла fb8a7d232b2173323df46fb0f1d015756725e9eece1a6ed471bee81715a66a0d расходится с ожидаемым."
+    }
+  ]
+}

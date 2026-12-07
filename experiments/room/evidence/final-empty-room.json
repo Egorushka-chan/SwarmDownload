@@ -1,0 +1,41 @@
+{
+  "mode": "empty-room",
+  "windows": "Windows-11-10.0.26300-SP0",
+  "browsers": {
+    "A": {
+      "browser": "msedge",
+      "product": "Edg/158.0.4370.61",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    "B": {
+      "browser": "opera",
+      "product": "Chrome/158.0.8127.37",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    "C": {
+      "browser": "opera",
+      "product": "Chrome/158.0.8127.37",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    }
+  },
+  "originalDeadline": "2026-12-07T15:33:21.789239+00:00",
+  "deadlineAfterRestart": "2026-12-07T15:33:21.789239+00:00",
+  "secondsFromLeaving": 86400.049022,
+  "renewedDeadline": "2026-12-07T15:33:57.515100+00:00",
+  "secondRecordedDeadline": "2026-12-07T15:33:22.108670+00:00",
+  "backdatedDeadline": "2026-12-06T15:33:27.108670+00:00",
+  "sameProfileRejoined": true,
+  "timerClearedOnEntry": true,
+  "resumed": {
+    "retainedBlocks": [
+      0,
+      11,
+      1
+    ],
+    "newRequests": 6,
+    "independentSha256": "d34feefed42dac9c9c8e4464e75fd62fb9751cdff3bdae1ea08703b06e114d62"
+  },
+  "secondsBeforeCompressedDeadline": 14.630665,
+  "activeAfterCompressedDeadline": true,
+  "expiryMessage": "Приглашение недействительно или истекло."
+}

@@ -1,0 +1,133 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "browsers": {
+    "A": {
+      "browser": "msedge",
+      "product": "Edg/158.0.4370.61",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    "B": {
+      "browser": "msedge",
+      "product": "Edg/158.0.4370.61",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    "C": {
+      "browser": "msedge",
+      "product": "Edg/158.0.4370.61",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    }
+  },
+  "postgresReady": true,
+  "rotation": {
+    "web": {
+      "Type": "json-file",
+      "Config": {
+        "max-file": "3",
+        "max-size": "10m"
+      }
+    },
+    "postgres": {
+      "Type": "json-file",
+      "Config": {
+        "max-file": "3",
+        "max-size": "10m"
+      }
+    },
+    "coturn": {
+      "Type": "json-file",
+      "Config": {
+        "max-file": "3",
+        "max-size": "10m"
+      }
+    }
+  },
+  "localTlsValidation": "temporary test profiles accept development certificate",
+  "profileAndExportOnDifferentVolumes": true,
+  "limitBytesPerSecond": {
+    "A": 3145728,
+    "B": 2097152,
+    "C": 4194304,
+    "failure": 12582912
+  },
+  "fixtureBytes": 134217848,
+  "expectedSha256": "45d1d541ea817613fb34f56652d75492acc6c1eef16eb17dde0259968f67d3bb",
+  "savedSha256": {
+    "A": "45d1d541ea817613fb34f56652d75492acc6c1eef16eb17dde0259968f67d3bb",
+    "C": "45d1d541ea817613fb34f56652d75492acc6c1eef16eb17dde0259968f67d3bb"
+  },
+  "checkedLogMatches": {
+    "web": 0,
+    "postgres": 0,
+    "coturn": 0,
+    "source": 0
+  },
+  "probeResponses": [
+    {
+      "browser": "A",
+      "status": 206,
+      "contentRange": "bytes 0-0/134217848"
+    },
+    {
+      "browser": "A",
+      "status": 206,
+      "contentRange": "bytes 0-0/134217848"
+    },
+    {
+      "browser": "failure",
+      "status": 206,
+      "contentRange": "bytes 0-0/134217848"
+    }
+  ],
+  "roomEventCount": 12,
+  "disconnectChain": [
+    {
+      "Event": "ParticipantDisconnected",
+      "DiagnosticRoomId": "room-fc606f40ee839f88ffbf55d2cd5781a3",
+      "DiagnosticParticipantId": "participant-14994f5843229bd9fab97b6a17c439b8",
+      "Connected": 2,
+      "PreviousLeaseId": "9691d407-712c-4ee3-bb3c-1e7baca4eb92",
+      "FirstBlock": 15,
+      "EndBlockExclusive": 16,
+      "{OriginalFormat}": "{Event} in room {DiagnosticRoomId}, participant {DiagnosticParticipantId}, {Connected} remaining, lease {PreviousLeaseId}, remaining blocks [{FirstBlock}, {EndBlockExclusive})"
+    },
+    {
+      "Event": "RangeReassigned",
+      "DiagnosticRoomId": "room-fc606f40ee839f88ffbf55d2cd5781a3",
+      "FirstBlock": 15,
+      "EndBlockExclusive": 16,
+      "PreviousLeaseId": "9691d407-712c-4ee3-bb3c-1e7baca4eb92",
+      "LeaseId": "b14a08b1-366d-4f26-9cc0-2d88ef67ce7a",
+      "DiagnosticParticipantId": "participant-79705cdc3f34db591606bbe6169197a5",
+      "{OriginalFormat}": "{Event} in room {DiagnosticRoomId}: blocks [{FirstBlock}, {EndBlockExclusive}) from lease {PreviousLeaseId} to {LeaseId}, participant {DiagnosticParticipantId}"
+    },
+    {
+      "Event": "RangeContinued",
+      "DiagnosticRoomId": "room-fc606f40ee839f88ffbf55d2cd5781a3",
+      "LeaseId": "b14a08b1-366d-4f26-9cc0-2d88ef67ce7a",
+      "DiagnosticParticipantId": "participant-79705cdc3f34db591606bbe6169197a5",
+      "{OriginalFormat}": "{Event} in room {DiagnosticRoomId}, lease {LeaseId}, participant {DiagnosticParticipantId}"
+    },
+    {
+      "Event": "DownloadCompleted",
+      "DiagnosticRoomId": "room-fc606f40ee839f88ffbf55d2cd5781a3",
+      "DiagnosticParticipantId": "participant-1160c516b0884eeb9013d98389a61c67",
+      "{OriginalFormat}": "{Event} for room {DiagnosticRoomId}, participant {DiagnosticParticipantId}"
+    },
+    {
+      "Event": "DownloadCompleted",
+      "DiagnosticRoomId": "room-fc606f40ee839f88ffbf55d2cd5781a3",
+      "DiagnosticParticipantId": "participant-79705cdc3f34db591606bbe6169197a5",
+      "{OriginalFormat}": "{Event} for room {DiagnosticRoomId}, participant {DiagnosticParticipantId}"
+    }
+  ],
+  "clipboard": "SwarmDownload 1.0.0\r\nStage=saving\r\nConnection=connected\r\nError=SAVE_FAILED\r\nDiagnosticRoomId=room-39f505adcac5b2eca8f57af624d484fe\r\nDiagnosticParticipantId=participant-c1edaf33a62c3e853218635b9b022343",
+  "matchingFailure": {
+    "Event": "DownloadFailed",
+    "DiagnosticRoomId": "room-39f505adcac5b2eca8f57af624d484fe",
+    "DiagnosticParticipantId": "participant-c1edaf33a62c3e853218635b9b022343",
+    "Stage": "saving",
+    "Code": "SAVE_FAILED",
+    "{OriginalFormat}": "{Event} in room {DiagnosticRoomId}, participant {DiagnosticParticipantId}, stage {Stage}, code {Code}"
+  },
+  "failedFileBytes": 0
+}

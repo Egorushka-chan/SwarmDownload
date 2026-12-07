@@ -1,0 +1,735 @@
+{
+  "windows": "Windows-11-10.0.26300-SP0",
+  "cases": [
+    {
+      "kind": "seed",
+      "size": 25165944,
+      "expectedSha256": "3fa0a45e63498c8a4c987f9dd70a56ef3ee2b7f5a43cf843a3166da91c8b4ad5",
+      "browsers": {
+        "A": {
+          "browser": "msedge",
+          "product": "Edg/158.0.4370.61",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+        },
+        "B": {
+          "browser": "opera",
+          "product": "Chrome/158.0.8127.37",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+        },
+        "C": {
+          "browser": "opera",
+          "product": "Chrome/158.0.8127.37",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+        }
+      },
+      "http": [
+        {
+          "browser": "A",
+          "start": 0,
+          "end": 4194303,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-4194303/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571296.7059927,
+          "sent": 4194304,
+          "finished": 1796571297.394939
+        },
+        {
+          "browser": "A",
+          "start": 25165824,
+          "end": 25165943,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 25165824-25165943/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571297.4115436,
+          "sent": 120,
+          "finished": 1796571297.412122
+        },
+        {
+          "browser": "A",
+          "start": 4194304,
+          "end": 25165823,
+          "control": false,
+          "status": 206,
+          "contentRange": "bytes 4194304-25165823/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571297.4708133,
+          "sent": 20971520,
+          "finished": 1796571300.8957725
+        },
+        {
+          "browser": "B",
+          "start": 0,
+          "end": 4194303,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-4194303/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571302.7374618,
+          "sent": 4194304,
+          "finished": 1796571303.437825
+        },
+        {
+          "browser": "B",
+          "start": 25165824,
+          "end": 25165943,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 25165824-25165943/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571303.4460144,
+          "sent": 120,
+          "finished": 1796571303.4468107
+        },
+        {
+          "browser": "C",
+          "start": 0,
+          "end": 4194303,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-4194303/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571304.043338,
+          "sent": 4194304,
+          "finished": 1796571304.7291093
+        },
+        {
+          "browser": "C",
+          "start": 25165824,
+          "end": 25165943,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 25165824-25165943/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571304.7375088,
+          "sent": 120,
+          "finished": 1796571304.738525
+        }
+      ],
+      "browserHttp": [
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 0-4194303/25165944"
+        },
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 25165824-25165943/25165944"
+        },
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 4194304-25165823/25165944"
+        },
+        {
+          "browser": "B",
+          "status": 206,
+          "contentRange": "bytes 0-4194303/25165944"
+        },
+        {
+          "browser": "B",
+          "status": 206,
+          "contentRange": "bytes 25165824-25165943/25165944"
+        },
+        {
+          "browser": "C",
+          "status": 206,
+          "contentRange": "bytes 0-4194303/25165944"
+        },
+        {
+          "browser": "C",
+          "status": 206,
+          "contentRange": "bytes 25165824-25165943/25165944"
+        }
+      ],
+      "savedSha256": {
+        "A": "3fa0a45e63498c8a4c987f9dd70a56ef3ee2b7f5a43cf843a3166da91c8b4ad5",
+        "B": "3fa0a45e63498c8a4c987f9dd70a56ef3ee2b7f5a43cf843a3166da91c8b4ad5",
+        "C": "3fa0a45e63498c8a4c987f9dd70a56ef3ee2b7f5a43cf843a3166da91c8b4ad5"
+      },
+      "deniedOwnerKeys": [
+        "Неверный ключ владельца.",
+        "Неверный ключ владельца."
+      ],
+      "blankNameBlocked": true,
+      "keyAbsentFromInvitation": true,
+      "displayedNames": [
+        "A",
+        "Участник B",
+        "Участник C"
+      ],
+      "savedBeforeReceiptSeconds": 2.576,
+      "receipt": {
+        "index": 1,
+        "start": 4194304,
+        "end": 8388607,
+        "sha256": "db9b39f18d8a1b003cd52dfaf0f0ba3fd74f66821121e0a585b26c063f036c4e",
+        "sender": "A",
+        "route": {
+          "localCandidateType": "host",
+          "remoteCandidateType": "host",
+          "protocol": "udp",
+          "relayProtocol": null
+        }
+      },
+      "privacy": {
+        "signalRFrames": 163,
+        "personalTokensInSignalROrApplicationLog": 0
+      }
+    },
+    {
+      "kind": "short",
+      "size": 1048576,
+      "expectedSha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+      "browsers": {
+        "A": {
+          "browser": "msedge",
+          "product": "Edg/158.0.4370.61",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+        },
+        "B": {
+          "browser": "opera",
+          "product": "Chrome/158.0.8127.37",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+        },
+        "C": {
+          "browser": "opera",
+          "product": "Chrome/158.0.8127.37",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+        }
+      },
+      "http": [
+        {
+          "browser": "A",
+          "start": 0,
+          "end": 1048575,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-1048575/1048576",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571311.2924957,
+          "sent": 1048576,
+          "finished": 1796571311.4644198
+        },
+        {
+          "browser": "B",
+          "start": 0,
+          "end": 1048575,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-1048575/1048576",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571313.084357,
+          "sent": 1048576,
+          "finished": 1796571313.2566984
+        },
+        {
+          "browser": "C",
+          "start": 0,
+          "end": 1048575,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-1048575/1048576",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571314.6157374,
+          "sent": 1048576,
+          "finished": 1796571314.7868319
+        }
+      ],
+      "browserHttp": [
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 0-1048575/1048576"
+        },
+        {
+          "browser": "B",
+          "status": 206,
+          "contentRange": "bytes 0-1048575/1048576"
+        },
+        {
+          "browser": "C",
+          "status": 206,
+          "contentRange": "bytes 0-1048575/1048576"
+        }
+      ],
+      "savedSha256": {
+        "A": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+        "B": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+        "C": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83"
+      },
+      "privacy": {
+        "signalRFrames": 101,
+        "personalTokensInSignalROrApplicationLog": 0
+      }
+    },
+    {
+      "kind": "exact",
+      "size": 4194304,
+      "expectedSha256": "2b07811057df887086f06a67edc6ebf911de8b6741156e7a2eb1416a4b8b1b2e",
+      "browsers": {
+        "A": {
+          "browser": "msedge",
+          "product": "Edg/158.0.4370.61",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+        },
+        "B": {
+          "browser": "opera",
+          "product": "Chrome/158.0.8127.37",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+        },
+        "C": {
+          "browser": "opera",
+          "product": "Chrome/158.0.8127.37",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+        }
+      },
+      "http": [
+        {
+          "browser": "A",
+          "start": 0,
+          "end": 4194303,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-4194303/4194304",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571317.5782506,
+          "sent": 4194304,
+          "finished": 1796571318.2636182
+        },
+        {
+          "browser": "B",
+          "start": 0,
+          "end": 4194303,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-4194303/4194304",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571320.3615913,
+          "sent": 4194304,
+          "finished": 1796571321.0489829
+        },
+        {
+          "browser": "C",
+          "start": 0,
+          "end": 4194303,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-4194303/4194304",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571321.7632782,
+          "sent": 4194304,
+          "finished": 1796571322.4500513
+        }
+      ],
+      "browserHttp": [
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 0-4194303/4194304"
+        },
+        {
+          "browser": "B",
+          "status": 206,
+          "contentRange": "bytes 0-4194303/4194304"
+        },
+        {
+          "browser": "C",
+          "status": 206,
+          "contentRange": "bytes 0-4194303/4194304"
+        }
+      ],
+      "savedSha256": {
+        "A": "2b07811057df887086f06a67edc6ebf911de8b6741156e7a2eb1416a4b8b1b2e",
+        "B": "2b07811057df887086f06a67edc6ebf911de8b6741156e7a2eb1416a4b8b1b2e",
+        "C": "2b07811057df887086f06a67edc6ebf911de8b6741156e7a2eb1416a4b8b1b2e"
+      },
+      "privacy": {
+        "signalRFrames": 96,
+        "personalTokensInSignalROrApplicationLog": 0
+      }
+    },
+    {
+      "kind": "mismatch",
+      "size": 25165944,
+      "expectedSha256": "3fa0a45e63498c8a4c987f9dd70a56ef3ee2b7f5a43cf843a3166da91c8b4ad5",
+      "browsers": {
+        "A": {
+          "browser": "msedge",
+          "product": "Edg/158.0.4370.61",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+        },
+        "B": {
+          "browser": "opera",
+          "product": "Chrome/158.0.8127.37",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+        },
+        "C": {
+          "browser": "opera",
+          "product": "Chrome/158.0.8127.37",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+        }
+      },
+      "http": [
+        {
+          "browser": "A",
+          "start": 0,
+          "end": 4194303,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-4194303/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571325.7720065,
+          "sent": 4194304,
+          "finished": 1796571326.4581957
+        },
+        {
+          "browser": "A",
+          "start": 8388608,
+          "end": 12582911,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 8388608-12582911/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571326.468311,
+          "sent": 4194304,
+          "finished": 1796571327.1564386
+        },
+        {
+          "browser": "A",
+          "start": 4194304,
+          "end": 8388607,
+          "control": false,
+          "status": 206,
+          "contentRange": "bytes 4194304-8388607/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571327.204333,
+          "sent": 4194304,
+          "finished": 1796571327.8927763
+        },
+        {
+          "browser": "A",
+          "start": 12582912,
+          "end": 25165943,
+          "control": false,
+          "status": 206,
+          "contentRange": "bytes 12582912-25165943/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571327.907777,
+          "sent": 12583032,
+          "finished": 1796571329.9648814
+        },
+        {
+          "browser": "B",
+          "start": 0,
+          "end": 4194303,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-4194303/25165945",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571332.5653727,
+          "sent": 4194304,
+          "finished": 1796571333.2726898,
+          "source": "different-length"
+        },
+        {
+          "browser": "C",
+          "start": 0,
+          "end": 4194303,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-4194303/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571333.8078082,
+          "sent": 4194304,
+          "finished": 1796571334.4914682,
+          "source": "changed-control"
+        },
+        {
+          "browser": "C",
+          "start": 8388608,
+          "end": 12582911,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 8388608-12582911/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571334.4994917,
+          "sent": 4194304,
+          "finished": 1796571335.1816897,
+          "source": "changed-control"
+        }
+      ],
+      "browserHttp": [
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 0-4194303/25165944"
+        },
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 8388608-12582911/25165944"
+        },
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 4194304-8388607/25165944"
+        },
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 12582912-25165943/25165944"
+        }
+      ],
+      "errors": {
+        "B": {
+          "message": "Failed · Размер или SHA-256 первого блока не совпадает.",
+          "outputBytes": 0
+        },
+        "C": {
+          "message": "Failed · SHA-256 контрольного блока не совпадает.",
+          "outputBytes": 0
+        }
+      },
+      "privacy": {
+        "signalRFrames": 88,
+        "personalTokensInSignalROrApplicationLog": 0
+      }
+    },
+    {
+      "kind": "wrong-reference",
+      "size": 25165944,
+      "expectedSha256": "3fa0a45e63498c8a4c987f9dd70a56ef3ee2b7f5a43cf843a3166da91c8b4ad5",
+      "browsers": {
+        "A": {
+          "browser": "msedge",
+          "product": "Edg/158.0.4370.61",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+        },
+        "B": {
+          "browser": "opera",
+          "product": "Chrome/158.0.8127.37",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+        },
+        "C": {
+          "browser": "opera",
+          "product": "Chrome/158.0.8127.37",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+        }
+      },
+      "http": [
+        {
+          "browser": "A",
+          "start": 0,
+          "end": 4194303,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-4194303/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571339.2222261,
+          "sent": 4194304,
+          "finished": 1796571339.9078026
+        },
+        {
+          "browser": "A",
+          "start": 20971520,
+          "end": 25165823,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 20971520-25165823/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571339.9324305,
+          "sent": 4194304,
+          "finished": 1796571340.6221652
+        },
+        {
+          "browser": "A",
+          "start": 4194304,
+          "end": 20971519,
+          "control": false,
+          "status": 206,
+          "contentRange": "bytes 4194304-20971519/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571340.6730058,
+          "sent": 16777216,
+          "finished": 1796571343.592995
+        },
+        {
+          "browser": "B",
+          "start": 0,
+          "end": 4194303,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-4194303/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571342.626201,
+          "sent": 4194304,
+          "finished": 1796571343.315777
+        },
+        {
+          "browser": "B",
+          "start": 20971520,
+          "end": 25165823,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 20971520-25165823/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571343.323131,
+          "sent": 4194304,
+          "finished": 1796571344.0198457
+        },
+        {
+          "browser": "A",
+          "start": 25165824,
+          "end": 25165943,
+          "control": false,
+          "status": 206,
+          "contentRange": "bytes 25165824-25165943/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571343.6119895,
+          "sent": 120,
+          "finished": 1796571343.612952
+        },
+        {
+          "browser": "C",
+          "start": 0,
+          "end": 4194303,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-4194303/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571343.9072819,
+          "sent": 4194304,
+          "finished": 1796571344.5912569
+        },
+        {
+          "browser": "B",
+          "start": 4194304,
+          "end": 20971519,
+          "control": false,
+          "status": 206,
+          "contentRange": "bytes 4194304-20971519/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571344.050801,
+          "sent": 16777216,
+          "finished": 1796571346.78822
+        },
+        {
+          "browser": "C",
+          "start": 20971520,
+          "end": 25165823,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 20971520-25165823/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571344.5995378,
+          "sent": 4194304,
+          "finished": 1796571345.2856948
+        },
+        {
+          "browser": "C",
+          "start": 25165824,
+          "end": 25165943,
+          "control": false,
+          "status": 206,
+          "contentRange": "bytes 25165824-25165943/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571345.3169,
+          "sent": 120,
+          "finished": 1796571345.3179991
+        },
+        {
+          "browser": "C",
+          "start": 8388608,
+          "end": 20971519,
+          "control": false,
+          "status": 206,
+          "contentRange": "bytes 8388608-20971519/25165944",
+          "limitBytesPerSecond": 6291456,
+          "started": 1796571347.102119,
+          "sent": 12582912,
+          "finished": 1796571349.1639924
+        }
+      ],
+      "browserHttp": [
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 0-4194303/25165944"
+        },
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 20971520-25165823/25165944"
+        },
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 4194304-20971519/25165944"
+        },
+        {
+          "browser": "B",
+          "status": 206,
+          "contentRange": "bytes 0-4194303/25165944"
+        },
+        {
+          "browser": "B",
+          "status": 206,
+          "contentRange": "bytes 20971520-25165823/25165944"
+        },
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 25165824-25165943/25165944"
+        },
+        {
+          "browser": "C",
+          "status": 206,
+          "contentRange": "bytes 0-4194303/25165944"
+        },
+        {
+          "browser": "B",
+          "status": 206,
+          "contentRange": "bytes 4194304-20971519/25165944"
+        },
+        {
+          "browser": "C",
+          "status": 206,
+          "contentRange": "bytes 20971520-25165823/25165944"
+        },
+        {
+          "browser": "C",
+          "status": 206,
+          "contentRange": "bytes 25165824-25165943/25165944"
+        },
+        {
+          "browser": "C",
+          "status": 206,
+          "contentRange": "bytes 8388608-20971519/25165944"
+        }
+      ],
+      "errors": {
+        "A": {
+          "message": "Failed · SHA-256 собранного файла 3fa0a45e63498c8a4c987f9dd70a56ef3ee2b7f5a43cf843a3166da91c8b4ad5 расходится с ожидаемым.",
+          "outputBytes": 0
+        },
+        "B": {
+          "message": "Failed · SHA-256 собранного файла 3fa0a45e63498c8a4c987f9dd70a56ef3ee2b7f5a43cf843a3166da91c8b4ad5 расходится с ожидаемым.",
+          "outputBytes": 0
+        },
+        "C": {
+          "message": "Failed · SHA-256 собранного файла 3fa0a45e63498c8a4c987f9dd70a56ef3ee2b7f5a43cf843a3166da91c8b4ad5 расходится с ожидаемым.",
+          "outputBytes": 0
+        }
+      },
+      "privacy": {
+        "signalRFrames": 178,
+        "personalTokensInSignalROrApplicationLog": 0
+      }
+    }
+  ],
+  "complete": true
+}

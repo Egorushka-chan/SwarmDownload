@@ -1,0 +1,91 @@
+{
+  "mode": "relay",
+  "os": "Windows-11-10.0.26300-SP0",
+  "browsers": {
+    "A": {
+      "browser": "msedge",
+      "product": "Edg/158.0.4370.61"
+    },
+    "B": {
+      "browser": "chrome",
+      "product": "Chrome/158.0.8127.108"
+    }
+  },
+  "postgresReady": true,
+  "ownerKeyRejected": true,
+  "joinedByInvitation": true,
+  "visibleToEachOther": true,
+  "size": 12582912,
+  "blockSize": 4194304,
+  "expectedSha256": "3bc869c2e9c7e3e9058ecac297e9a593e3374c87181cccef8be1ee844c527170",
+  "savedSha256": {
+    "A": "3bc869c2e9c7e3e9058ecac297e9a593e3374c87181cccef8be1ee844c527170",
+    "B": "3bc869c2e9c7e3e9058ecac297e9a593e3374c87181cccef8be1ee844c527170"
+  },
+  "http": [
+    {
+      "browser": "A",
+      "start": 0,
+      "end": 4194303,
+      "status": 206,
+      "contentRange": "bytes 0-4194303/12582912"
+    },
+    {
+      "browser": "A",
+      "start": 8388608,
+      "end": 12582911,
+      "status": 206,
+      "contentRange": "bytes 8388608-12582911/12582912"
+    },
+    {
+      "browser": "B",
+      "start": 0,
+      "end": 4194303,
+      "status": 206,
+      "contentRange": "bytes 0-4194303/12582912"
+    },
+    {
+      "browser": "B",
+      "start": 8388608,
+      "end": 12582911,
+      "status": 206,
+      "contentRange": "bytes 8388608-12582911/12582912"
+    },
+    {
+      "browser": "A",
+      "start": 4194304,
+      "end": 8388607,
+      "status": 206,
+      "contentRange": "bytes 4194304-8388607/12582912"
+    }
+  ],
+  "selectedRoutes": {
+    "A": {
+      "localCandidateType": "relay",
+      "remoteCandidateType": "relay",
+      "protocol": "udp",
+      "relayProtocol": "tcp"
+    },
+    "B": {
+      "localCandidateType": "relay",
+      "remoteCandidateType": "relay",
+      "protocol": "udp",
+      "relayProtocol": "tcp"
+    }
+  },
+  "browserBReceipt": {
+    "index": 1,
+    "start": 4194304,
+    "end": 8388607,
+    "sha256": "edfff89b8baf0bd600ca2f07c29112fe1363a26bc06c6e802fcbf4f5fbf6a55a",
+    "source": "P2P",
+    "committedInOpfs": true,
+    "selectedRoute": {
+      "localCandidateType": "relay",
+      "remoteCandidateType": "relay",
+      "protocol": "udp",
+      "relayProtocol": "tcp"
+    }
+  },
+  "browserBRequestedTransferredRange": false
+}

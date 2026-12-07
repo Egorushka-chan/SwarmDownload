@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Прототип подготовки загрузки</title>
+<h1>Прототип подготовки загрузки</h1>
+<p>Демонстрационные данные. Прототип не обращается к источнику и дискам.</p>
+<label>Прямая ссылка <input type="url" id="source"></label>
+<button id="choose">Выбрать файл…</button>
+<button id="estimate" disabled>Проверить место</button>
+<button id="start" disabled>Начать загрузку</button>
+<p id="space" role="status"></p>
+<button id="copy">Скопировать диагностику</button>
+<pre id="diagnostics" hidden></pre>
+<script>
+  const source = document.querySelector("#source");
+  const choose = document.querySelector("#choose");
+  const estimate = document.querySelector("#estimate");
+  const start = document.querySelector("#start");
+  const space = document.querySelector("#space");
+  const diagnostics = document.querySelector("#diagnostics");
+  let phase = "ready";
+  function invalidate() {
+    estimate.disabled = choose.textContent !== "archive.zip" || !source.value || !source.validity.valid;
+    start.disabled = true;
+    space.textContent = "";
+    phase = "ready";
+  }
+  source.oninput = invalidate;
+  choose.onclick = () => { choose.textContent = "archive.zip"; invalidate(); };
+  estimate.onclick = () => {
+    space.textContent = "OPFS: нужно около 2 ГиБ, по квоте доступен 1 ГиБ. Проверьте место в профиле. Итоговый файл: 2 ГиБ. Проверьте место на выбранном диске.";
+    start.disabled = false;
+  };
+  start.onclick = () => { phase = "downloading"; start.disabled = true; };
+  document.querySelector("#copy").onclick = async () => {
+    diagnostics.textContent = `SwarmDownload 1.0.0\nStage=${phase}\nConnection=connected\nError=none`;
+    diagnostics.hidden = false;
+    await navigator.clipboard?.writeText(diagnostics.textContent);
+  };
+</script>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>Стенд хранения SwarmDownload</title>
+<h1>Эксперимент с хранением блоков</h1>
+<p>Для нового прогона выберите пустой файл. При сообщении о половине блока закройте вкладку, откройте этот же адрес и нажмите «Продолжить».</p>
+<button id="start">Выбрать файл и начать</button>
+<button id="resume">Продолжить</button>
+<pre id="status" role="status">Готов к запуску</pre>
+<script type="module">
+const params = new URLSearchParams(location.search);
+const mode = params.get("mode");
+const batch = Number(params.get("batch"));
+const valid = ["direct", "opfs"].includes(mode) && Number.isSafeInteger(batch) && batch > 0;
+const key = mode + "-" + batch;
+const start = document.querySelector("#start");
+const resume = document.querySelector("#resume");
+const db = await new Promise((resolve, reject) => {
+  const req = indexedDB.open("storage-experiment-v1", 1);
+  req.onupgradeneeded = () => req.result.createObjectStore("outputs");
+  req.onsuccess = () => resolve(req.result);
+  req.onerror = () => reject(req.error);
+});
+const saved = await new Promise((resolve, reject) => {
+  const req = db.transaction("outputs").objectStore("outputs").get(key);
+  req.onsuccess = () => resolve(req.result);
+  req.onerror = () => reject(req.error);
+});
+start.disabled = !valid || !!saved;
+resume.disabled = !valid || !saved;
+if (!valid) statusText("Укажите mode=opfs или direct и batch (число блоков).");
+function statusText(message) { document.querySelector("#status").textContent = message; }
+async function run(continuing) {
+  start.disabled = resume.disabled = true;
+  try {
+    const handle = continuing ? saved : await showSaveFilePicker({suggestedName: key + ".bin"});
+    if (continuing && await handle.requestPermission({mode:"readwrite"}) !== "granted")
+      throw Error("Требуется доступ к выбранному файлу");
+    if (!continuing) {
+      if ((await handle.getFile()).size) throw Error("Выберите пустой файл");
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction("outputs", "readwrite");
+        tx.objectStore("outputs").add(handle, key);
+        tx.oncomplete = resolve;
+        tx.onabort = () => reject(tx.error);
+      });
+    }
+    const worker = new Worker("worker.js");
+    worker.onmessage = event => statusText(event.data);
+    worker.onerror = event => statusText(event.message);
+    worker.postMessage({mode, batch, key, handle, continuing});
+  } catch (error) { statusText(String(error)); }
+}
+start.onclick = () => run(false);
+resume.onclick = () => run(true);
+</script></html>

@@ -1,0 +1,14 @@
+{
+  "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "mode": "direct",
+  "before": "Закройте вкладку. Записана половина блока 80. Подтверждены 0, 37, 74, 111, 148, 185, 222, 259, 296, 333, 370, 407, 444, 481, 6, 43. Секунд: 7.787",
+  "after": "Файл сохранён. Секунд со входа: 227.680. Проверьте SHA-256 в выбранном каталоге.",
+  "sha256": "85431041f13b3167716ccea69903346b00864ee0e77d01337d0cef52f213dc12",
+  "size": 2147483648,
+  "verifySeconds": 1.1553069000001415,
+  "rangeCount": 513,
+  "repeated": 80,
+  "peakWorkingSet": 1041043456,
+  "peakVolumeDelta": 4308033536,
+  "maxSampleInterval": 0.38768919999711215
+}

@@ -1,0 +1,78 @@
+name: swarmdownload
+x-logging: &bounded-logs
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  web:
+    build: .
+    logging: *bounded-logs
+    ports:
+      - "${WEB_BIND_IP:-127.0.0.1}:50799:8080"
+      - "${WEB_BIND_IP:-127.0.0.1}:50800:8443"
+    environment:
+      ASPNETCORE_HTTP_PORTS: 8080
+      ASPNETCORE_HTTPS_PORTS: 8443
+      ASPNETCORE_Kestrel__Certificates__Default__Path: /certs/web.pfx
+      ASPNETCORE_Kestrel__Certificates__Default__Password: ${TLS_PASSWORD:?set TLS_PASSWORD}
+      ConnectionStrings__Postgres: Host=postgres;Database=swarmdownload;Username=swarmdownload;Timeout=5
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      Rooms__OwnerKey: ${ROOM_OWNER_KEY:?set ROOM_OWNER_KEY}
+      Turn__Secret: ${TURN_SECRET:?set TURN_SECRET}
+      Turn__Urls: ${TURN_URLS:?set TURN_URLS}
+      Turn__RelayOnly: ${TURN_RELAY_ONLY:-false}
+    volumes:
+      - type: bind
+        source: ${TLS_PFX_PATH:-./secrets/web.pfx}
+        target: /certs/web.pfx
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17-alpine
+    logging: *bounded-logs
+    environment:
+      POSTGRES_DB: swarmdownload
+      POSTGRES_USER: swarmdownload
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "swarmdownload", "-d", "swarmdownload"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  coturn:
+    image: coturn/coturn:4.19.1
+    logging: *bounded-logs
+    entrypoint: ["turnserver"]
+    command:
+      - --no-tls
+      - --no-cli
+      - --no-multicast-peers
+      - --use-auth-secret
+      - --static-auth-secret=${TURN_SECRET:?set TURN_SECRET}
+      - --realm=${TURN_REALM:?set TURN_REALM}
+      - --external-ip=${TURN_PUBLIC_IP:?set TURN_PUBLIC_IP}
+      - --listening-port=3478
+      - --min-port=42000
+      - --max-port=42009
+      - --log-file=stdout
+      - --denied-peer-ip=10.0.0.0-10.255.255.255
+      - --denied-peer-ip=172.16.0.0-172.31.255.255
+      - --denied-peer-ip=192.168.0.0-192.168.255.255
+      - --denied-peer-ip=169.254.0.0-169.254.255.255
+    ports:
+      - "${TURN_BIND_IP:-127.0.0.1}:3478:3478/tcp"
+      - "${TURN_BIND_IP:-127.0.0.1}:3478:3478/udp"
+      - "${TURN_BIND_IP:-127.0.0.1}:42000-42009:42000-42009/udp"
+
+volumes:
+  postgres-data:

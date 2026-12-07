@@ -1,0 +1,949 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "windows": {
+    "DisplayVersion": "26H2",
+    "CurrentBuild": "26300",
+    "UBR": 9974,
+    "EditionID": "Professional"
+  },
+  "network": "HTTP over loopback, per-slot source pacing, direct host/UDP WebRTC, one Windows PC",
+  "runs": [
+    {
+      "mode": "disconnect",
+      "size": 134217848,
+      "blockSize": 4194304,
+      "expectedSha256": "45d1d541ea817613fb34f56652d75492acc6c1eef16eb17dde0259968f67d3bb",
+      "savedSha256": {
+        "A": "45d1d541ea817613fb34f56652d75492acc6c1eef16eb17dde0259968f67d3bb",
+        "C": "45d1d541ea817613fb34f56652d75492acc6c1eef16eb17dde0259968f67d3bb"
+      },
+      "browsers": {
+        "A": {
+          "browser": "msedge",
+          "product": "Edg/158.0.4370.61",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+        },
+        "B": {
+          "browser": "opera",
+          "product": "Chrome/158.0.8127.37",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+        },
+        "C": {
+          "browser": "opera",
+          "product": "Chrome/158.0.8127.37",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+        }
+      },
+      "originLimitsBytesPerSecond": {
+        "A": 3145728,
+        "B": 3670016,
+        "C": 3407872
+      },
+      "slowABytesPerSecond": null,
+      "lastCopySeconds": 29.633,
+      "totals": {
+        "totalRequests": 15,
+        "controlRequests": 6,
+        "workRequests": 9,
+        "controlBytes": 25165824,
+        "repeatedControlBytes": 16777216,
+        "workBytes": 131661944,
+        "repeatedWorkBytes": 5832704
+      },
+      "handoffs": [],
+      "recovery": [
+        {
+          "browser": "A",
+          "start": 25165824,
+          "end": 41943039,
+          "missing": 29360128
+        }
+      ],
+      "disconnectedBSeconds": 8.509,
+      "participants": {
+        "A": {
+          "timeline": {
+            "assignments": [
+              [
+                2.792,
+                2,
+                6,
+                false
+              ],
+              [
+                8.26,
+                11,
+                15,
+                false
+              ],
+              [
+                13.704,
+                6,
+                10,
+                false
+              ],
+              [
+                19.13,
+                25,
+                29,
+                false
+              ]
+            ],
+            "started": 0.0,
+            "exporting": 26.418,
+            "saved": 29.633,
+            "metrics": {
+              "http": {
+                "rate": 6645969.803539336,
+                "label": "6,34 МиБ/с",
+                "active": 2,
+                "members": {
+                  "A": {
+                    "rate": 3067975.3484316366,
+                    "label": "HTTP · 2,93 МиБ/с"
+                  },
+                  "B": {
+                    "rate": 3577994.4551076987,
+                    "label": "HTTP · 3,41 МиБ/с"
+                  },
+                  "C": {
+                    "rate": 0,
+                    "label": "HTTP · 0 МиБ/с"
+                  }
+                }
+              },
+              "eta": {
+                "seconds": 51.95554954864271,
+                "label": "До готовности копии · ≈ 52 с"
+              },
+              "peer": {
+                "rate": 524288,
+                "label": "0,5 МиБ/с"
+              }
+            }
+          },
+          "receipts": [
+            {
+              "index": 10,
+              "start": 41943040,
+              "end": 46137343,
+              "sha256": "c5c84f3515d7d6b6070a4cfef3a24566bb52e3c6ac602173875417f9ddbb838e",
+              "sender": "C",
+              "received": 16.299,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 15,
+              "start": 62914560,
+              "end": 67108863,
+              "sha256": "7c82205af2d7083e9755737720df3515e69d80b8cb2e40e58e52a930dd0cbc0d",
+              "sender": "C",
+              "received": 10.316,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 16,
+              "start": 67108864,
+              "end": 71303167,
+              "sha256": "d7922f6d8cf0a3776c0b6e5d5cea6165bbad4eb7ecb94f86390a5616d634fa07",
+              "sender": "C",
+              "received": 11.537,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 17,
+              "start": 71303168,
+              "end": 75497471,
+              "sha256": "27a7210fad2129564c82ee9fb715f1b78522bb3ed50593182f16ac742e9c0ec7",
+              "sender": "C",
+              "received": 12.515,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 18,
+              "start": 75497472,
+              "end": 79691775,
+              "sha256": "dda1de9b3306c152d121226e1e5a0b70f36e7ed537f71c048cb8072dc56b03d8",
+              "sender": "C",
+              "received": 13.773,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 19,
+              "start": 79691776,
+              "end": 83886079,
+              "sha256": "f2ee8ba1dad6a829d012eb0d1b998f0d2144be915041bc9bd59c83cdeca4ee01",
+              "sender": "C",
+              "received": 15.029,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 20,
+              "start": 83886080,
+              "end": 88080383,
+              "sha256": "7a922616f79693d30210bb64a63ec330e6942883d71856c5ec14a8f2bab84d96",
+              "sender": "C",
+              "received": 17.552,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 21,
+              "start": 88080384,
+              "end": 92274687,
+              "sha256": "3fb23d9e59c725da790410774448177bbeb1e5b0efb85ac37ffc981008bf2906",
+              "sender": "C",
+              "received": 18.811,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 22,
+              "start": 92274688,
+              "end": 96468991,
+              "sha256": "abe068e08a5c26f300ebc9d83deb6076d74a4e036cc427c4dc52db9c2d49b842",
+              "sender": "C",
+              "received": 20.059,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 23,
+              "start": 96468992,
+              "end": 100663295,
+              "sha256": "fedd73c6bbbc4981b2f5cb0b1367b381af86ff746a48c0e4d40563a346d05195",
+              "sender": "C",
+              "received": 21.341,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 24,
+              "start": 100663296,
+              "end": 104857599,
+              "sha256": "251c2396125d3a0e9d5e16c52f65751833ebce4a41bd3ce6fd29f7f452886d39",
+              "sender": "C",
+              "received": 22.689,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 29,
+              "start": 121634816,
+              "end": 125829119,
+              "sha256": "9fa4ecfeb16fec833d02f33c163048b30143a8cf32b53c6dfef15b154da9dff9",
+              "sender": "C",
+              "received": 24.042,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 30,
+              "start": 125829120,
+              "end": 130023423,
+              "sha256": "09ab952092521f602e688602214975909626ce73a061908c77379312b3291143",
+              "sender": "C",
+              "received": 25.393,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 31,
+              "start": 130023424,
+              "end": 134217727,
+              "sha256": "2e484219339d5bcf85439bdc02039ec900fbee493f5ef117b9e79a8fc6b22c30",
+              "sender": "C",
+              "received": 26.378,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 32,
+              "start": 134217728,
+              "end": 134217847,
+              "sha256": "212981cf067b8b3ff25f7e288852276709940e0477e25d9643db01710c19a8b9",
+              "sender": "C",
+              "received": 26.418,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            }
+          ],
+          "routes": {
+            "C": {
+              "localCandidateType": "host",
+              "remoteCandidateType": "host",
+              "protocol": "udp",
+              "relayProtocol": null,
+              "label": "Напрямую"
+            }
+          },
+          "httpBlocks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14,
+            25,
+            26,
+            27,
+            28
+          ],
+          "joinedSeconds": -0.638
+        },
+        "C": {
+          "timeline": {
+            "assignments": [
+              [
+                8.318,
+                15,
+                20,
+                false
+              ],
+              [
+                14.602,
+                10,
+                11,
+                false
+              ],
+              [
+                15.872,
+                20,
+                25,
+                false
+              ],
+              [
+                22.145,
+                29,
+                33,
+                false
+              ]
+            ],
+            "started": 5.747,
+            "exporting": 25.939,
+            "saved": 29.22,
+            "metrics": {
+              "http": {
+                "rate": 6645969.803539336,
+                "label": "6,34 МиБ/с",
+                "active": 2,
+                "members": {
+                  "A": {
+                    "rate": 3067975.3484316366,
+                    "label": "HTTP · 2,93 МиБ/с"
+                  },
+                  "B": {
+                    "rate": 3577994.4551076987,
+                    "label": "HTTP · 3,41 МиБ/с"
+                  },
+                  "C": {
+                    "rate": 0,
+                    "label": "HTTP · 0 МиБ/с"
+                  }
+                }
+              },
+              "eta": {
+                "seconds": 40.533792951107024,
+                "label": "До готовности копии · ≈ 41 с"
+              },
+              "peer": {
+                "rate": 2096523.0430874643,
+                "label": "2 МиБ/с"
+              }
+            }
+          },
+          "receipts": [
+            {
+              "index": 2,
+              "start": 8388608,
+              "end": 12582911,
+              "sha256": "95c2e0e5d8925537b63347308768285414e5bd38a5f624184d8801246f13b24c",
+              "sender": "A",
+              "received": 8.991,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 3,
+              "start": 12582912,
+              "end": 16777215,
+              "sha256": "6a8b94e0ec64a6b54c6188c8c1cebb7f033d410d48090ffce9e094fe6fa1ed21",
+              "sender": "A",
+              "received": 9.413,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 4,
+              "start": 16777216,
+              "end": 20971519,
+              "sha256": "43eb510a33ec7d637217b92d6f1c863c73001cf5f123724405e3fa3655c9027a",
+              "sender": "A",
+              "received": 9.843,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 5,
+              "start": 20971520,
+              "end": 25165823,
+              "sha256": "770a1b14f25711a0a20a62aff2da0b93f8efbd1440451936ccc472f3f29e2cca",
+              "sender": "A",
+              "received": 10.671,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 6,
+              "start": 25165824,
+              "end": 29360127,
+              "sha256": "f689d494a6b6e663d42c20d27ef46da016c5cbac24204dd9be9ef41f97ebaf8b",
+              "sender": "A",
+              "received": 15.497,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 7,
+              "start": 29360128,
+              "end": 33554431,
+              "sha256": "4c8172120c8ab583112a1e86e66d5724926a111178e470342924c1381ef3f636",
+              "sender": "A",
+              "received": 16.85,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 8,
+              "start": 33554432,
+              "end": 37748735,
+              "sha256": "69196cac838b822b20f0b9c3dda5443bad99d758ff2aff4a1378e49dc21f79d4",
+              "sender": "A",
+              "received": 18.204,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 9,
+              "start": 37748736,
+              "end": 41943039,
+              "sha256": "92f0acda8872f313ab4297483381f7aee4150b0a8de200752cdda570e316db78",
+              "sender": "A",
+              "received": 19.555,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 11,
+              "start": 46137344,
+              "end": 50331647,
+              "sha256": "dc455136b63403a058388db3b4368e32a25b4180ac5e0c8101acfd6e8bc36f78",
+              "sender": "A",
+              "received": 11.115,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 12,
+              "start": 50331648,
+              "end": 54525951,
+              "sha256": "2b1dfed635f4b7cf78d4ec828be405a4030c9ae1bf7871d82eb4ae4ca4faf6f0",
+              "sender": "A",
+              "received": 11.96,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 13,
+              "start": 54525952,
+              "end": 58720255,
+              "sha256": "e36b93d8835866eeec898410913732cb97228e3a26caeae1ffc6d413b351e289",
+              "sender": "A",
+              "received": 12.94,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 14,
+              "start": 58720256,
+              "end": 62914559,
+              "sha256": "593c0224a75356fe90daed454b7a854d99cb812b28bd7db9bc807437ca4b643a",
+              "sender": "A",
+              "received": 14.196,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 25,
+              "start": 104857600,
+              "end": 109051903,
+              "sha256": "e8de825e13188aab65bda93e5926da81114127214f154c1e4d15319b9e8093dd",
+              "sender": "A",
+              "received": 20.924,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 26,
+              "start": 109051904,
+              "end": 113246207,
+              "sha256": "0f1d81f96ad8d7fd908306087d435f0176f32c24fd130851f70cb54053c0e08d",
+              "sender": "A",
+              "received": 22.273,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 27,
+              "start": 113246208,
+              "end": 117440511,
+              "sha256": "23acf39452a252fc0557a2d8fb776c8fd0c16faa02109c7fab60e1b873437063",
+              "sender": "A",
+              "received": 23.641,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            },
+            {
+              "index": 28,
+              "start": 117440512,
+              "end": 121634815,
+              "sha256": "fb2ae8c160e64e46ea7b1d4b24dc422d0a7e1842dfddf778962b9fde0ab9c317",
+              "sender": "A",
+              "received": 25.041,
+              "route": {
+                "localCandidateType": "host",
+                "remoteCandidateType": "host",
+                "protocol": "udp",
+                "relayProtocol": null
+              }
+            }
+          ],
+          "routes": {
+            "A": {
+              "localCandidateType": "host",
+              "remoteCandidateType": "host",
+              "protocol": "udp",
+              "relayProtocol": null,
+              "label": "Напрямую"
+            }
+          },
+          "httpBlocks": [
+            0,
+            1,
+            10,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            29,
+            30,
+            31,
+            32
+          ],
+          "joinedSeconds": 5.046
+        }
+      },
+      "http": [
+        {
+          "browser": "A",
+          "start": 0,
+          "end": 4194303,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-4194303/134217848",
+          "limitBytesPerSecond": 3145728,
+          "started": 0.003,
+          "sent": 4194304,
+          "finished": 1.358
+        },
+        {
+          "browser": "A",
+          "start": 4194304,
+          "end": 8388607,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 4194304-8388607/134217848",
+          "limitBytesPerSecond": 3145728,
+          "started": 1.375,
+          "sent": 4194304,
+          "finished": 2.731
+        },
+        {
+          "browser": "A",
+          "start": 8388608,
+          "end": 25165823,
+          "control": false,
+          "status": 206,
+          "contentRange": "bytes 8388608-25165823/134217848",
+          "limitBytesPerSecond": 3145728,
+          "started": 2.794,
+          "sent": 16777216,
+          "finished": 8.241
+        },
+        {
+          "browser": "B",
+          "start": 0,
+          "end": 4194303,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-4194303/134217848",
+          "limitBytesPerSecond": 3670016,
+          "started": 4.384,
+          "sent": 4194304,
+          "finished": 5.552
+        },
+        {
+          "browser": "B",
+          "start": 4194304,
+          "end": 8388607,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 4194304-8388607/134217848",
+          "limitBytesPerSecond": 3670016,
+          "started": 5.561,
+          "sent": 4194304,
+          "finished": 6.722
+        },
+        {
+          "browser": "C",
+          "start": 0,
+          "end": 4194303,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 0-4194303/134217848",
+          "limitBytesPerSecond": 3407872,
+          "started": 5.774,
+          "sent": 4194304,
+          "finished": 7.024
+        },
+        {
+          "browser": "B",
+          "start": 25165824,
+          "end": 46137343,
+          "control": false,
+          "status": 206,
+          "contentRange": "bytes 25165824-46137343/134217848",
+          "limitBytesPerSecond": 3670016,
+          "started": 6.747,
+          "sent": 5832704,
+          "finished": 8.383
+        },
+        {
+          "browser": "C",
+          "start": 4194304,
+          "end": 8388607,
+          "control": true,
+          "status": 206,
+          "contentRange": "bytes 4194304-8388607/134217848",
+          "limitBytesPerSecond": 3407872,
+          "started": 7.032,
+          "sent": 4194304,
+          "finished": 8.286
+        },
+        {
+          "browser": "A",
+          "start": 46137344,
+          "end": 62914559,
+          "control": false,
+          "status": 206,
+          "contentRange": "bytes 46137344-62914559/134217848",
+          "limitBytesPerSecond": 3145728,
+          "started": 8.26,
+          "sent": 16777216,
+          "finished": 13.685
+        },
+        {
+          "browser": "C",
+          "start": 62914560,
+          "end": 83886079,
+          "control": false,
+          "status": 206,
+          "contentRange": "bytes 62914560-83886079/134217848",
+          "limitBytesPerSecond": 3407872,
+          "started": 8.32,
+          "sent": 20971520,
+          "finished": 14.589
+        },
+        {
+          "browser": "A",
+          "start": 25165824,
+          "end": 41943039,
+          "control": false,
+          "status": 206,
+          "contentRange": "bytes 25165824-41943039/134217848",
+          "limitBytesPerSecond": 3145728,
+          "started": 13.704,
+          "sent": 16777216,
+          "finished": 19.113
+        },
+        {
+          "browser": "C",
+          "start": 41943040,
+          "end": 46137343,
+          "control": false,
+          "status": 206,
+          "contentRange": "bytes 41943040-46137343/134217848",
+          "limitBytesPerSecond": 3407872,
+          "started": 14.603,
+          "sent": 4194304,
+          "finished": 15.858
+        },
+        {
+          "browser": "C",
+          "start": 83886080,
+          "end": 104857599,
+          "control": false,
+          "status": 206,
+          "contentRange": "bytes 83886080-104857599/134217848",
+          "limitBytesPerSecond": 3407872,
+          "started": 15.873,
+          "sent": 20971520,
+          "finished": 22.133
+        },
+        {
+          "browser": "A",
+          "start": 104857600,
+          "end": 121634815,
+          "control": false,
+          "status": 206,
+          "contentRange": "bytes 104857600-121634815/134217848",
+          "limitBytesPerSecond": 3145728,
+          "started": 19.131,
+          "sent": 16777216,
+          "finished": 24.539
+        },
+        {
+          "browser": "C",
+          "start": 121634816,
+          "end": 134217847,
+          "control": false,
+          "status": 206,
+          "contentRange": "bytes 121634816-134217847/134217848",
+          "limitBytesPerSecond": 3407872,
+          "started": 22.146,
+          "sent": 12583032,
+          "finished": 25.908
+        }
+      ],
+      "browserHttp": [
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 0-4194303/134217848"
+        },
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 4194304-8388607/134217848"
+        },
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 8388608-25165823/134217848"
+        },
+        {
+          "browser": "B",
+          "status": 206,
+          "contentRange": "bytes 0-4194303/134217848"
+        },
+        {
+          "browser": "B",
+          "status": 206,
+          "contentRange": "bytes 4194304-8388607/134217848"
+        },
+        {
+          "browser": "C",
+          "status": 206,
+          "contentRange": "bytes 0-4194303/134217848"
+        },
+        {
+          "browser": "B",
+          "status": 206,
+          "contentRange": "bytes 25165824-46137343/134217848"
+        },
+        {
+          "browser": "C",
+          "status": 206,
+          "contentRange": "bytes 4194304-8388607/134217848"
+        },
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 46137344-62914559/134217848"
+        },
+        {
+          "browser": "C",
+          "status": 206,
+          "contentRange": "bytes 62914560-83886079/134217848"
+        },
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 25165824-41943039/134217848"
+        },
+        {
+          "browser": "C",
+          "status": 206,
+          "contentRange": "bytes 41943040-46137343/134217848"
+        },
+        {
+          "browser": "C",
+          "status": 206,
+          "contentRange": "bytes 83886080-104857599/134217848"
+        },
+        {
+          "browser": "A",
+          "status": 206,
+          "contentRange": "bytes 104857600-121634815/134217848"
+        },
+        {
+          "browser": "C",
+          "status": 206,
+          "contentRange": "bytes 121634816-134217847/134217848"
+        }
+      ],
+      "resources": null
+    }
+  ],
+  "complete": true
+}

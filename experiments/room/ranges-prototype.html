@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>SwarmDownload · прототип сценария</title>
+<style>
+  body { max-width: 46rem; margin: 3rem auto; padding: 0 1rem; font: 1rem/1.5 system-ui; }
+  table { width: 100%; text-align: left; border-collapse: collapse; }
+  td, th { padding: .5rem; border-bottom: 1px solid #ccc; }
+  button { padding: .5rem .75rem; margin: 1rem .25rem 0 0; }
+</style>
+<h1>Прототип сценария совместной загрузки</h1>
+<p>Показывает переходы интерфейса на условных данных. Сетевых запросов и записи файлов нет.</p>
+<table>
+  <thead><tr><th>Участник</th><th>HTTP</th><th>Карта блоков и состояние</th></tr></thead>
+  <tbody id="participants"></tbody>
+</table>
+<p id="status" role="status"></p>
+<button id="advance"></button><button id="reset">Сначала</button>
+<script>
+  const steps = [
+    ["Готова ссылка-приглашение", "Начать загрузку A", [["A", "Источник и файл выбраны", "Ожидает"]]],
+    ["A скачивает один", "Войти по приглашению B", [["A", "Блоки 1–8", "Контрольные блоки проверены"]]],
+    ["После проверки B получает отдельный диапазон", "Войти по приглашению C", [
+      ["A", "Блоки 1–8", "HTTP"], ["B", "Блоки 9–12", "Получает блоки A через WebRTC"]]],
+    ["У всех трёх есть собственные диапазоны", "Освободить C", [
+      ["A", "Блоки 1–8", "Получает блоки B и C"], ["B", "Блоки 9–12", "Получает блоки A и C"],
+      ["C", "Блоки 13–16", "Получает блоки A и B"]]],
+    ["Свободных диапазонов нет. A подтвердил границу после блока 6", "Проверить и сохранить три копии", [
+      ["A", "Закончил на блоке 6", "Записанные блоки доступны соседям"], ["B", "Блоки 9–12", "Обмен"],
+      ["C", "Блоки 7–8", "Получил остаток одним запросом"]]],
+    ["Все три копии сохранены", "", ["A", "B", "C"].map(name => [name, "Готово", "Verified"])]
+  ];
+  let step = 0;
+  function render() {
+    const [message, action, rows] = steps[step];
+    document.querySelector("#status").textContent = message;
+    const next = document.querySelector("#advance");
+    next.textContent = action;
+    next.hidden = !action;
+    document.querySelector("#participants").replaceChildren(...rows.map(columns => {
+      const row = document.createElement("tr");
+      for (const value of columns) row.insertCell().textContent = value;
+      return row;
+    }));
+  }
+  document.querySelector("#advance").onclick = () => { step++; render(); };
+  document.querySelector("#reset").onclick = () => { step = 0; render(); };
+  render();
+</script>
+</html>

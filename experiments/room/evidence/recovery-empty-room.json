@@ -1,0 +1,27 @@
+{
+  "mode": "empty-room",
+  "windows": "Windows-11-10.0.26300-SP0",
+  "browsers": {
+    "A": {
+      "browser": "msedge",
+      "product": "Edg/158.0.4370.61"
+    },
+    "B": {
+      "browser": "chrome",
+      "product": "Chrome/158.0.8127.108"
+    },
+    "C": {
+      "browser": "msedge",
+      "product": "Edg/158.0.4370.61"
+    }
+  },
+  "originalDeadline": "2026-12-07T14:30:58.812130+00:00",
+  "deadlineAfterRestart": "2026-12-07T14:30:58.812130+00:00",
+  "secondsFromLeaving": 86400.047392,
+  "renewedDeadline": "2026-12-07T14:31:05.378306+00:00",
+  "secondRecordedDeadline": "2026-12-07T14:30:59.031464+00:00",
+  "backdatedDeadline": "2026-12-06T14:31:04.031464+00:00",
+  "sameProfileRejoined": true,
+  "timerClearedOnEntry": true,
+  "expiryMessage": "Приглашение недействительно или истекло."
+}
