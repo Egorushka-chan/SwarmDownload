@@ -1,5 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <ItemGroup>
-    <PackageReference Include="Npgsql" Version="10.0.3" />
+    <ProjectReference Include="../SwarmDownload.Application/SwarmDownload.Application.csproj" />
+    <ProjectReference Include="../SwarmDownload.Domain/SwarmDownload.Domain.csproj" />
+    <ProjectReference Include="../SwarmDownload.Infrastructure/SwarmDownload.Infrastructure.csproj" />
   </ItemGroup>
 </Project>

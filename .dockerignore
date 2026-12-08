@@ -1,5 +1,8 @@
 **
 !Directory.Build.props
+!src/SwarmDownload.Domain/**
+!src/SwarmDownload.Application/**
+!src/SwarmDownload.Infrastructure/**
 !src/SwarmDownload.Server/**
 !src/client/**
 **/bin/

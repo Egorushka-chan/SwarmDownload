@@ -1,8 +1,13 @@
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
-using Npgsql;
-using SwarmDownload.Server.Infrastructure;
-using SwarmDownload.Server.Rooms;
-using SwarmDownload.Server.Scheduling;
+using SwarmDownload.Application.Ice;
+using SwarmDownload.Application.Rooms;
+using SwarmDownload.Application.Rooms.Diagnostics;
+using SwarmDownload.Domain.Scheduling;
+using SwarmDownload.Infrastructure.Persistence;
+using SwarmDownload.Infrastructure.Turn;
+using SwarmDownload.Server.Rooms.Access;
+using SwarmDownload.Server.Rooms.Diagnostics;
+using SwarmDownload.Server.Rooms.SignalR;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Logging.ClearProviders();
@@ -12,19 +17,17 @@ builder.Logging.AddJsonConsole(options =>
     options.TimestampFormat = "yyyy-MM-dd'T'HH:mm:ss.fff'Z'";
 });
 // Framework and driver messages can contain raw request targets or configuration values.
-builder.Logging.AddFilter((category, _) => category?.StartsWith("SwarmDownload.Server.", StringComparison.Ordinal) == true);
-builder.Services.AddHealthChecks().AddCheck<PostgresReadinessCheck>("postgres");
+builder.Logging.AddFilter((category, _) => category?.StartsWith("SwarmDownload.", StringComparison.Ordinal) == true);
+builder.Services.AddPostgresRoomPersistence(builder.Configuration.GetConnectionString("Postgres"));
 builder.Services.AddSignalR();
 builder.Services.AddSingleton(TimeProvider.System);
-builder.Services.AddSingleton(_ => NpgsqlDataSource.Create(
-    builder.Configuration.GetConnectionString("Postgres") ?? ""));
-builder.Services.AddSingleton<IRoomStore, PostgresRoomStore>();
 builder.Services.AddSingleton<RoomCoordinator>();
-builder.Services.AddSingleton<RoomDiagnostics>();
+builder.Services.AddSingleton<IRoomDiagnostics, RoomDiagnostics>();
 builder.Services.AddSingleton<RoomRecoveryScheduler>();
 builder.Services.AddSingleton<IRangePlanningStrategy>(
     new AdaptiveRangePlanning(builder.Configuration.GetValue("RangePlanning:EnableHandoffs", true)));
 builder.Services.AddSingleton<RoomAccess>();
+builder.Services.AddSingleton<IIceAccessProvider, CoturnCredentialProvider>();
 
 var app = builder.Build();
 var log = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("SwarmDownload.Server.Host");

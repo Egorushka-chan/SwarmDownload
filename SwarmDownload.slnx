@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="src/SwarmDownload.Domain/SwarmDownload.Domain.csproj" />
+  <Project Path="src/SwarmDownload.Application/SwarmDownload.Application.csproj" />
+  <Project Path="src/SwarmDownload.Infrastructure/SwarmDownload.Infrastructure.csproj" />
   <Project Path="src/SwarmDownload.Server/SwarmDownload.Server.csproj" />
 </Solution>
