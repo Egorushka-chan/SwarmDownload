@@ -1,5 +1,6 @@
 import type { ReceivedBlock } from "../blocks/BlockProcessor";
 import { sha256Pattern } from "../blocks/layout";
+import { e1 } from "../perf/e1";
 import { Latch } from "./latch";
 
 const FRAME = 64 * 1024;
@@ -11,7 +12,7 @@ type Control =
   | { type: "accept" | "skip" | "busy" | "ack" | "reject" | "want"; index: number }
   | { type: "have"; index: number; available: boolean };
 
-type Incoming = { index: number; block: ReceivedBlock; received: number };
+type Incoming = { index: number; block: ReceivedBlock; received: number; firstFrame: number };
 type Receiver = {
   range(index: number, sha256: string): { start: number; length: number; sha256: string } | "skip" | "busy";
   commit(block: ReceivedBlock, index: number): Promise<boolean>;
@@ -32,7 +33,8 @@ export class PeerBlocks {
     private readonly channel: RTCDataChannel,
     private readonly signal: AbortSignal,
     private readonly fail: (error: Error) => void,
-    private readonly frameSize: () => number
+    private readonly frameSize: () => number,
+    private readonly label: string
   ) {
     channel.bufferedAmountLowThreshold = BUFFER_LIMIT / 2;
     channel.addEventListener("message", ({ data }: MessageEvent<unknown>) => {
@@ -69,10 +71,13 @@ export class PeerBlocks {
   }
 
   async sendBlock(index: number, sha256: string, read: () => Promise<Uint8Array<ArrayBuffer>>, signal: AbortSignal) {
+    const t0 = performance.now();
     const answer = new Latch<"accept" | "skip" | "busy">();
     this.offer = { index, answer };
     this.send({ type: "block", index, sha256 });
     const response = await answer.wait(signal);
+    const t1 = performance.now();
+    e1.span("send.offer", this.label, t0, t1, index);
     if (response !== "accept") return response === "skip";
     const bytes = await read();
     const done = new Latch<void>();
@@ -80,6 +85,7 @@ export class PeerBlocks {
     const frame = Math.min(FRAME, this.frameSize());
     for (let offset = 0; offset < bytes.length; offset += frame) {
       signal.throwIfAborted();
+      e1.max("send.buffered", this.label, this.channel.bufferedAmount);
       if (this.channel.bufferedAmount > BUFFER_LIMIT) {
         const drain = new Latch<void>();
         const drained = () => drain.set();
@@ -89,7 +95,12 @@ export class PeerBlocks {
       }
       this.channel.send(bytes.subarray(offset, offset + frame));
     }
+    const t2 = performance.now();
+    e1.span("send.frames", this.label, t1, t2, index);
     await done.wait(signal);
+    const t3 = performance.now();
+    e1.span("send.ack", this.label, t2, t3, index);
+    e1.span("send.block", this.label, t0, t3, index);
     return true;
   }
 
@@ -133,7 +144,7 @@ export class PeerBlocks {
             return;
           }
           const { start, length, sha256 } = range;
-          this.incoming = { index: message.index, received: 0,
+          this.incoming = { index: message.index, received: 0, firstFrame: 0,
             block: { offset: start, bytes: new Uint8Array(length), expectedSha256: sha256 } };
           this.send({ type: "accept", index: message.index });
           return;
@@ -141,6 +152,7 @@ export class PeerBlocks {
       }
     } else if (data instanceof ArrayBuffer && this.incoming && this.receiver) {
       const incoming = this.incoming;
+      if (incoming.received === 0) incoming.firstFrame = performance.now();
       const { block, received, index } = incoming;
       const length = block.bytes.length;
       const next = received + data.byteLength;
@@ -148,9 +160,13 @@ export class PeerBlocks {
       block.bytes.set(new Uint8Array(data), received);
       incoming.received = next;
       if (next === length) {
+        e1.span("dc.assemble", this.label, incoming.firstFrame, performance.now(), index);
+        const tCommit = performance.now();
         const accepted = await this.receiver.commit(block, index);
+        e1.span("dc.commit", this.label, tCommit, performance.now(), index);
         this.incoming = undefined;
         this.send({ type: accepted ? "ack" : "reject", index });
+        e1.event("dc.ackSent", this.label, performance.now(), index);
       }
       return;
     }

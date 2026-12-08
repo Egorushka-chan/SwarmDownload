@@ -15,6 +15,8 @@ class OpfsFile {
   ) {}
 
   private readonly blocks = new Map<number, Checkpoint>();
+  // E1 instrumentation accumulator; bounded by construction, never exposes file contents.
+  private exportReadMs = 0;
 
   static async open(settings: OpenStorage) {
     const root = await navigator.storage.getDirectory();
@@ -63,11 +65,13 @@ class OpfsFile {
   }
 
   async commit(block: ReceivedBlock, source: BlockSource) {
+    const t0 = performance.now();
     const index = block.offset / this.settings.blockSize;
     const { start, length } = this.range(index);
     const bytes = new Uint8Array(block.bytes.buffer as ArrayBuffer, block.bytes.byteOffset, block.bytes.byteLength);
-    if (block.offset !== start || bytes.length !== length ||
-        await blockHash(bytes) !== block.expectedSha256) {
+    const hashed = await blockHash(bytes);
+    const t1 = performance.now();
+    if (block.offset !== start || bytes.length !== length || hashed !== block.expectedSha256) {
       throw new BlockIntegrityError(`Failed · Некорректная длина или SHA-256 блока ${index}.`);
     }
     const previous = this.blocks.get(index);
@@ -76,7 +80,9 @@ class OpfsFile {
 
     if (this.payload.write(bytes, { at: start }) !== length)
       throw new Error(`Не удалось полностью записать блок ${index}.`);
+    const t2 = performance.now();
     this.payload.flush();
+    const t3 = performance.now();
 
     const checkpoint = { index, sha256: block.expectedSha256, source };
     const journal = [...this.blocks.values(), checkpoint];
@@ -88,6 +94,8 @@ class OpfsFile {
       await writable.abort().catch(() => undefined);
       throw error;
     }
+    const t4 = performance.now();
+    worker.postMessage({ e1: { commit: { stages: [t0, t1, t2, t3, t4], index } } });
     this.blocks.set(index, checkpoint);
     return checkpoint;
   }
@@ -99,14 +107,18 @@ class OpfsFile {
   }
 
   async export(output: FileSystemFileHandle, reference: string | null) {
+    const t0 = performance.now();
     if (this.blocks.size !== this.count || this.payload.getSize() !== this.settings.size)
       throw new Error("Failed · Карта OPFS не покрывает весь файл.");
 
     const digest = sha256.create();
     let expected = "";
+    let digestMs = 0;
     const verified = this.stream().pipeThrough(new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({
       transform(bytes, controller) {
+        const started = performance.now();
         digest.update(bytes);
+        digestMs += performance.now() - started;
         controller.enqueue(bytes);
       },
       flush() {
@@ -116,10 +128,20 @@ class OpfsFile {
           throw new Error(`Failed · SHA-256 собранного файла ${expected} расходится с ожидаемым.`);
       }
     }));
+    const pipeStarted = performance.now();
     await verified.pipeTo(await output.createWritable());
+    const pipeEnded = performance.now();
     const saved = await output.getFile();
-    if (saved.size !== this.settings.size || await hashStream(saved.stream()) !== expected)
+    if (saved.size !== this.settings.size)
       throw new Error("Failed · Длина или SHA-256 сохранённого файла расходится с проверенной копией.");
+    const hashStarted = performance.now();
+    const verifiedAgain = await hashStream(saved.stream());
+    const hashEnded = performance.now();
+    if (verifiedAgain !== expected)
+      throw new Error("Failed · Длина или SHA-256 сохранённого файла расходится с проверенной копией.");
+    worker.postMessage({ e1: { export: {
+      totalMs: performance.now() - t0, pipeMs: pipeEnded - pipeStarted, digestMs,
+      readMs: this.exportReadMs, hashMs: hashEnded - hashStarted, blocks: this.count } } });
     return expected;
   }
 
@@ -135,7 +157,11 @@ class OpfsFile {
     return new ReadableStream<Uint8Array<ArrayBuffer>>({
       pull: controller => {
         if (index === this.count) controller.close();
-        else controller.enqueue(this.read(index++));
+        else {
+          const started = performance.now();
+          controller.enqueue(this.read(index++));
+          this.exportReadMs += performance.now() - started;
+        }
       }
     });
   }

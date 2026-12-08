@@ -422,6 +422,7 @@ def trial(args, work, source, expected, mode):
                 routes = {route.get_attribute('data-peer'): selected_route(route) | {'label': route.inner_text()}
                           for route in page.get_by_test_id('peer-route').all()}
                 timeline = page.evaluate('testTimeline')
+                e1dump = page.evaluate('window.__e1 ? window.__e1.dump() : None')
                 receipts = list(timeline.pop('receipts').values())
                 http_blocks = []
                 blocks = page.locator('.cells [title$=" · HTTP"]')
@@ -432,7 +433,7 @@ def trial(args, work, source, expected, mode):
                         break
                     advance.click()
                 observed[slot] = dict(joined=joined[slot], timeline=timeline, receipts=receipts,
-                                      routes=routes, httpBlocks=http_blocks)
+                                      routes=routes, httpBlocks=http_blocks, e1=e1dump)
                 if mode == 'mixed':
                     observed[slot]['rtcStats'] = page.evaluate(STATS)
 

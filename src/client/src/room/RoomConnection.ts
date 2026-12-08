@@ -271,7 +271,7 @@ export class RoomConnection {
     const blocks = new Latch<PeerBlocks>();
     const peer = new PeerConnection(this.joined!.ice,
       signal => this.connected ? this.hub.invoke("Signal", member.id, signal.kind, signal.payload) : Promise.resolve(),
-      channel => blocks.set(new PeerBlocks(channel, peer.signal, error => peer.close(error), () => peer.maxMessageSize)),
+      channel => blocks.set(new PeerBlocks(channel, peer.signal, error => peer.close(error), () => peer.maxMessageSize, member.slot)),
       route => this.events.route(member.id, route));
     const binding = { member, peer, blocks, queue: Promise.resolve() };
     this.peers.set(member.id, binding);
