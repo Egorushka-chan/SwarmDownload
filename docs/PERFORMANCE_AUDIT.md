@@ -152,15 +152,21 @@ Test: instrument receipt-rate and `bufferedAmount` **as a time series** (not jus
 the E2/E3 runs and correlate the drop point with (a) HTTP production stopping, (b) browser,
 (c) AV activity. If H-A holds, the fix is offer-loop policy, not the transport.
 
+**Resolution (2026-12-09, §10):** H-A **CONFIRMED** — per-connection time series of
+`2gib-e1.json` show the fast Opera↔Opera receipts completing their useful work and going quiet
+while every Edge-involving stream stays flat; there is no per-connection post-HTTP drop to
+explain. H-B **REFUTED** as a window-state effect: foreground/background/minimized/occluded
+made no difference in the isolated matrix (§10.1).
+
 ## 6. Experiment backlog (prioritized; none of E2+ executed yet)
 
 All experiments reuse `experiments/room/run_ranges_windows.py` and the acceptance methodology in
 `docs/ACCEPTANCE.md`. Run 3–5× with fresh profiles; report median + spread.
 
-- **E2 — Browser-swap matrix (decisive for the Edge anomaly).** 2 GiB comparison run four ways:
-  (a) Edge in slots B and C; (b) three Edge clients; (c) three Opera clients; (d) current
-  A=Edge layout as control. If slowness follows Edge → browser cause; if it follows slot A →
-  environment/harness cause. Also settles §5 H-A vs H-B by watching where the post-HTTP drop lands.
+- **E2 — Browser-swap matrix (decisive for the Edge anomaly).** **Screening phase done
+  2026-12-09 via the isolated matrix (§10): slowness follows Edge, not the slot, not the window
+  state.** The 2 GiB acceptance runs through the real entry points remain open as the validation
+  step.
 - **E3 — Edge throttling controls.** Repeat E2(a) with Edge efficiency-mode/sleeping-tabs disabled
   via flags and edge://settings/system (record what was changed), and with process priority pinned
   by the harness. Check whether `dc.assemble` converges to the Opera↔Opera level.
@@ -203,8 +209,13 @@ Explicitly do **not** do (carried from the static audit, still valid):
 
 ## 8. Open items
 
-- Root cause of the Edge DataChannel anomaly (browser vs slot vs AV) undetermined until E2 runs.
-- §5 post-HTTP P2P drop unexplained; E8 folded into E2/E3.
+- ~~Root cause of the Edge DataChannel anomaly (browser vs slot vs AV) undetermined~~
+  **Browser factor established (§10): Edge is 4–9× slower than Opera on the same machine with no
+  application code involved — in every slot position, every window state, and headless; no Edge
+  enterprise policies exist on this host.** The *mechanism inside Edge* is still unidentified;
+  next probes: chrome://net-export trace comparison, WFP/Defender network-inspection check,
+  alternate Edge build/channel.
+- ~~§5 post-HTTP P2P drop unexplained~~ **Resolved: supply-side exhaustion (H-A), §10.2(4).**
 - Memory peaks not recorded for any 2 GiB run yet (`--measure-resources` not passed) — E7.
 - E1 evidence lives under `experiments/room/.local/` which is **gitignored**; if the evidence must
   survive in git, copy `2gib-e1.json` / `smoke-288.json` to `experiments/room/evidence/`.
@@ -217,3 +228,73 @@ Explicitly do **not** do (carried from the static audit, still valid):
 - No application-behavior changes until the user approves optimizations based on this audit.
 - AGENTS.md rules apply: no fake implementations, E2E acceptance through real entry points,
   no silent decisions, SOLID, one type per `.cs` file, namespaces mirror folders.
+
+## 10. E2 screening — isolated DataChannel matrix (2026-12-09)
+
+Methodology refinement before any further 2 GiB benchmark: built `experiments/webrtc/` — an
+isolated in-memory WebRTC DataChannel benchmark (no OPFS, no HTTP source, no SignalR, no
+scheduler) plus the Playwright harness `run_dc_matrix.py`. Per directed connection the bench
+records: negotiated `sctp.maxMessageSize`, cumulative backpressure wait + drained bytes and
+drain rate, frame inter-arrival gaps, event-loop lag, visibility transitions, and ICE routes;
+the harness additionally records system available memory, browser-process page faults, and
+LLM-process presence. Every slot runs in a fresh profile; window state is controllable per
+slot; Edge is rotated through slots by executable combination. Commands: `experiments/webrtc/README.md`.
+
+### 10.1 Screening results (64 MiB per directed connection, one run each, loopback, one PC)
+
+| Configuration | Per-flow send rate | 6-flow aggregate |
+| --- | --- | --- |
+| S1 Edge×3 | 1.5–3.3 MiB/s | ≈13.6 MiB/s |
+| S2 Opera×3 | 10.4–57.2 MiB/s | ≈129 MiB/s |
+| S3 Edge in slot A / B / C | Edge flows 1.8–4.9 MiB/s **in every position**; Opera↔Opera 10–31 MiB/s | — |
+| S4 Edge×3 minimized / occluded | 1.9–4.8 MiB/s | ≈17.4 / ≈20.5 MiB/s |
+| S5 Edge×3 headless | 2.1–4.4 MiB/s | ≈19.4 MiB/s |
+
+The isolated magnitudes match the in-app anomaly (§3.1: Edge-involving 1.7–5.0 MiB/s), so the
+bench reproduces the app-level effect without any application code.
+
+### 10.2 Findings
+
+1. **[CONFIRMED — browser factor]** Every connection touching Edge is 4–9× slower than
+   Opera↔Opera on the same machine, same flags, with the app entirely absent. The slowness
+   follows the Edge executable through all slot rotations, all window states, and headless;
+   no Edge enterprise policies exist on this host (HKLM/HKCU checked). This refutes the
+   slot/environment/harness explanation and confines the anomaly to Edge itself.
+2. **[CONFIRMED — backpressure paces everything]** In every run of every configuration the
+   sender's cumulative backpressure wait equals its total transfer time: senders are ~100%
+   backpressure-bound. The discriminating metric is the **drain rate** (Edge 1.5–4.8 vs Opera
+   10–57 MiB/s), not peak `bufferedAmount` — identical peaks hide different drains.
+3. **[MEASURED]** Negotiated `sctp.maxMessageSize` = 262 144 B in both browsers; 64 KiB frames
+   sent (same as the app). Event-loop lag p99 ≈ 13 ms is identical across browsers and window
+   states — the main thread is not the bottleneck. Edge receivers show occasional multi-second
+   frame-delivery stalls (max gap 12–22 s); Opera receivers also show up to ~3 s stalls under
+   six-flow contention, so long stalls are not Edge-exclusive — but Edge's **aggregate ceiling**
+   (~13–20 MiB/s regardless of how six flows are distributed) is.
+4. **[RESOLVED — §5 drop is supply exhaustion]** Per-connection time series of the existing
+   2 GiB E1 evidence (`dc.assemble` samples, 20 s bins over arrival timestamps): C←B sustains
+   3.8–5.0 MiB/s until ~170 s, decays through ~190 s and **stops entirely at ~188 s**; B←C shows
+   the same shape (decaying to 0.4–1.4 MiB/s after ~190 s). All four Edge-involving receipt
+   streams stay flat at 1–3 MiB/s for their whole run — there is no post-HTTP per-connection
+   drop. The observed "aggregate 6.5 → 1.5–2 MiB/s" is fast Opera↔Opera links finishing their
+   useful work while only the slow Edge links remain. H-A confirmed; H-B refuted as a
+   window-state effect; no evidence for H-C/H-D (Edge connections are flat from the start).
+
+### 10.3 Consequences for the acceptance plan
+
+- The 2.3× target cannot be met while one of three clients is Edge **and** the Edge anomaly
+  persists: the P2P tail is set by the Edge links (~1.5–5 MiB/s). Options to decide (no
+  production change made): (a) find and neutralize the Edge mechanism (net-export trace
+  comparison, WFP/Defender inspection check, alternate Edge build/channel); (b) run the
+  acceptance matrix with three Opera clients as baseline and document Edge as an environment
+  constraint; (c) protocol mitigations (pipelining R2, frame size R3) — these treat symptoms
+  while the per-flow Edge ceiling remains.
+- The post-HTTP aggregate drop no longer motivates any transport change: it is demand-side
+  exhaustion, i.e. the system working as designed.
+
+### 10.4 Reproducing the screening
+
+`experiments/webrtc/README.md` lists the S1–S5 commands and controls (fresh profiles, system
+memory, page faults, LLM-process presence recorded per run). Evidence JSONs live under
+`experiments/webrtc/.local/` (gitignored). The §10.2(4) analysis used the existing
+`experiments/room/.local/e1-results/2gib-e1.json` (`dc.assemble` samples per connection label,
+20 s bins).
