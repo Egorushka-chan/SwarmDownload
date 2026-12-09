@@ -17,7 +17,8 @@ no SwarmDownload scheduler. The harness (run_dc_matrix.py) drives signaling and 
 const bench = (() => {
   const SCTP_FALLBACK = 16 * 1024; // same fallback as PeerConnection.maxMessageSize in the app
   const LAG_INTERVAL_MS = 50;
-  const CAP = { gaps: 200000, lag: 200000, buffered: 20000, longtasks: 20000 };
+  const CTL_INTERVAL_MS = 250;     // control-message ping period, both directions
+  const CAP = { gaps: 200000, lag: 200000, buffered: 20000, longtasks: 20000, ctlRtt: 4096 };
 
   const state = {
     self: "?", frameBytes: 64 * 1024, highWater: 1024 * 1024, totalBytes: 0,
@@ -25,6 +26,7 @@ const bench = (() => {
     visibility: [],            // [t, visibilityState, hasFocus] transitions
     lag: [],                  // event-loop lag samples (ms beyond the 50 ms schedule)
     lagExpected: 0, lagTimer: 0,
+    ctlTimer: 0,
     longtasks: [],
     sampler: 0,
     started: 0,
@@ -34,7 +36,8 @@ const bench = (() => {
 
   function makeConn(label, pc) {
     const conn = {
-      label, pc, dc: null, openAt: 0, closeAt: 0,
+      label, pc, dc: null, ctlDc: null, openAt: 0, closeAt: 0,
+      ctl: { pingsSent: 0, pongsGot: 0, pingsGot: 0, rtt: [] },
       send: { bytes: 0, frames: 0, t0: 0, tEnd: 0, bpWaitMs: 0, bpWaits: 0, bpMaxMs: 0,
               bpDrainBytes: 0, bufferedSeries: [], frameUsed: 0, done: false },
       recv: { bytes: 0, frames: 0, first: 0, last: 0, gaps: [] },
@@ -45,6 +48,7 @@ const bench = (() => {
 
   function setupChannel(conn, dc) {
     dc.binaryType = "arraybuffer";
+    if (dc.label === "ctl") { setupControl(conn, dc); return; }
     dc.bufferedAmountLowThreshold = Math.max(1, state.highWater >> 1);
     conn.dc = dc;
     dc.addEventListener("open", () => { conn.openAt = performance.now(); log(`${conn.label}: channel open`); });
@@ -60,6 +64,45 @@ const bench = (() => {
       recv.frames += 1;
       recv.bytes += data.byteLength;
     });
+  }
+
+  // Control-message probe: 16-byte ping/pong on a dedicated channel, both directions,
+  // mirroring the app's send.offer/send.ack dispatch path under bulk-load contention.
+  function setupControl(conn, dc) {
+    conn.ctlDc = dc;
+    dc.addEventListener("message", event => {
+      const data = event.data;
+      if (!(data instanceof ArrayBuffer) || data.byteLength !== 16) return;
+      const view = new DataView(data);
+      const type = view.getUint8(0);
+      const t0 = view.getFloat64(8);
+      if (type === 1) {          // ping -> echo pong with the original timestamp
+        conn.ctl.pingsGot += 1;
+        view.setUint8(0, 2);
+        dc.send(view);
+      } else if (type === 2) {   // pong -> round-trip sample
+        conn.ctl.pongsGot += 1;
+        if (conn.ctl.rtt.length < CAP.ctlRtt) conn.ctl.rtt.push(performance.now() - t0);
+      }
+    });
+  }
+
+  function startControlPings() {
+    state.ctlTimer = setInterval(() => {
+      const now = performance.now();
+      for (const conn of state.conns.values()) {
+        const dc = conn.ctlDc;
+        if (!dc || dc.readyState !== "open") continue;
+        const payload = new ArrayBuffer(16);
+        const view = new DataView(payload);
+        view.setUint8(0, 1);
+        view.setFloat64(8, now);
+        try {
+          dc.send(payload);
+          conn.ctl.pingsSent += 1;
+        } catch { /* channel closing */ }
+      }
+    }, CTL_INTERVAL_MS);
   }
 
   function iceComplete(pc) {
@@ -95,6 +138,7 @@ const bench = (() => {
     const conn = makeConn(label, pc);
     pc.ondatachannel = event => setupChannel(conn, event.channel);
     setupChannel(conn, pc.createDataChannel("bench"));
+    setupChannel(conn, pc.createDataChannel("ctl"));
     await pc.setLocalDescription(await pc.createOffer());
     await iceComplete(pc);
     return pc.localDescription.sdp;
@@ -193,6 +237,7 @@ const bench = (() => {
   function start() {
     state.started = performance.now();
     startLagMonitor();
+    startControlPings();
     startSampler();
     for (const conn of state.conns.values()) void sendLoop(conn).catch(error => log(`${conn.label}: ${error}`));
   }
@@ -236,10 +281,12 @@ const bench = (() => {
   async function dump() {
     if (state.lagTimer) clearInterval(state.lagTimer);
     if (state.sampler) clearInterval(state.sampler);
+    if (state.ctlTimer) clearInterval(state.ctlTimer);
     const conns = {};
     for (const [label, conn] of state.conns) {
       const send = conn.send, recv = conn.recv;
       const gaps = recv.gaps.slice().sort((a, b) => a - b);
+      const rtt = conn.ctl.rtt.slice().sort((a, b) => a - b);
       const sendMs = send.tEnd > send.t0 ? send.tEnd - send.t0 : 0;
       const receiveMs = recv.last > recv.first ? recv.last - recv.first : 0;
       conns[label] = {
@@ -247,6 +294,12 @@ const bench = (() => {
         sctpMaxMessageSize: conn.pc.sctp?.maxMessageSize ?? null,
         frameUsed: send.frameUsed,
         route: await routeOf(conn.pc),
+        ctl: {
+          pingsSent: conn.ctl.pingsSent, pongsGot: conn.ctl.pongsGot, pingsGot: conn.ctl.pingsGot,
+          rttP50: percentile(rtt, 50), rttP90: percentile(rtt, 90), rttP99: percentile(rtt, 99),
+          rttMax: rtt.length ? rtt[rtt.length - 1] : null,
+          rttSamples: conn.ctl.rtt.slice(),
+        },
         send: {
           bytes: send.bytes, frames: send.frames, durationMs: sendMs,
           rateMibPerSecond: sendMs > 0 ? send.bytes / sendMs * 1000 / 1048576 : null,

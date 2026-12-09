@@ -14,8 +14,12 @@ no HTTP source, no SignalR, no SwarmDownload scheduler, no file dialogs.
     average drain rate (threshold identical to the app: `BUFFER_LIMIT` = 1 MiB, low
     threshold = half), plus a 100 ms `bufferedAmount` time series,
   - receiver frame inter-arrival gaps (raw samples + p50/p90/p99/max),
+  - control-message RTT on a dedicated tiny channel (`ctl`, 16-byte ping/pong every 250 ms,
+    both directions) — mirrors the app's `send.offer`/`send.ack` dispatch path under bulk
+    contention; added 2026-12-09 for the Chrome/Edge/Opera cross-screening,
   - event-loop lag (50 ms setInterval drift), longtask counts,
-  - window `visibilityState` transition log, ICE candidate-pair routes.
+  - window `visibilityState` transition log, ICE candidate-pair routes (incl.
+    `currentRoundTripTime`).
   The sender mirrors `PeerBlocks.sendBlock` semantics: frame = min(frame, maxMessageSize),
   waits on `bufferedamountlow` above the high-water mark, one outstanding direction at a time.
 - `run_dc_matrix.py` — Playwright harness. Launches 2–3 persistent browser profiles from any
@@ -32,6 +36,8 @@ no HTTP source, no SignalR, no SwarmDownload scheduler, no file dialogs.
 | S3 | Does slowness follow the browser or the slot/role? | rotate Edge through slots: (Edge,Opera,Opera), (Opera,Edge,Opera), (Opera,Opera,Edge) |
 | S4 | Does window state matter? | `--states` per slot: foreground / background / minimized / occluded |
 | S5 | Is the post-HTTP aggregate drop per-connection or supply exhaustion? | inspect `progressSeries` of a mesh run: if fast links finish early and slow links keep their rate, the drop is exhaustion (H-A), not throttling |
+| S6 | Is the bottleneck Edge-specific or Chromium-wide? (Chrome added 2026-12-09) | `--browser-a Chrome --browser-b Chrome --browser-c Chrome`; compare with S1/S2 |
+| S7 | Cross-browser pairs under a Latin square (every browser in every slot once) | (Edge,Chrome,Opera), (Chrome,Opera,Edge), (Opera,Edge,Chrome) — every browser pair appears in both directions |
 
 Controls required for every run (recorded in the evidence JSON): system available memory and
 swap at start/end, LLM-process presence (`llmProcessesStart/End`), browser process RSS and page

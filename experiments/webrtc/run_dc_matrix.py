@@ -166,7 +166,10 @@ def summarize(run):
                 f"bpWaits {send['bpWaits']:5d} bpWait {send['bpWaitMs'] / 1000:7.1f} s "
                 f"drain {send['bpDrainRateMibPerSecond'] or 0:6.2f} MiB/s | "
                 f"gaps p50 {recv['gapP50'] or 0:6.2f} p99 {recv['gapP99'] or 0:7.2f} max {recv['gapMax'] or 0:8.2f} ms | "
-                f"sctpMax {conn['sctpMaxMessageSize']} lag p99 {dump['lag']['p99'] or 0:.1f} ms")
+                f"sctpMax {conn['sctpMaxMessageSize']} lag p99 {dump['lag']['p99'] or 0:.1f} ms"
+                + (f" | ctl rtt p50 {conn['ctl']['rttP50'] or 0:6.1f} p99 {conn['ctl']['rttP99'] or 0:6.1f} "
+                   f"max {conn['ctl']['rttMax'] or 0:6.1f} ms (n={conn['ctl']['pongsGot']})"
+                   if conn.get("ctl") else ""))
     return "\n".join(lines)
 
 

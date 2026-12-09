@@ -213,9 +213,11 @@ Explicitly do **not** do (carried from the static audit, still valid):
 - ~~Root cause of the Edge DataChannel anomaly (browser vs slot vs AV) undetermined~~
   **Browser factor established (§10): Edge is 4–9× slower than Opera on the same machine with no
   application code involved — in every slot position, every window state, and headless; no Edge
-  enterprise policies exist on this host.** The *mechanism inside Edge* is still unidentified;
-  next probes: chrome://net-export trace comparison, WFP/Defender network-inspection check,
-  alternate Edge build/channel.
+  enterprise policies exist on this host.** The *mechanism inside Edge* is still unidentified —
+  and is now known to be **shared with Chrome** (§13): both Google-lineage builds ceiling at
+  ≈2.5 MiB/s per flow while Opera Neon (same Chromium 158 family) sustains 13–40 MiB/s.
+  Next probes: chrome://net-export trace comparison, WFP/Defender network-inspection check,
+  alternate Edge/Chrome build or channel.
 - ~~§5 post-HTTP P2P drop unexplained~~ **Resolved: supply-side exhaustion (H-A), §10.2(4).**
   Cross-validated live in §11: with all-Opera links there is no post-HTTP phase at all (tail ≈ 0.2 s).
 - ~~Memory peaks not recorded for any 2 GiB run yet (`--measure-resources` not passed) — E7.~~
@@ -451,3 +453,72 @@ system available ≥ 38.7 GiB, swap ≤ 165 MiB, zero LLM processes in 261 sampl
 target ≈5 min: measured 5 min 53 s (2× faster than the 708.9 s baseline); residual time is
 paced HTTP (333.7 s vs 320 s theoretical — control re-checks and block-boundary pacing) plus a
 19.6 s export.
+
+## 13. Cross-browser screening — Chrome added (2026-12-09)
+
+Question: is the DataChannel bottleneck Edge-specific or does Chrome share it? Chrome
+158.0.8127.108 was installed on the host. Bench tooling extended (measurement-only, no app
+changes): `bench.html` gained a control-message RTT probe — a dedicated tiny DataChannel per
+pair, 16-byte ping/pong every 250 ms in both directions, mirroring the app's
+`send.offer`/`send.ack` dispatch path under bulk contention — and `experiments/webrtc/
+summarize_dc.py` summarizes per-browser-pair medians. All bulk parameters identical to §10
+(64 MiB per directed flow, 64 KiB frames, 1 MiB high-water, backgrounding-suppression flags,
+fresh profiles, slot A foreground). 6 configurations × 2 repeats = 12 sequential runs on an
+idle machine (Docker stopped, zero LLM processes, ≥ 41.5 GiB available throughout). Evidence:
+`experiments/webrtc/.local/cross-*.json`.
+
+### 13.1 Uniform triples (2 runs each)
+
+| Browser | Per-flow send rates | Aggregate | Completion | ctl RTT p50 | recv gap p50 |
+| --- | --- | --- | --- | --- | --- |
+| Edge ×3 | 1.41–4.00 MiB/s | ≈13–15 MiB/s | 32.7 / 45.3 s | 320–1900 ms | 8–13 ms |
+| Chrome ×3 | 1.39–4.41 MiB/s | ≈12–15 MiB/s | 44.2 / 46.2 s | 152–8544 ms | 10–12 ms |
+| Opera ×3 | 7.50–40.52 MiB/s | ≈81–113 MiB/s | 8.5 / 6.1 s | 0.4–22 ms | 1–3 ms |
+
+### 13.2 Slot rotations — Latin square (E,C,O), (C,O,E), (O,E,C), 2 repeats
+
+Every browser occupied every slot once; no slot effect. Flows grouped by **sender** browser
+across all six runs:
+
+| Sender | Flows into | Range | Median |
+| --- | --- | --- | --- |
+| Opera | Edge / Chrome | 6.2–10.4 MiB/s | ≈8.6 MiB/s |
+| Edge | Opera / Chrome | 1.5–4.6 MiB/s | ≈2.2 MiB/s |
+| Chrome | Opera / Edge | 1.7–3.7 MiB/s | ≈2.4 MiB/s |
+
+Pooled unordered-pair medians: Edge↔Chrome 2.20, Chrome↔Opera 4.97, Edge↔Opera 5.50 MiB/s.
+Edge↔Chrome is slow in **both** directions — the two slow builds do not complement each other.
+
+### 13.3 Findings
+
+1. **[CONFIRMED — not Edge-specific]** Chrome×3 reproduces the Edge×3 ceiling almost exactly
+   (per-flow 1.39–4.41 vs 1.41–4.00 MiB/s, completion 44–46 s vs 33–45 s) while Opera×3
+   completes 6–9 s at 7.5–40.5 MiB/s per flow. The anomaly is shared by the two Google-lineage
+   builds and absent in Opera Neon — the **same Chromium 158 engine family** (158.0.8127.37).
+   This is a build/config difference between browser distributions, not Chromium-at-large, not
+   an engine-version effect, and not the slot or window state.
+2. **[CONFIRMED — sender-side]** Every slow flow is ~100% sender-backpressure-bound
+   (cumulative backpressure wait ≈ transfer duration, ≈107 waits per 64 MiB = one per 1 MiB
+   high-water cycle — §10.2(2) holds). In mixed runs the rate follows the **sender's** browser
+   build (medians above). This refines §10's "slowness follows Edge": it follows the sending
+   browser's build.
+3. **[MEASURED — control-message latency]** The new probe reproduces the app-level signature in
+   isolation, for both slow builds: Opera pairs 0.4–22 ms p50; Edge pairs 320–1900 ms p50;
+   Chrome pairs 152–8544 ms p50, with tails to 20–32 s. Small-message dispatch under bulk load
+   is 20–400× worse on Edge/Chrome — matching and exceeding the room-level
+   `send.offer`/`send.ack` asymmetry (125–835 ms).
+4. **[CONFIRMED — main thread exonerated again]** Event-loop lag p99 ≈ 13 ms in every browser,
+   every run. The bottleneck lives in the browser network stack / process scheduling, not page
+   execution.
+5. Controls: negotiated `sctp.maxMessageSize` = 262 144 everywhere; routes `host`/UDP; LLM
+   processes absent; system memory pressure absent.
+
+### 13.4 Consequences
+
+- **Chrome is not a workaround**: a Chrome-based room inherits the same ≈2.5 MiB/s
+  per-connection ceiling; the 2.3× target would fail exactly as it does with Edge (§3.1).
+- All-Opera remains the only fast topology on this PC; the §11 records (2.637×/2.720×) stand.
+- The mechanism search now has two slow builds (Edge, Chrome) and one fast build (Opera Neon)
+  on identical hardware to diff; the §10.3(a) probes (net-export trace comparison,
+  WFP/Defender inspection, alternate channels) apply to both slow browsers.
+- No production code changed in this step.
