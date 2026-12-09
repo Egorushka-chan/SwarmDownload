@@ -138,17 +138,23 @@ def exchange_signals(pages, slots):
             pages[offerer].evaluate(f"bench.complete({json.dumps(answerer)}, {json.dumps(answer)})")
 
 
-def collect_progress(pages, slots, timeout_s):
-    series = []
+def collect_progress(pages, slots, timeout_s, stats_interval=0.0, allow_timeout=False):
+    series, stats_series, next_stats = [], [], 0.
     deadline = time.time() + timeout_s
     while True:
         snapshot = {name: pages[name].evaluate("bench.progress()") for name in slots}
         series.append({"t": round(time.time(), 3), "conns": snapshot})
         done = all(conn["done"] for snap in snapshot.values() for conn in snap["conns"].values())
         if done:
-            return series
+            return series, stats_series, False
         if time.time() > deadline:
-            raise SystemExit("benchmark timed out; check that all channels opened")
+            if not allow_timeout:
+                raise SystemExit("benchmark timed out; check that all channels opened")
+            return series, stats_series, True  # partial capture: stall evidence
+        if stats_interval > 0 and time.time() >= next_stats:
+            next_stats = time.time() + stats_interval
+            stats_series.append({"t": round(time.time(), 3),
+                                 "stats": {name: pages[name].evaluate("bench.sctpStats()") for name in slots}})
         time.sleep(1.0)
 
 
@@ -173,6 +179,23 @@ def summarize(run):
     return "\n".join(lines)
 
 
+def ctl_pings_map(mode, directions, slots):
+    """Who emits control pings: both / bulk-senders only / bulk-receivers only.
+
+    Returns per-slot target lists (None = ping every peer, the bench default).
+    """
+    names = [name for name, _ in slots]
+    senders = {name: (directions.get(name, []) if directions else [n for n in names if n != name])
+               for name in names}
+    if mode == "both":
+        return {name: None for name in names}
+    ctl = {name: [] for name in names}
+    for sender, targets in senders.items():
+        for target in targets:
+            ctl[sender if mode == "sender" else target].append(target if mode == "sender" else sender)
+    return ctl
+
+
 def run_once(pw, args, slots, states, run_index):
     work = LOCAL / args.tag / f"run-{run_index}"
     work.mkdir(parents=True, exist_ok=True)
@@ -190,7 +213,10 @@ def run_once(pw, args, slots, states, run_index):
             page.wait_for_function("() => window.bench !== undefined")
             page.evaluate("config => bench.init(config)", {
                 "self": name, "frameBytes": args.frame, "highWater": args.high_water,
-                "totalBytes": int(args.mib * MIB)})
+                "totalBytes": int(args.mib * MIB),
+                # With --directions given, unlisted slots send nothing; without it everyone sends.
+                "sendTo": (args.directions_map.get(name, []) if args.directions_map else None),
+                "ctlMode": args.ctl_mode, "ctlSend": args.ctl_pings_map.get(name)})
             cdp = context.new_cdp_session(page)
             cdps[name] = cdp
             version = cdp.send("Browser.getVersion")
@@ -203,12 +229,23 @@ def run_once(pw, args, slots, states, run_index):
         time.sleep(2.0)  # let ICE connect and channels open
         for page in pages.values():
             page.evaluate("bench.start()")
-        series = collect_progress(pages, names, timeout_s=int(args.mib * 4 + 120))
+        series, stats_series, timed_out = collect_progress(
+            pages, names, timeout_s=int(args.mib * 4 + 120),
+            stats_interval=args.stats_interval, allow_timeout=args.allow_timeout)
         time.sleep(3.0)  # grace for in-flight frames
         dumps = {name: pages[name].evaluate("bench.dump()") for name in names}
         processes = {name: process_stats(browser_pids(work / f"profile-{name}")) for name in names}
-        return {"versions": versions, "processes": processes,
-                "memoryEnd": system_snapshot(), "progressSeries": series, "dumps": dumps}
+        command_lines = {}
+        for name, _ in slots:
+            pids = browser_pids(work / f"profile-{name}")
+            if pids:
+                try:
+                    command_lines[name] = " ".join(psutil.Process(pids[0]).cmdline())[:2000]
+                except psutil.Error:
+                    command_lines[name] = ""
+        return {"versions": versions, "processes": processes, "browserCommandLines": command_lines,
+                "memoryEnd": system_snapshot(), "progressSeries": series, "statsSeries": stats_series,
+                "timedOut": timed_out, "dumps": dumps}
     finally:
         for context in contexts:
             try:
@@ -234,6 +271,16 @@ def main():
     parser.add_argument("--frame", type=int, default=64 * 1024)
     parser.add_argument("--high-water", type=int, default=MIB, help="sender backpressure threshold, bytes")
     parser.add_argument("--states", default="", help="window state schedule, e.g. A=foreground,B=minimized")
+    parser.add_argument("--directions", default="",
+                        help="restrict bulk sending, e.g. 'A=B' or 'A=B,C'; default: every slot sends")
+    parser.add_argument("--ctl-mode", choices=["separate", "shared", "off"], default="separate",
+                        help="control pings on a dedicated channel vs interleaved into the bulk stream vs none")
+    parser.add_argument("--ctl-pings", choices=["both", "sender", "receiver"], default="both",
+                        help="with --ctl-mode separate: which side emits control pings, derived from --directions")
+    parser.add_argument("--allow-timeout", action="store_true",
+                        help="on run timeout, write evidence with partial data instead of aborting")
+    parser.add_argument("--stats-interval", type=float, default=5.0,
+                        help="seconds between WebRTC transport-stat snapshots; 0 disables")
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--tag", default="dc-matrix")
     parser.add_argument("--no-throttle-flags", action="store_true",
@@ -251,6 +298,19 @@ def main():
             raise SystemExit(f"browser executable for slot {name} not found: {executable}")
     args.flags = [] if args.no_throttle_flags else list(THROTTLE_FLAGS)
     states = parse_states(args.states, [name for name, _ in slots])
+    directions = {}
+    if args.directions:
+        for item in args.directions.split(","):
+            slot, _, targets = item.partition("=")
+            slot = slot.strip().upper()
+            if slot not in [name for name, _ in slots]:
+                raise SystemExit(f"unknown slot {slot!r} in --directions")
+            directions[slot] = [t.strip().upper() for t in targets.split(",") if t.strip()]
+            for target in directions[slot]:
+                if target not in [name for name, _ in slots]:
+                    raise SystemExit(f"unknown target slot {target!r} in --directions")
+    args.directions_map = directions
+    args.ctl_pings_map = ctl_pings_map(args.ctl_pings, directions, slots)
     args.tag = re.sub(r"[^A-Za-z0-9_.-]", "_", args.tag)
 
     # Serve bench.html over localhost HTTP: localhost is a secure context and the
@@ -260,11 +320,13 @@ def main():
     Thread(target=server.serve_forever, daemon=True).start()
     args.page_url = f"http://127.0.0.1:{server.server_port}/bench.html"
 
-    evidence = {"schema": "dc-matrix/1", "tag": args.tag,
+    evidence = {"schema": "dc-matrix/2", "tag": args.tag,
                 "generatedUtc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "config": {"mibPerDirection": args.mib, "frameBytes": args.frame,
                            "highWaterBytes": args.high_water, "throttleFlags": args.flags,
-                           "states": states},
+                           "states": states, "directions": directions,
+                           "ctlMode": args.ctl_mode, "ctlPings": args.ctl_pings,
+                           "statsIntervalSeconds": args.stats_interval},
                 "systemStart": system_snapshot(), "llmProcessesStart": llm_processes(),
                 "runs": []}
     with sync_playwright() as pw:
@@ -274,6 +336,8 @@ def main():
             run["versions"] = {name: run["versions"][name] for name, _ in slots}
             evidence["runs"].append(run)
             print(summarize(run), flush=True)
+            if run.get("timedOut"):
+                print(f"[{args.tag}] run {run_index} TIMED OUT — partial evidence captured", flush=True)
 
     evidence["systemEnd"] = system_snapshot()
     evidence["llmProcessesEnd"] = llm_processes()

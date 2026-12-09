@@ -22,6 +22,9 @@ const bench = (() => {
 
   const state = {
     self: "?", frameBytes: 64 * 1024, highWater: 1024 * 1024, totalBytes: 0,
+    ctlMode: "separate",       // "separate": pings on their own channel; "shared": pings ride the bulk channel; "off": none
+    ctlSend: null,             // null = this page pings every peer; array = only these peer labels
+    sendTo: null,              // null = send to every peer; otherwise array of peer labels
     conns: new Map(),          // peer label -> connection record
     visibility: [],            // [t, visibilityState, hasFocus] transitions
     lag: [],                  // event-loop lag samples (ms beyond the 50 ms schedule)
@@ -66,24 +69,60 @@ const bench = (() => {
     });
   }
 
-  // Control-message probe: 16-byte ping/pong on a dedicated channel, both directions,
-  // mirroring the app's send.offer/send.ack dispatch path under bulk-load contention.
+  // Control-message probe: 16-byte ping/pong, mirroring the app's send.offer/send.ack dispatch
+  // path under bulk contention. "separate" mode rides a dedicated DataChannel; "shared" mode
+  // interleaves pings into the bulk stream of the bench channel itself.
+  function ctlFrame(type, t0) {
+    const payload = new ArrayBuffer(16);
+    const view = new DataView(payload);
+    view.setUint8(0, type);
+    view.setFloat64(8, t0);
+    return payload;
+  }
+
+  function handleCtlFrame(conn, dc, data) {
+    const view = new DataView(data);
+    const type = view.getUint8(0);
+    const t0 = view.getFloat64(8);
+    if (type === 1) {          // ping -> echo pong with the original timestamp
+      conn.ctl.pingsGot += 1;
+      view.setUint8(0, 2);
+      dc.send(view);
+    } else if (type === 2) {   // pong -> round-trip sample
+      conn.ctl.pongsGot += 1;
+      if (conn.ctl.rtt.length < CAP.ctlRtt) conn.ctl.rtt.push(performance.now() - t0);
+    }
+  }
+
+  function setupChannel(conn, dc) {
+    dc.binaryType = "arraybuffer";
+    if (dc.label === "ctl") { setupControl(conn, dc); return; }
+    dc.bufferedAmountLowThreshold = Math.max(1, state.highWater >> 1);
+    conn.dc = dc;
+    dc.addEventListener("open", () => { conn.openAt = performance.now(); log(`${conn.label}: channel open`); });
+    dc.addEventListener("close", () => { conn.closeAt = performance.now(); });
+    dc.addEventListener("message", event => {
+      const data = event.data;
+      if (!(data instanceof ArrayBuffer)) { log(`${conn.label}: unexpected non-binary message`); return; }
+      if (data.byteLength === 16) {
+        const type = new DataView(data).getUint8(0);
+        if (type === 1 || type === 2) { handleCtlFrame(conn, dc, data); return; }
+      }
+      const now = performance.now();
+      const recv = conn.recv;
+      if (recv.frames === 0) recv.first = now; else recv.gaps.push(now - recv.last);
+      if (recv.gaps.length > CAP.gaps) recv.gaps.shift();
+      recv.last = now;
+      recv.frames += 1;
+      recv.bytes += data.byteLength;
+    });
+  }
+
   function setupControl(conn, dc) {
     conn.ctlDc = dc;
     dc.addEventListener("message", event => {
       const data = event.data;
-      if (!(data instanceof ArrayBuffer) || data.byteLength !== 16) return;
-      const view = new DataView(data);
-      const type = view.getUint8(0);
-      const t0 = view.getFloat64(8);
-      if (type === 1) {          // ping -> echo pong with the original timestamp
-        conn.ctl.pingsGot += 1;
-        view.setUint8(0, 2);
-        dc.send(view);
-      } else if (type === 2) {   // pong -> round-trip sample
-        conn.ctl.pongsGot += 1;
-        if (conn.ctl.rtt.length < CAP.ctlRtt) conn.ctl.rtt.push(performance.now() - t0);
-      }
+      if (data instanceof ArrayBuffer && data.byteLength === 16) handleCtlFrame(conn, dc, data);
     });
   }
 
@@ -91,14 +130,11 @@ const bench = (() => {
     state.ctlTimer = setInterval(() => {
       const now = performance.now();
       for (const conn of state.conns.values()) {
+        if (state.ctlSend && !state.ctlSend.includes(conn.label)) continue;
         const dc = conn.ctlDc;
         if (!dc || dc.readyState !== "open") continue;
-        const payload = new ArrayBuffer(16);
-        const view = new DataView(payload);
-        view.setUint8(0, 1);
-        view.setFloat64(8, now);
         try {
-          dc.send(payload);
+          dc.send(ctlFrame(1, now));
           conn.ctl.pingsSent += 1;
         } catch { /* channel closing */ }
       }
@@ -121,6 +157,9 @@ const bench = (() => {
     state.frameBytes = config.frameBytes;
     state.highWater = config.highWater;
     state.totalBytes = config.totalBytes;
+    state.sendTo = config.sendTo || null;
+    state.ctlMode = config.ctlMode || "separate";
+    state.ctlSend = config.ctlSend || null;
     document.addEventListener("visibilitychange", () =>
       state.visibility.push([performance.now(), document.visibilityState, document.hasFocus()]));
     try {
@@ -181,6 +220,7 @@ const bench = (() => {
     send.frameUsed = frame;
     const payload = new Uint8Array(frame);
     let sent = 0;
+    let nextCtl = performance.now() + CTL_INTERVAL_MS;
     send.t0 = performance.now();
     while (sent < state.totalBytes) {
       if (dc.bufferedAmount > state.highWater) {
@@ -192,6 +232,13 @@ const bench = (() => {
         send.bpWaits += 1;
         if (waitEnd - waitStart > send.bpMaxMs) send.bpMaxMs = waitEnd - waitStart;
         send.bpDrainBytes += Math.max(0, bufferedAtWait - dc.bufferedAmount);
+      }
+      const now = performance.now();
+      if (state.ctlMode === "shared" && now >= nextCtl) {
+        nextCtl = now + CTL_INTERVAL_MS;
+        dc.send(ctlFrame(1, now));
+        conn.ctl.pingsSent += 1;
+        continue;
       }
       const chunk = Math.min(frame, state.totalBytes - sent);
       dc.send(payload.subarray(0, chunk));
@@ -237,9 +284,15 @@ const bench = (() => {
   function start() {
     state.started = performance.now();
     startLagMonitor();
-    startControlPings();
+    if (state.ctlMode === "separate") startControlPings(); // shared mode pings ride the send loop
     startSampler();
-    for (const conn of state.conns.values()) void sendLoop(conn).catch(error => log(`${conn.label}: ${error}`));
+    for (const conn of state.conns.values()) {
+      if (state.sendTo && !state.sendTo.includes(conn.label)) {
+        conn.send.done = true; // direction restricted: this flow does not send
+        continue;
+      }
+      void sendLoop(conn).catch(error => log(`${conn.label}: ${error}`));
+    }
   }
 
   // ---- reporting ----
@@ -336,7 +389,43 @@ const bench = (() => {
     };
   }
 
-  return { init, offer, answer, complete, start, progress, dump };
+  // Filtered WebRTC transport statistics snapshot (polled by the harness during runs):
+  // SCTP transport (congestion window, smoothed RTT, receiver window, counters),
+  // the nominated candidate pair (RTT, bandwidth estimates), and per-channel counters.
+  function pick(row, fields) {
+    const out = {};
+    for (const field of fields) if (row[field] !== undefined) out[field] = row[field];
+    return out;
+  }
+
+  async function sctpStats() {
+    const out = {};
+    for (const [label, conn] of state.conns) {
+      const snapshot = { types: {}, sctp: null, transports: [], pairs: [], channels: [] };
+      try {
+        const stats = await conn.pc.getStats();
+        stats.forEach(row => {
+          snapshot.types[row.type] = (snapshot.types[row.type] || 0) + 1;
+          // Build-agnostic: any row carrying SCTP transport signals (type name differs across builds).
+          if (row.congestionWindow !== undefined || row.smoothedRoundTripTime !== undefined)
+            snapshot.sctp = pick(row, ["type", "smoothedRoundTripTime", "congestionWindow", "receiverWindow",
+              "messagesSent", "messagesReceived", "bytesSent", "bytesReceived"]);
+          if (row.type === "transport")
+            snapshot.transports.push(pick(row, ["dtlsState", "sctpState", "version"]));
+          if (row.type === "candidate-pair" && (row.nominated || row.state === "succeeded"))
+            snapshot.pairs.push(pick(row, ["state", "nominated", "currentRoundTripTime",
+              "availableOutgoingBitrate", "availableIncomingBitrate"]));
+          if (row.type === "data-channel")
+            snapshot.channels.push(pick(row, ["label", "state", "messagesSent", "messagesReceived",
+              "bytesSent", "bytesReceived"]));
+        });
+      } catch { /* stats unavailable */ }
+      out[label] = snapshot;
+    }
+    return out;
+  }
+
+  return { init, offer, answer, complete, start, progress, sctpStats, dump };
 })();
 window.bench = bench;
 </script>

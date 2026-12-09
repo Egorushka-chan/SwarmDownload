@@ -213,10 +213,13 @@ Explicitly do **not** do (carried from the static audit, still valid):
 - ~~Root cause of the Edge DataChannel anomaly (browser vs slot vs AV) undetermined~~
   **Browser factor established (§10): Edge is 4–9× slower than Opera on the same machine with no
   application code involved — in every slot position, every window state, and headless; no Edge
-  enterprise policies exist on this host.** The *mechanism inside Edge* is still unidentified —
-  and is now known to be **shared with Chrome** (§13): both Google-lineage builds ceiling at
-  ≈2.5 MiB/s per flow while Opera Neon (same Chromium 158 family) sustains 13–40 MiB/s.
-  Next probes: chrome://net-export trace comparison, WFP/Defender network-inspection check,
+  enterprise policies exist on this host.** The *mechanism* is still unidentified — and is now
+  known to be **shared with Chrome** (§13): both Google-lineage builds ceiling at ≈2.5 MiB/s per
+  flow while Opera Neon (same Chromium 158 family) sustains 13–40 MiB/s. The §14 mechanism
+  battery **exonerated every transport parameter** (frame size, sender buffer, control-message
+  placement — §14.7) and found the anomaly is a **bimodal, setup-time association state** with a
+  rare escape variant (§14.5). Next probes (plan item 6): chrome://net-export trace comparison
+  between a slow and an escaped association, WFP/Defender network-inspection check,
   alternate Edge/Chrome build or channel.
 - ~~§5 post-HTTP P2P drop unexplained~~ **Resolved: supply-side exhaustion (H-A), §10.2(4).**
   Cross-validated live in §11: with all-Opera links there is no post-HTTP phase at all (tail ≈ 0.2 s).
@@ -521,4 +524,141 @@ Edge↔Chrome is slow in **both** directions — the two slow builds do not comp
 - The mechanism search now has two slow builds (Edge, Chrome) and one fast build (Opera Neon)
   on identical hardware to diff; the §10.3(a) probes (net-export trace comparison,
   WFP/Defender inspection, alternate channels) apply to both slow browsers.
+- No production code changed in this step.
+
+## 14. Mechanism battery — flow / buffer / frame / control axes (2026-12-09)
+
+User-directed battery (§13 follow-up): identify whether the ceiling is per connection, per
+process, or shared; sweep sender buffers and message sizes; attribute control-message
+behavior; collect transport stats and build configs. Measurement-only: no production code,
+protocol semantics, or integrity guarantees touched; isolated temp profiles, persistent
+browser/OS settings untouched. Bench extensions: `--directions` (true 1-/2-/6-flow
+topologies), `--ctl-mode separate|shared|off` plus `--ctl-pings both|sender|receiver`
+(ping-source attribution), `--frame`, `--high-water`, `--allow-timeout` (capture stall
+evidence instead of aborting), a build-agnostic `getStats` poller, browser command-line
+capture, and `experiments/webrtc/analyze_mechanism.py` (per-config lines + per-tag medians +
+drain-shape signature from the 100 ms `bufferedAmount` series). Machine idle, fresh profiles,
+slot A foreground, 64 MiB per directed flow, 2 repeats per config unless stated. Evidence:
+`experiments/webrtc/.local/cross-m*.json`, duplicated under `experiments/webrtc/evidence/`.
+
+### 14.1 Flow scaling [MEASURED]
+
+| Topology | Edge per-flow (median) | Edge aggregate | Opera per-flow | Opera aggregate |
+| --- | --- | --- | --- | --- |
+| 1 flow (`A=B`) | 6.2 MiB/s | 6.2 | 16.8 | 16.8 |
+| 2 flows (`A=B,C`) | 8.0 | ≈16 | 21.4 | ≈43 |
+| 6 flows (mesh) | 2.8 | ≈11 (34 s) | 18.3 | ≈50–71 (5.4–7.6 s) |
+
+Neither a fixed per-connection cap nor a fixed per-process budget: Edge's per-flow rate
+*drops* 6.2 → 2.8 as associations are added while the aggregate saturates ≈11–13 MiB/s
+(matches the §13 all-Edge room aggregates); Opera scales near-linearly. Control RTT degrades
+with mesh contention on both builds (Opera p50 up to 22 ms; Edge 0.6–14 s with 20–32 s tails
+in slow-mode meshes).
+
+### 14.2 Sender buffer sweep [MEASURED]
+
+Single flow, `--high-water` 0.25 / 1 / 4 / 8 MiB: Edge 4.9–6.4 MiB/s, Opera 17.8–21.7 MiB/s —
+flat within noise on both builds, while threshold-event count varies 14 ↔ 340 per 64 MiB.
+Threshold-event overhead is ruled out; 4–8 MiB buffers slightly *degrade* Edge (4.9–5.5).
+
+**16 MiB sender buffer = permanent deadlock, both builds** (Edge ×3 timeouts + 1 shape
+capture; Opera ×1 timeout + 1 shape capture; `--allow-timeout`): the sender enqueues 16 MiB
+within the first second; the receiver receives all 16 MiB in ≈4 s (4.2–4.5 MiB/s during the
+flush); then zero progress for the remaining ≈370 s. The wire is idle, the ctl channel stays
+healthy (RTT p50 0.3–0.4 ms, n≈1516 of 1516 expected), event loop p99 ≈13 ms — yet the
+sender-side `bufferedAmount` never reaches the low-water mark, so the `bufferedamountlow`
+wait never resolves. Sender-side queue/accounting stall, not link congestion. The app's
+`BUFFER_LIMIT` (1 MiB) sits far below the cliff; treat ≥16 MiB per-association buffering as
+prohibited.
+
+### 14.3 Frame size sweep [MEASURED — interim claim retracted]
+
+16 / 64 / 128 / 256 KiB (256 KiB = negotiated `sctp.maxMessageSize`), single flow: Opera
+16.0–22.4 MiB/s (mild monotonic gain); **Edge slow mode 5.9–7.6 MiB/s at every size
+including 256 KiB** (256 KiB ×6 runs: 6.11–6.23; off-ping ×2: 5.89–5.98; 6-flow mesh with
+256 KiB: 39.5–43.2 s vs 32.7–35.5 s at 64 KiB — no gain). The interim "256 KiB cliff ×2.7"
+reading was an escape-mode artifact (§14.5), not a frame-size effect. Retracted.
+
+### 14.4 Control-message placement [MEASURED]
+
+Ping presence and placement do not move bulk throughput: ctl off / sender-only / receiver-only
+(separate channel) / shared (interleaved into the bulk stream) × frame 64/256 KiB — all slow
+(5.6–6.4 MiB/s, 26 runs across 10 configs after the early batches). The receiver-ping "poison"
+hypothesis is dead; sender pings on a separate channel don't help. In slow single-flow mode the
+separate-channel ctl RTT is ≈150 ms p50 regardless of placement — at 1 MiB high-water this
+equals one buffer-drain time (≈1 MiB / 6 MiB/s), i.e. control latency there is mostly queueing
+behind bulk, not a separate defect (hw 0.25 MiB → ctl p50 ≈51 ms, same rate).
+
+### 14.5 Escape mode [MEASURED — reproducibility counts]
+
+Census over **46 Edge single-flow runs across 14 configurations**: 42 runs in the slow mode
+(4.92–7.58 MiB/s), 4 escapes at 14.35 / 15.72 / 17.48 / 19.22 MiB/s. Escapes are fast for the
+whole transfer (first half ≈ second half: 12.3–15.9 MiB/s) — the mode is fixed at association
+setup, not switched mid-transfer. Escaped runs also show ctl RTT p50 12–18 ms instead of
+≈150 ms: the bulk ceiling and the §13.3(3) control-latency anomaly are one bimodal phenomenon.
+Mesh counterpart: `m4-e-shared6` escaped twice (completion 9.6/10.5 s, aggregate ≈36–40 MiB/s)
+vs ≈11 MiB/s in all slow meshes.
+
+Reproducibility: **every escape occurred in the two early batches** (m3-e-fr262144 ×2,
+m4-e-shared ×2); the immediate re-runs of the same configs — shared ×8 total (m4c ×6 + m4b ×2),
+fr256+both ×6 total (m4c ×4), 6-flow shared ×4 — produced **zero escapes** (26/26 slow across
+three later sessions). The two apparent "interventions" (in-stream pings; 256 KiB frames with
+bidirectional pings) that showed ×2.7 at n=2 in the first battery are escape artifacts at this
+sample size. No tested configuration induces the fast mode on demand. The clustering of escapes
+in one early time window (then ~40 min of continuous slow runs) suggests a host-level state
+window rather than per-association chance — unverified.
+
+### 14.6 Transport stats and build configs [MEASURED — negative result]
+
+`getStats()` exposes **no SCTP congestion signals on any build** (no `sctp-transport` rows; no
+`congestionWindow`/`smoothedRoundTripTime` fields anywhere; row-type census identical across
+Edge/Opera: certificate, candidate-pair, data-channel, local/remote-candidate, peer-connection,
+transport). `currentRoundTripTime` = 0 (loopback). The mode switch is therefore invisible to
+the stats API — in-run detection would need an active probe (ctl-RTT pattern). Browser command
+lines are recorded per run; harness-controlled flags are identical across builds; builds differ
+in Chromium revision (Edge 158.0.4370.61 @933a6f1, Opera Neon 141.0.6089.60 / Chromium
+158.0.8127.37 @b8c2be8).
+
+### 14.7 Findings vs hypotheses
+
+Measured (high confidence):
+1. The Edge slow mode is invariant to every tested transport parameter: flow count (per-flow),
+   sender buffer 0.25–8 MiB, frame 16–256 KiB, ping placement on/off/separate/shared.
+2. A rare escape mode (≈3× bulk, ≈10× lower ctl RTT) exists, is fixed at setup, appeared only
+   in one early time window (4/46 runs, 0/26 afterwards).
+3. Control latency and bulk throughput flip together — one phenomenon, not two.
+4. 16 MiB sender buffering deadlocks both builds identically (sender-side queue stall on an
+   idle wire).
+5. Opera Neon is insensitive to every axis tested (17.8–22.4 MiB/s single flow throughout).
+6. Main thread exonerated in every run of every battery (event-loop lag p99 ≈13 ms).
+
+Hypotheses (explicitly NOT established):
+- **H1 (mode-at-setup)**: a per-association state in the Google-lineage builds' SCTP/data-
+  channel path (congestion-controller or ACK-cadence variant, or a slower queueing path in the
+  network service) selected during establishment; escapes are setups that land in the fast
+  variant. Consistent with whole-run-fast shape, ctl/bulk co-bimodality, and config
+  invariance. Unverified.
+- **H2 (host-level differential)**: a Windows-level gate (network filtering/inspection,
+  scheduling) treating browser processes/ports differently, active in time windows — would
+  explain the temporal clustering of escapes. Untested; this is the target of the §10.3(a)/6
+  probes: `chrome://net-export` trace comparison between a slow and an escaped association,
+  netsh/WFP capture, Defender network-inspection check, alternate Edge/Chrome channel builds.
+- **H3 (sender-queue accounting deadlock)**: the 16 MiB stall is a libwebrtc/usrsctp-common
+  queue-accounting or cwnd-recovery defect (build-independent). Consistent with identical
+  behavior on both builds; unverified.
+
+### 14.8 Consequences
+
+- **No app-side transport tuning can fix Edge/Chrome rooms on this host.** Frame size, sender
+  buffer, and keepalive/ctl placement are all proven inert (14 configs, 46+ single-flow runs).
+  The production choices (`FRAME = 64 KiB`, control on separate channels, `BUFFER_LIMIT`
+  1 MiB) are exonerated as causes of the anomaly.
+- All-Opera remains the only fast topology; §11 acceptance records stand; mixed-browser rooms
+  stay blocked by the browser factor (§13.4).
+- New hard constraint for any future buffering strategy: never exceed ≈8 MiB buffered per
+  association; 16 MiB deadlocks permanently (§14.2).
+- Mechanism search proceeds to plan item 6 (network traces, Windows network-filtering
+  diagnostics, alternate builds) with a sharper target: a setup-time, per-association,
+  host-influenceable mode with a measurable signature (ctl RTT p50 ≤18 ms vs ≥150 ms at the
+  first probes).
 - No production code changed in this step.

@@ -14,18 +14,32 @@ no HTTP source, no SignalR, no SwarmDownload scheduler, no file dialogs.
     average drain rate (threshold identical to the app: `BUFFER_LIMIT` = 1 MiB, low
     threshold = half), plus a 100 ms `bufferedAmount` time series,
   - receiver frame inter-arrival gaps (raw samples + p50/p90/p99/max),
-  - control-message RTT on a dedicated tiny channel (`ctl`, 16-byte ping/pong every 250 ms,
-    both directions) — mirrors the app's `send.offer`/`send.ack` dispatch path under bulk
-    contention; added 2026-12-09 for the Chrome/Edge/Opera cross-screening,
+  - control-message RTT: 16-byte ping/pong every 250 ms, mirroring the app's
+    `send.offer`/`send.ack` dispatch path under bulk contention. Three placements:
+    `ctl-mode separate` (dedicated tiny `ctl` channel, the default), `ctl-mode shared`
+    (pings interleaved into the bulk stream from the sending loop), `ctl-mode off`;
+    with `separate`, `--ctl-pings both|sender|receiver` restricts which side emits
+    pings (derived from `--directions`). Added 2026-12-09 for the cross-screening and
+    the mechanism battery,
   - event-loop lag (50 ms setInterval drift), longtask counts,
   - window `visibilityState` transition log, ICE candidate-pair routes (incl.
-    `currentRoundTripTime`).
+    `currentRoundTripTime`), and a build-agnostic `getStats` snapshot poller
+    (SCTP/candidate-pair/data-channel rows + row-type census) when `--stats-interval > 0`
+    (neither Edge 158 nor Opera Neon 141 exposes SCTP congestion counters via getStats;
+    the census is recorded anyway).
   The sender mirrors `PeerBlocks.sendBlock` semantics: frame = min(frame, maxMessageSize),
   waits on `bufferedamountlow` above the high-water mark, one outstanding direction at a time.
 - `run_dc_matrix.py` — Playwright harness. Launches 2–3 persistent browser profiles from any
   combination of executables, performs the full SDP handshake through `page.evaluate`
   (no signaling server), applies per-slot window states, polls `bench.progress()` every second
-  (harness-side wall-clock time series per connection), and writes one evidence JSON.
+  (harness-side wall-clock time series per connection), records browser process command lines,
+  and writes one evidence JSON (`dc-matrix/2`). `--allow-timeout` captures partial evidence
+  (progress series + dumps, `timedOut: true`) instead of aborting — required for stall runs
+  such as the 16 MiB sender-buffer deadlock.
+- `summarize_dc.py` — per-flow table + per-browser-pair medians for cross-browser evidence.
+- `analyze_mechanism.py` — per-config comparison lines (rate, drain, backpressure, control
+  RTT, per-sample drain / stall share from the `bufferedAmount` series) + per-tag medians
+  for the mechanism battery (`cross-m*.json`).
 
 ## Experiments and what answers them
 
@@ -38,6 +52,10 @@ no HTTP source, no SignalR, no SwarmDownload scheduler, no file dialogs.
 | S5 | Is the post-HTTP aggregate drop per-connection or supply exhaustion? | inspect `progressSeries` of a mesh run: if fast links finish early and slow links keep their rate, the drop is exhaustion (H-A), not throttling |
 | S6 | Is the bottleneck Edge-specific or Chromium-wide? (Chrome added 2026-12-09) | `--browser-a Chrome --browser-b Chrome --browser-c Chrome`; compare with S1/S2 |
 | S7 | Cross-browser pairs under a Latin square (every browser in every slot once) | (Edge,Chrome,Opera), (Chrome,Opera,Edge), (Opera,Edge,Chrome) — every browser pair appears in both directions |
+| M1 | Is the ceiling per connection, per process, or shared? (mechanism battery 2026-12-09) | `--directions A=B` (1 flow), `--directions A=B,C` (2 flows), default mesh (6 flows), one browser build; compare per-flow vs aggregate |
+| M2 | Does the sender-buffer size change the ceiling? | `--high-water 262144/1048576/4194304/8388608/16777216` on a single flow; 16 MiB deadlocks both builds (`--allow-timeout` to capture the stall) |
+| M3 | Does the message size change the ceiling? | `--frame 16384/65536/131072/262144` (256 KiB = negotiated `sctp.maxMessageSize`) |
+| M4 | Does control-message placement change bulk throughput? | `--ctl-mode shared` vs `separate` vs `off`, plus `--ctl-pings sender/receiver` for attribution |
 
 Controls required for every run (recorded in the evidence JSON): system available memory and
 swap at start/end, LLM-process presence (`llmProcessesStart/End`), browser process RSS and page
@@ -77,8 +95,9 @@ Notes:
 - `--repeat N` reruns the whole matrix with fresh profiles; compare medians, not single runs.
 - `--no-throttle-flags` removes the backgrounding-suppression flags; use it to test whether
   Edge's own efficiency mode (not the harness flags) is responsible.
-- Evidence JSONs live under `experiments/webrtc/.local/` (gitignored). Copy summaries into
-  `docs/PERFORMANCE_AUDIT.md` once findings are established.
+- Evidence JSONs live under `experiments/webrtc/.local/` (gitignored) and are duplicated into
+  `experiments/webrtc/evidence/` once findings are established (same convention as
+  `experiments/room/evidence/`); summaries go into `docs/PERFORMANCE_AUDIT.md`.
 - This benchmark intentionally contains **no application code**: it measures the browser
   network stack and process scheduling only. Findings here justify (but do not replace) the
   2 GiB acceptance runs through the real entry points required by AGENTS.md.
