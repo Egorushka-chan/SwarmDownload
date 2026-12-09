@@ -165,8 +165,9 @@ All experiments reuse `experiments/room/run_ranges_windows.py` and the acceptanc
 
 - **E2 — Browser-swap matrix (decisive for the Edge anomaly).** **Screening phase done
   2026-12-09 via the isolated matrix (§10): slowness follows Edge, not the slot, not the window
-  state.** The 2 GiB acceptance runs through the real entry points remain open as the validation
-  step.
+  state.** Validation step done 2026-12-09: 2 GiB acceptance runs through the real entry points
+  with three Opera clients met the 2.3× target (§11); Edge-involving 2 GiB remains blocked by
+  the §10 anomaly.
 - **E3 — Edge throttling controls.** Repeat E2(a) with Edge efficiency-mode/sleeping-tabs disabled
   via flags and edge://settings/system (record what was changed), and with process priority pinned
   by the harness. Check whether `dc.assemble` converges to the Opera↔Opera level.
@@ -178,9 +179,9 @@ All experiments reuse `experiments/room/run_ranges_windows.py` and the acceptanc
   `dc.assemble` / `send.ack`. Must not change protocol semantics for acceptance runs. Note
   `PeerConnection.maxMessageSize` falls back to 16 KiB if `rtc.sctp` is unavailable — log the
   negotiated value.
-- **E6 — Incremental WASM SHA-256 for export.** Prototype in a scratch page; compare `digestMs` +
-  `hashMs` against noble at 2 GiB. Keep double-verification semantics (in-pipe digest + saved-file
-  re-hash). Expected cut: ~46 s of hashing → a few seconds.
+- **E6 — Incremental WASM SHA-256 for export.** **Done 2026-12-09 (§12)** — implemented in-app
+  (`hash-wasm`, both export passes, semantics preserved); measured export 19.6–25.0 s at 2 GiB,
+  was 52.4–60.0 s. The optional SIMD investigation is recorded in §12.1 as not needed for targets.
 - **E7 — Memory budget check.** Re-run with `--measure-resources` to record peak RSS per client
   alongside E1 spans (confirms the bounded-memory claim: 4096 samples/category, 1 MiB send limit,
   5 MiB receive guard).
@@ -194,7 +195,7 @@ All experiments reuse `experiments/room/run_ranges_windows.py` and the acceptanc
 | R1 | Root-cause the Edge DataChannel anomaly via E2/E3/E4; if browser-specific throttling is confirmed, document it as a measurement-environment constraint and/or neutralize it in the harness (flags/priority), **not** in app code | Up to ≈2.6–2.7× speedup (meets 2.3× target) | Low–medium (experiments only) | None — measurement/harness change |
 | R2 | Pipeline the block protocol: bounded window of k blocks in flight per connection, keep per-block SHA-256 verification and ack-after-commit semantics | Recovers ~25% per-connection stop-and-wait loss; matters after R1 | Medium | Window bounded → memory bounded; ack-after-commit preserved |
 | R3 | Larger DataChannel frames (up to negotiated `sctp.maxMessageSize`) | Fewer message events; helps if dispatch latency is the cause | Low | No semantic change; frame size already negotiated per peer |
-| R4 | Incremental WASM SHA-256 for both export passes (E6) | Cuts ~40 s of the 54–70 s export tail at 2 GiB | Medium | Same verification semantics; memory bounded by chunk size |
+| R4 | Incremental WASM SHA-256 for both export passes (E6) — **done 2026-12-09, §12**: measured export 19.6–25.0 s at 2 GiB (was 52.4–60.0 s); noble removed | Cuts ~40 s of the 54–70 s export tail at 2 GiB — confirmed (~30–38 s cut) | Medium | Same verification semantics; memory bounded by chunk size — confirmed, peak WS also dropped |
 | R5 | Serialize/overlap the three concurrent end-of-run exports under CPU contention | Minor; removes export inflation in swarm | Medium | Export still verifies full file before declaring success |
 
 Explicitly do **not** do (carried from the static audit, still valid):
@@ -216,9 +217,14 @@ Explicitly do **not** do (carried from the static audit, still valid):
   next probes: chrome://net-export trace comparison, WFP/Defender network-inspection check,
   alternate Edge build/channel.
 - ~~§5 post-HTTP P2P drop unexplained~~ **Resolved: supply-side exhaustion (H-A), §10.2(4).**
-- Memory peaks not recorded for any 2 GiB run yet (`--measure-resources` not passed) — E7.
-- E1 evidence lives under `experiments/room/.local/` which is **gitignored**; if the evidence must
-  survive in git, copy `2gib-e1.json` / `smoke-288.json` to `experiments/room/evidence/`.
+  Cross-validated live in §11: with all-Opera links there is no post-HTTP phase at all (tail ≈ 0.2 s).
+- ~~Memory peaks not recorded for any 2 GiB run yet (`--measure-resources` not passed) — E7.~~
+  **Done for the all-Opera runs (§11.1): peak working set 2.14–2.42 GiB per client, system
+  available ≥ 37.9 GiB, swap ≤ 173 MiB.** The numeric memory-budget criterion itself remains
+  open (no agreed threshold to measure against).
+- E1 evidence lives under `experiments/room/.local/` which is **gitignored**. The §11 all-Opera
+  evidence is duplicated into git at `experiments/room/evidence/2gib-opera-{screening,repeat}.json`
+  (+ `-system.jsonl`); older `2gib-e1.json` / `smoke-288.json` remain gitignored unless copied.
 
 ## 9. Constraints for any future work (unchanged)
 
@@ -298,3 +304,150 @@ memory, page faults, LLM-process presence recorded per run). Evidence JSONs live
 `experiments/webrtc/.local/` (gitignored). The §10.2(4) analysis used the existing
 `experiments/room/.local/e1-results/2gib-e1.json` (`dc.assemble` samples per connection label,
 20 s bins).
+
+## 11. All-Opera 2 GiB validation benchmark (2026-12-09)
+
+Executes §10.3 option (b): validate the architecture against the 2.3× acceptance target with
+three Opera clients, independently of the Edge transport anomaly. User-directed; no application
+behavior changed (working tree clean apart from measurement-only helpers). Two full `comparison`
+runs (swarm then solo) through the real entry points, fresh temp profiles each run.
+
+Method: `run_ranges_windows.py --mode comparison --mib 2048 --limits 3.2 4 3.6
+--measure-resources`, all three slots = Opera Neon 141.0.6089.60 (Chromium 158.0.8127.37),
+PostgreSQL 17 (Docker, localhost). Unchanged from the original benchmark: deterministic ZIP64
+fixture 2 147 483 884 B (SHA-256 `1b250ccddc308ada7c3654f793cabd478b6e792fbee35b458c778c576725dc84`),
+block size 4 MiB (513 blocks), per-slot HTTP pacing over loopback, direct WebRTC, protocol and
+integrity guarantees. New measurement-only helpers (committed):
+`experiments/room/observe_system.py` (system memory/swap/CPU + LLM-process presence every 2 s,
+same pattern as the §10 matrix) and `experiments/room/summarize_ranges.py` (report extraction).
+Evidence: `experiments/room/.local/e1-results/2gib-opera-{screening,repeat}.json` (+ `.log`,
+`.system.jsonl`), duplicated into git under `experiments/room/evidence/`.
+
+### 11.1 Results
+
+| Metric | Screening | Repeat |
+| --- | --- | --- |
+| Swarm T₃ | 268.865 s | 260.172 s |
+| Solo T₁ | 708.896 s | 707.615 s |
+| **Speedup T₁/T₃** | **2.637×** | **2.720×** |
+| HTTP group end | 208.8 s | 204.5 s |
+| Last DataChannel receipt | 209.0 s | 204.7 s |
+| Global P2P tail | 0.2 s | 0.2 s |
+| Export started (A/B/C) | 208.8 / 209.0 / 209.0 s | 204.7 / 204.5 / 204.7 s |
+| Copies saved (A/B/C) | 268.9 / 267.8 / 265.9 s | 260.2 / 259.7 / 259.8 s |
+| P2P receipts (A/B/C) | 352 / 324 / 346 | 356 / 321 / 345 |
+| Export total (A/B/C) | 60.0 / 58.8 / 56.9 s | 55.5 / 55.1 / 55.1 s |
+| Peak working set (A/B/C) | 2.271 / 2.421 / 2.419 GiB | 2.377 / 2.295 / 2.411 GiB |
+| Solo peak working set | 2.162 GiB | 2.140 GiB |
+
+Both runs verified: every exported copy equals the expected SHA-256 (independently re-read from
+disk by the harness), all receipts' block SHA-256 matched the source, HTTP 206/Content-Range
+responses matched assignments, every receipt route `host`↔`host` UDP. HTTP accounting identical
+in both runs and to the original benchmark: 97 work requests, 2 139 095 276 B, `repeatedWorkBytes = 0`;
+6 control requests, 25 165 824 B (16 777 216 B mandatory re-checks). Solo: 103 work requests,
+0 repeated bytes.
+
+Per-connection DataChannel (`dc.assemble`, exact bytes/total time; six flows concurrent with HTTP):
+
+| Connection | Screening n / rate | Repeat n / rate |
+| --- | --- | --- |
+| A←B | 189 / 25.9 MiB/s | 192 / 23.5 MiB/s |
+| A←C | 163 / 22.0 MiB/s | 164 / 22.1 MiB/s |
+| B←A | 159 / 25.0 MiB/s | 155 / 23.1 MiB/s |
+| B←C | 165 / 22.9 MiB/s | 166 / 23.3 MiB/s |
+| C←A | 151 / 20.7 MiB/s | 154 / 24.4 MiB/s |
+| C←B | 195 / 26.8 MiB/s | 191 / 24.7 MiB/s |
+
+Control plane: `send.offer` 5.6–10.9 ms, `send.ack` 44.6–65.5 ms, `send.buffered` peaks at
+1 114 112 B (= 1 MiB limit + one frame) on every connection. Commit chain (`worker.commitTotal`)
+mean 9.2–19.2 ms, n = 513 per client — matches §3.2, not a bottleneck. Export decomposition
+unchanged in shape: noble in-pipe digest ≈ 23 s + saved-file re-hash ≈ 23 s dominate the 55–60 s tail.
+
+### 11.2 Findings
+
+1. **[CONFIRMED — acceptance target met without Edge]** Speedup 2.637× and 2.720× ≥ 2.3×, in the
+   2.6–2.7× band §3.4 predicted for all-Opera links. Swarm completion is bounded by the slowest
+   HTTP share (A, ~203–209 s) plus the serial export tail — exactly the modeled arithmetic.
+2. **[CONFIRMED — P2P collection tail eliminated]** Global tail between the last HTTP work byte
+   and the last receipt is ~0.2 s (was ~160–190 s with Edge in the room). Per-client tails are
+   −1.2…6.3 s: during the HTTP phase receivers keep up with block production at 20.7–26.8 MiB/s
+   per connection, so P2P demand is satisfied before HTTP production stops. This validates the
+   §10.2(4) supply-exhaustion model — with all links fast there is no post-HTTP phase at all.
+3. **[MEASURED]** Uniform connection quality: all six directed flows within 20.7–26.8 MiB/s
+   under concurrent HTTP+P2P load (vs 36–38 MiB/s idle single-flow Opera↔Opera, §10.2(3));
+   the spread is load contention, not a per-link ceiling. Throughput is far above demand at
+   2 GiB scale.
+4. **[MEASURED — E7 memory]** Peak working set 2.14–2.42 GiB per client at ~0.54 s sampling
+   (working set double-counts shared pages; same method as the original benchmark's
+   1.655–2.344 GiB). System pressure negligible: available memory never below 37.9 GiB
+   (≤41.4% used), swap ≤173 MiB. Bounded-memory design holds on the whole path (1 MiB send cap,
+   5 MiB receive guard, bounded E1 collectors). The numeric memory-budget criterion remains open
+   (no agreed threshold).
+5. **[MEASURED — LLM activity]** Zero processes matching the §10 LLM pattern
+   (`lm studio|ollama|llama.exe|lmstudio`) in 1 042 samples across both runs.
+6. **Reproducibility**: speedup spread 2.637–2.720× (0.083), swarm 260–269 s, solo
+   707.6–708.9 s, per-connection rates within ±2.1 MiB/s, export tails 55–60 s, identical HTTP
+   accounting. Two runs are sufficient to establish the ≥2.3× result given both runs clear the
+   target with ≥0.3× margin.
+7. **Ceiling note**: with the current export tail, all-Opera completion ≥ slowest HTTP share +
+   ~52 s ≈ 255 s → ceiling ≈ 2.78×. The literal 3× still requires R4 (cheaper export) or
+   different limits; R1/R2/R3 (Edge root-cause, pipelining, frame size) are not needed for the
+   2.3× target on this topology.
+
+Caveats: (a) the block-map UI capture (harness pagination of `· HTTP` cells) recorded only 92 of
+B's 189 HTTP blocks in the screening run and 1 of 103 in the repeat solo — harness capture
+artifacts; authoritative accounting is the source log plus receipts and independent digests, all
+of which are complete and verified. (b) The 2 GiB benchmark remains blocked for Edge-involving
+combinations by the §10 anomaly; option (a) (Edge mechanism) investigations are still open and
+unscheduled. (c) Evidence is duplicated into git under `experiments/room/evidence/`
+(`2gib-opera-{screening,repeat}.json` + `-system.jsonl`); the same files plus console logs stay
+under gitignored `.local/e1-results/`.
+
+## 12. Export hashing migrated to streaming WASM SHA-256 (2026-12-09)
+
+User-approved optimization (R4 / E6 from §6–§7). No verification semantics changed: the export
+still computes an in-pipe digest while writing and independently re-hashes the saved file, both
+chunked and memory-bounded. Only the hashing engine changed: the two export passes in
+`opfs.worker.ts` now use incremental WASM SHA-256 (`src/client/src/blocks/streamHash.ts`,
+`hash-wasm@4.13.0`) instead of `@noble/hashes`; `@noble/hashes` was removed from the client
+dependencies. Per-block hashing stays on native `crypto.subtle` (≈3 ms/block, unchanged). Worker
+bundle grew 10.7 → 23.7 kB (inlined WASM); digest verified against an independent SHA-256
+implementation before the E2E run.
+
+E2E validation through the real entry points (three Opera Neon clients, 2 GiB fixture, all
+integrity checks green: independent disk digests, per-receipt block hashes, reference compare,
+read-back verification, `repeatedWorkBytes = 0`, routes `host`↔`host` UDP). Evidence:
+`experiments/room/.local/e1-results/2gib-opera-fast.json`, duplicated to
+`experiments/room/evidence/` (+ `-system.jsonl`).
+
+### 12.1 Export decomposition, before → after (2 GiB)
+
+| Metric | Before (noble, §11) | After (WASM) |
+| --- | --- | --- |
+| In-pipe digest `digestMs` | 22.5–23.3 s | 5.5–5.7 s |
+| Saved-file re-hash `hashMs` | 21.9–24.1 s | 5.6–6.2 s |
+| Export total, solo | 52.4 s | 19.6 s |
+| Export total, swarm A/B/C | 60.0 / 58.8 / 56.9 s | 25.0 / 23.9 / 21.7 s |
+| Peak working set, solo | 2.140–2.162 GiB | 1.474 GiB |
+| Peak working set, swarm A/B/C | 2.271–2.421 GiB | 1.549–1.584 GiB |
+
+The effective update rate is ≈380–400 MB/s per pass — 4× noble's ≈95 MB/s and well below the
+vendor's SIMD figures; the SIMD module likely did not engage. Chasing it is optional: the export
+tail is no longer dominant, and remaining export time is dominated by the 2 GiB file write plus
+OPFS read (`pipeMs` − `digestMs` ≈ 10.5–13.7 s, `readMs` ≈ 0.5 s), which hashing cannot remove.
+The lower peak working set suggests noble's JS buffers were also a memory contributor.
+
+### 12.2 Fast routine test profile (user decision)
+
+Routine speedup tests now run the 2 GiB fixture with doubled source limits 6.4/8/7.2 MiB/s
+(user-selected option; keeps 513 blocks, multi-GiB OPFS and export passes, and the memory check
+in every routine test). Acceptance-grade runs keep 3.2/4/3.6 MiB/s; the §11 records (2.637× /
+2.720×) remain the acceptance baseline. Documented in `experiments/room/README.md`.
+
+Fast-profile validation run: swarm 131.004 s, solo 353.301 s (HTTP end 333.7 s + export
+19.6 s) → **speedup 2.697×** ≥ 2.3×. HTTP group end 105.8 s, global P2P tail 0.2 s, per-connection
+24.8–28.0 MiB/s, commit chain mean 9.2–11.7 ms, peak working set 1.47–1.58 GiB per client,
+system available ≥ 38.7 GiB, swap ≤ 165 MiB, zero LLM processes in 261 samples. Solo test time
+target ≈5 min: measured 5 min 53 s (2× faster than the 708.9 s baseline); residual time is
+paced HTTP (333.7 s vs 320 s theoretical — control re-checks and block-boundary pacing) plus a
+19.6 s export.

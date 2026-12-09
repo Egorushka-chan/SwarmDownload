@@ -1,0 +1,284 @@
+"""E2 screening: isolated in-memory WebRTC DataChannel matrix benchmark.
+
+No OPFS, no HTTP source, no SignalR, no SwarmDownload scheduler: pages talk
+over direct host-to-host DataChannels only (see bench.html). The harness
+launches browser slots from any combination of executables, drives signaling
+through page.evaluate, controls window states, and records harness-side
+progress time series plus system state into one evidence JSON.
+
+Usage (screening, 64 MiB per directed connection):
+
+  python experiments/webrtc/run_dc_matrix.py ^
+    --browser-a "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" ^
+    --browser-b "%LOCALAPPDATA%/Programs/Opera Neon/<ver>/opera.exe" ^
+    --mib 64 --states A=foreground,B=background ^
+    --evidence experiments/webrtc/.local/screen-mixed.json
+"""
+
+import argparse
+from functools import partial
+import json
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+
+import psutil
+from playwright.sync_api import sync_playwright
+
+MIB = 1024 ** 2
+HERE = Path(__file__).resolve().parent
+LOCAL = HERE / ".local"
+LLM_PATTERN = re.compile(r"(lm[ -]?studio|ollama|llama\.exe|lmstudio)", re.I)
+# Same flags as the room harness: they suppress *backgrounding* throttling, so any
+# remaining slowness is attributable to the browser itself or to window state.
+THROTTLE_FLAGS = ["--no-first-run", "--disable-features=msEdgeFirstRunExperience",
+                  "--disable-background-timer-throttling", "--disable-renderer-backgrounding",
+                  "--disable-backgrounding-occluded-windows"]
+STATES = ("foreground", "background", "minimized", "occluded")
+
+
+def parse_states(schedule, slots):
+    states = {name: "background" for name in slots}
+    if schedule:
+        for item in schedule.split(","):
+            name, _, value = item.partition("=")
+            name, value = name.strip(), value.strip()
+            if value not in STATES:
+                raise SystemExit(f"unknown window state {value!r} (expected one of {STATES})")
+            if name not in states:
+                raise SystemExit(f"unknown slot {name!r}")
+            states[name] = value
+    if not any(value == "foreground" for value in states.values()):
+        states[slots[0]] = "foreground"
+    return states
+
+
+def system_snapshot():
+    memory = psutil.virtual_memory()
+    swap = psutil.swap_memory()
+    return {"availableMiB": round(memory.available / MIB, 1),
+            "usedPercent": memory.percent,
+            "swapUsedMiB": round(swap.used / MIB, 1)}
+
+
+def llm_processes():
+    found = []
+    for proc in psutil.process_iter(["name", "pid"]):
+        try:
+            name = proc.info["name"] or ""
+            if LLM_PATTERN.search(name):
+                found.append({"name": name, "pid": proc.info["pid"]})
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            continue
+    return found
+
+
+def browser_pids(profile):
+    pids = []
+    for proc in psutil.process_iter(["cmdline", "name"]):
+        try:
+            args = proc.info["cmdline"] or []
+            if f"--user-data-dir={profile}" in args and not any(a.startswith("--type=") for a in args):
+                pids.append(proc.pid)
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            continue
+    return pids
+
+
+def process_stats(pids):
+    rows = []
+    for pid in pids:
+        try:
+            proc = psutil.Process(pid)
+            row = {"pid": pid, "rssMiB": round(proc.memory_info().rss / MIB, 1)}
+            try:
+                row["pageFaults"] = proc.num_page_faults()
+            except Exception:
+                pass
+            rows.append(row)
+        except psutil.NoSuchProcess:
+            continue
+    return rows
+
+
+def minimize(cdp):
+    window = cdp.send("Browser.getWindowForTarget")
+    cdp.send("Browser.setWindowBounds",
+             {"windowId": window["windowId"], "bounds": {"windowState": "minimized"}})
+
+
+def place(cdp, bounds):
+    window = cdp.send("Browser.getWindowForTarget")
+    cdp.send("Browser.setWindowBounds", {"windowId": window["windowId"], "bounds": bounds})
+
+
+def apply_states(pages, cdps, states):
+    front = next(name for name, value in states.items() if value == "foreground")
+    rect = {"left": 0, "top": 0, "width": 1100, "height": 850, "windowState": "normal"}
+    for name, page in pages.items():
+        value = states[name]
+        if value == "minimized":
+            minimize(cdps[name])
+        elif value == "occluded":
+            place(cdps[name], rect)
+    place(cdps[front], rect)
+    pages[front].bring_to_front()
+
+
+def exchange_signals(pages, slots):
+    """Full SDP handshake for every unordered pair; the lower slot offers."""
+    for index, offerer in enumerate(slots):
+        for answerer in slots[index + 1:]:
+            sdp = pages[offerer].evaluate(f"bench.offer({json.dumps(answerer)})")
+            answer = pages[answerer].evaluate(f"bench.answer({json.dumps(offerer)}, {json.dumps(sdp)})")
+            pages[offerer].evaluate(f"bench.complete({json.dumps(answerer)}, {json.dumps(answer)})")
+
+
+def collect_progress(pages, slots, timeout_s):
+    series = []
+    deadline = time.time() + timeout_s
+    while True:
+        snapshot = {name: pages[name].evaluate("bench.progress()") for name in slots}
+        series.append({"t": round(time.time(), 3), "conns": snapshot})
+        done = all(conn["done"] for snap in snapshot.values() for conn in snap["conns"].values())
+        if done:
+            return series
+        if time.time() > deadline:
+            raise SystemExit("benchmark timed out; check that all channels opened")
+        time.sleep(1.0)
+
+
+def summarize(run):
+    """One line per directed connection: rate, backpressure waits, gap percentiles."""
+    lines = []
+    for name, dump in run["dumps"].items():
+        for peer, conn in dump["conns"].items():
+            send = conn["send"]
+            recv = conn["recv"]
+            lines.append(
+                f"  {name} -> {peer}: sent {send['bytes'] / MIB:8.1f} MiB in "
+                f"{send['durationMs'] / 1000:7.1f} s = {send['rateMibPerSecond'] or 0:6.2f} MiB/s | "
+                f"recv {recv['bytes'] / MIB:8.1f} MiB @ {recv['rateMibPerSecond'] or 0:6.2f} MiB/s | "
+                f"bpWaits {send['bpWaits']:5d} bpWait {send['bpWaitMs'] / 1000:7.1f} s "
+                f"drain {send['bpDrainRateMibPerSecond'] or 0:6.2f} MiB/s | "
+                f"gaps p50 {recv['gapP50'] or 0:6.2f} p99 {recv['gapP99'] or 0:7.2f} max {recv['gapMax'] or 0:8.2f} ms | "
+                f"sctpMax {conn['sctpMaxMessageSize']} lag p99 {dump['lag']['p99'] or 0:.1f} ms")
+    return "\n".join(lines)
+
+
+def run_once(pw, args, slots, states, run_index):
+    work = LOCAL / args.tag / f"run-{run_index}"
+    work.mkdir(parents=True, exist_ok=True)
+    pages, cdps, versions = {}, {}, {}
+    contexts = []
+    try:
+        for name, executable in slots:
+            profile = work / f"profile-{name}"
+            context = pw.chromium.launch_persistent_context(
+                str(profile), executable_path=str(executable), headless=args.headless,
+                args=args.flags)
+            contexts.append(context)
+            page = context.pages[0]
+            page.goto(args.page_url)
+            page.wait_for_function("() => window.bench !== undefined")
+            page.evaluate("config => bench.init(config)", {
+                "self": name, "frameBytes": args.frame, "highWater": args.high_water,
+                "totalBytes": int(args.mib * MIB)})
+            cdp = context.new_cdp_session(page)
+            cdps[name] = cdp
+            version = cdp.send("Browser.getVersion")
+            versions[name] = {"executable": str(executable), "product": version.get("product"),
+                              "revision": version.get("revision"), "userAgent": version.get("userAgent")}
+            pages[name] = page
+        names = [name for name, _ in slots]
+        apply_states(pages, cdps, states)
+        exchange_signals(pages, names)
+        time.sleep(2.0)  # let ICE connect and channels open
+        for page in pages.values():
+            page.evaluate("bench.start()")
+        series = collect_progress(pages, names, timeout_s=int(args.mib * 4 + 120))
+        time.sleep(3.0)  # grace for in-flight frames
+        dumps = {name: pages[name].evaluate("bench.dump()") for name in names}
+        processes = {name: process_stats(browser_pids(work / f"profile-{name}")) for name in names}
+        return {"versions": versions, "processes": processes,
+                "memoryEnd": system_snapshot(), "progressSeries": series, "dumps": dumps}
+    finally:
+        for context in contexts:
+            try:
+                context.close()
+            except Exception:
+                pass
+        time.sleep(1.0)
+        for name in [slot[0] for slot in slots]:
+            profile = work / f"profile-{name}"
+            for _ in range(20):
+                if not browser_pids(profile):
+                    break
+                time.sleep(0.5)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--browser-a", type=Path, required=True)
+    parser.add_argument("--browser-b", type=Path, required=True)
+    parser.add_argument("--browser-c", type=Path)
+    parser.add_argument("--mib", type=float, default=64.0, help="bytes sent per directed connection")
+    parser.add_argument("--frame", type=int, default=64 * 1024)
+    parser.add_argument("--high-water", type=int, default=MIB, help="sender backpressure threshold, bytes")
+    parser.add_argument("--states", default="", help="window state schedule, e.g. A=foreground,B=minimized")
+    parser.add_argument("--repeat", type=int, default=1)
+    parser.add_argument("--tag", default="dc-matrix")
+    parser.add_argument("--no-throttle-flags", action="store_true",
+                        help="launch browsers without backgrounding-throttling suppression")
+    parser.add_argument("--headless", action="store_true",
+                        help="launch browsers headless (network-service probe, no window effects)")
+    parser.add_argument("--evidence", type=Path, required=True)
+    args = parser.parse_args()
+
+    slots = [("A", args.browser_a), ("B", args.browser_b)]
+    if args.browser_c:
+        slots.append(("C", args.browser_c))
+    for name, executable in slots:
+        if not executable.exists():
+            raise SystemExit(f"browser executable for slot {name} not found: {executable}")
+    args.flags = [] if args.no_throttle_flags else list(THROTTLE_FLAGS)
+    states = parse_states(args.states, [name for name, _ in slots])
+    args.tag = re.sub(r"[^A-Za-z0-9_.-]", "_", args.tag)
+
+    # Serve bench.html over localhost HTTP: localhost is a secure context and the
+    # origin matches the application's own threat model.
+    handler = partial(SimpleHTTPRequestHandler, directory=str(HERE))
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    Thread(target=server.serve_forever, daemon=True).start()
+    args.page_url = f"http://127.0.0.1:{server.server_port}/bench.html"
+
+    evidence = {"schema": "dc-matrix/1", "tag": args.tag,
+                "generatedUtc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "config": {"mibPerDirection": args.mib, "frameBytes": args.frame,
+                           "highWaterBytes": args.high_water, "throttleFlags": args.flags,
+                           "states": states},
+                "systemStart": system_snapshot(), "llmProcessesStart": llm_processes(),
+                "runs": []}
+    with sync_playwright() as pw:
+        for run_index in range(1, args.repeat + 1):
+            print(f"[{args.tag}] run {run_index}/{args.repeat}: states={states}", flush=True)
+            run = run_once(pw, args, slots, states, run_index)
+            run["versions"] = {name: run["versions"][name] for name, _ in slots}
+            evidence["runs"].append(run)
+            print(summarize(run), flush=True)
+
+    evidence["systemEnd"] = system_snapshot()
+    evidence["llmProcessesEnd"] = llm_processes()
+    args.evidence.parent.mkdir(parents=True, exist_ok=True)
+    args.evidence.write_text(json.dumps(evidence, indent=1), encoding="utf-8")
+    server.shutdown()
+    print(f"evidence written to {args.evidence}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

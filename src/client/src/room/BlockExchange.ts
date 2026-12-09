@@ -1,5 +1,6 @@
 import type { OpfsStorage } from "../blocks/OpfsStorage";
 import { BlockIntegrityError } from "../blocks/BlockProcessor";
+import { e1 } from "../perf/e1";
 import type { Checkpoint } from "../blocks/opfsMessages";
 import type { Route } from "./PeerConnection";
 import type { Pulse } from "./latch";
@@ -48,9 +49,13 @@ export async function exchangeBlocks({ peer, member, blocks }: RoomPeer, exchang
       commit: async (block, index) => {
         try {
           const firstCopy = !known.has(index);
+          const tWorker = performance.now();
           await p2p.process(block, signal);
+          const tRpc = performance.now();
           if (recovery.has(index)) recovery.accept(index);
           await session.commitPeer(index);
+          e1.span("commit.worker", member.slot, tWorker, tRpc, index);
+          e1.span("commit.rpc", member.slot, tRpc, performance.now(), index);
           if (firstCopy) {
             const { start, end } = range(index);
             events.received({ index, sha256: block.expectedSha256, source: "P2P", start, end,

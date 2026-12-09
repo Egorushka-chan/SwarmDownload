@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SwarmDownload isolated DataChannel benchmark</title>
+<style>body { font: 13px monospace; margin: 1rem; } #log { white-space: pre-wrap; }</style>
+</head>
+<body>
+<h1>Isolated WebRTC DataChannel benchmark</h1>
+<p>This page carries raw in-memory DataChannel traffic only: no OPFS, no HTTP source, no SignalR,
+no SwarmDownload scheduler. The harness (run_dc_matrix.py) drives signaling and reads
+<code>window.bench</code>.</p>
+<pre id="log"></pre>
+<script>
+"use strict";
+// Single global benchmark controller. One page = one participant node.
+const bench = (() => {
+  const SCTP_FALLBACK = 16 * 1024; // same fallback as PeerConnection.maxMessageSize in the app
+  const LAG_INTERVAL_MS = 50;
+  const CAP = { gaps: 200000, lag: 200000, buffered: 20000, longtasks: 20000 };
+
+  const state = {
+    self: "?", frameBytes: 64 * 1024, highWater: 1024 * 1024, totalBytes: 0,
+    conns: new Map(),          // peer label -> connection record
+    visibility: [],            // [t, visibilityState, hasFocus] transitions
+    lag: [],                  // event-loop lag samples (ms beyond the 50 ms schedule)
+    lagExpected: 0, lagTimer: 0,
+    longtasks: [],
+    sampler: 0,
+    started: 0,
+  };
+
+  function log(line) { document.getElementById("log").textContent += line + "\n"; }
+
+  function makeConn(label, pc) {
+    const conn = {
+      label, pc, dc: null, openAt: 0, closeAt: 0,
+      send: { bytes: 0, frames: 0, t0: 0, tEnd: 0, bpWaitMs: 0, bpWaits: 0, bpMaxMs: 0,
+              bpDrainBytes: 0, bufferedSeries: [], frameUsed: 0, done: false },
+      recv: { bytes: 0, frames: 0, first: 0, last: 0, gaps: [] },
+    };
+    state.conns.set(label, conn);
+    return conn;
+  }
+
+  function setupChannel(conn, dc) {
+    dc.binaryType = "arraybuffer";
+    dc.bufferedAmountLowThreshold = Math.max(1, state.highWater >> 1);
+    conn.dc = dc;
+    dc.addEventListener("open", () => { conn.openAt = performance.now(); log(`${conn.label}: channel open`); });
+    dc.addEventListener("close", () => { conn.closeAt = performance.now(); });
+    dc.addEventListener("message", event => {
+      const data = event.data;
+      if (!(data instanceof ArrayBuffer)) { log(`${conn.label}: unexpected non-binary message`); return; }
+      const now = performance.now();
+      const recv = conn.recv;
+      if (recv.frames === 0) recv.first = now; else recv.gaps.push(now - recv.last);
+      if (recv.gaps.length > CAP.gaps) recv.gaps.shift();
+      recv.last = now;
+      recv.frames += 1;
+      recv.bytes += data.byteLength;
+    });
+  }
+
+  function iceComplete(pc) {
+    return new Promise(resolve => {
+      if (pc.iceGatheringState === "complete") { resolve(); return; }
+      pc.addEventListener("icegatheringstatechange", () => {
+        if (pc.iceGatheringState === "complete") resolve();
+      });
+    });
+  }
+
+  // ---- signaling (harness calls these via page.evaluate) ----
+
+  function init(config) {
+    state.self = config.self;
+    state.frameBytes = config.frameBytes;
+    state.highWater = config.highWater;
+    state.totalBytes = config.totalBytes;
+    document.addEventListener("visibilitychange", () =>
+      state.visibility.push([performance.now(), document.visibilityState, document.hasFocus()]));
+    try {
+      new PerformanceObserver(list => {
+        for (const entry of list.getEntries()) state.longtasks.push([entry.startTime, entry.duration]);
+        if (state.longtasks.length > CAP.longtasks) state.longtasks.splice(0, state.longtasks.length - CAP.longtasks);
+      }).observe({ entryTypes: ["longtask"] });
+    } catch { /* longtask unsupported */ }
+    log(`init self=${state.self} frame=${state.frameBytes} highWater=${state.highWater} total=${state.totalBytes}`);
+  }
+
+  // Offerer side for a pair. Returns the local SDP for the harness to forward.
+  async function offer(label) {
+    const pc = new RTCPeerConnection({ iceServers: [] }); // host-only candidates, like the direct runs
+    const conn = makeConn(label, pc);
+    pc.ondatachannel = event => setupChannel(conn, event.channel);
+    setupChannel(conn, pc.createDataChannel("bench"));
+    await pc.setLocalDescription(await pc.createOffer());
+    await iceComplete(pc);
+    return pc.localDescription.sdp;
+  }
+
+  // Answerer side for a pair. Returns the answer SDP for the harness to forward back.
+  async function answer(label, sdp) {
+    const pc = new RTCPeerConnection({ iceServers: [] });
+    const conn = makeConn(label, pc);
+    pc.ondatachannel = event => setupChannel(conn, event.channel);
+    await pc.setRemoteDescription({ type: "offer", sdp });
+    await pc.setLocalDescription(await pc.createAnswer());
+    await iceComplete(pc);
+    return pc.localDescription.sdp;
+  }
+
+  // Offerer finishes the handshake with the answer SDP.
+  async function complete(label, sdp) {
+    const conn = state.conns.get(label);
+    if (!conn) throw new Error(`no connection for ${label}`);
+    await conn.pc.setRemoteDescription({ type: "answer", sdp });
+  }
+
+  // ---- sender ----
+
+  function waitDrain(dc) {
+    return new Promise(resolve => {
+      const handler = () => { dc.removeEventListener("bufferedamountlow", handler); resolve(); };
+      dc.addEventListener("bufferedamountlow", handler, { once: true });
+    });
+  }
+
+  async function sendLoop(conn) {
+    const dc = conn.dc, send = conn.send;
+    // Mirror PeerBlocks.sendBlock: frame = min(FRAME, negotiated maxMessageSize),
+    // wait for bufferedamountlow whenever bufferedAmount exceeds the high-water mark.
+    await waitForOpen(dc);
+    const max = conn.pc.sctp?.maxMessageSize || SCTP_FALLBACK;
+    const frame = Math.min(state.frameBytes, max);
+    send.frameUsed = frame;
+    const payload = new Uint8Array(frame);
+    let sent = 0;
+    send.t0 = performance.now();
+    while (sent < state.totalBytes) {
+      if (dc.bufferedAmount > state.highWater) {
+        const waitStart = performance.now();
+        const bufferedAtWait = dc.bufferedAmount;
+        await waitDrain(dc);
+        const waitEnd = performance.now();
+        send.bpWaitMs += waitEnd - waitStart;
+        send.bpWaits += 1;
+        if (waitEnd - waitStart > send.bpMaxMs) send.bpMaxMs = waitEnd - waitStart;
+        send.bpDrainBytes += Math.max(0, bufferedAtWait - dc.bufferedAmount);
+      }
+      const chunk = Math.min(frame, state.totalBytes - sent);
+      dc.send(payload.subarray(0, chunk));
+      sent += chunk;
+      send.bytes = sent;
+      send.frames += 1;
+    }
+    send.tEnd = performance.now();
+    send.done = true;
+    log(`${conn.label}: send complete, ${sent} bytes in ${(send.tEnd - send.t0) / 1000} s`);
+  }
+
+  function waitForOpen(dc, timeoutMs = 30000) {
+    return new Promise((resolve, reject) => {
+      if (dc.readyState === "open") { resolve(); return; }
+      const timer = setTimeout(() => reject(new Error("data channel did not open")), timeoutMs);
+      dc.addEventListener("open", () => { clearTimeout(timer); resolve(); }, { once: true });
+      dc.addEventListener("error", () => { clearTimeout(timer); reject(new Error("data channel error")); }, { once: true });
+    });
+  }
+
+  function startLagMonitor() {
+    state.lagExpected = performance.now() + LAG_INTERVAL_MS;
+    state.lagTimer = setInterval(() => {
+      const now = performance.now();
+      state.lag.push(now - state.lagExpected);
+      if (state.lag.length > CAP.lag) state.lag.shift();
+      state.lagExpected = now + LAG_INTERVAL_MS;
+    }, LAG_INTERVAL_MS);
+  }
+
+  function startSampler() {
+    state.sampler = setInterval(() => {
+      const now = performance.now();
+      for (const conn of state.conns.values()) {
+        const series = conn.send.bufferedSeries;
+        series.push([now, conn.dc ? conn.dc.bufferedAmount : -1]);
+        if (series.length > CAP.buffered) series.shift();
+      }
+    }, 100);
+  }
+
+  function start() {
+    state.started = performance.now();
+    startLagMonitor();
+    startSampler();
+    for (const conn of state.conns.values()) void sendLoop(conn).catch(error => log(`${conn.label}: ${error}`));
+  }
+
+  // ---- reporting ----
+
+  function progress() {
+    const out = { self: state.self, conns: {} };
+    for (const [label, conn] of state.conns)
+      out.conns[label] = { sent: conn.send.bytes, recv: conn.recv.bytes, done: conn.send.done };
+    return out;
+  }
+
+  function percentile(sorted, p) {
+    if (sorted.length === 0) return null;
+    return sorted[Math.min(sorted.length - 1, Math.floor((p / 100) * sorted.length))];
+  }
+
+  async function routeOf(pc) {
+    try {
+      const stats = await pc.getStats();
+      const local = new Map(), remote = new Map(), pairs = [];
+      stats.forEach(row => {
+        if (row.type === "local-candidate") local.set(row.id, row);
+        if (row.type === "remote-candidate") remote.set(row.id, row);
+      });
+      stats.forEach(row => {
+        if (row.type !== "candidate-pair") return;
+        const l = local.get(row.localCandidateId), r = remote.get(row.remoteCandidateId);
+        pairs.push({
+          localCandidateType: l?.candidateType ?? null, remoteCandidateType: r?.candidateType ?? null,
+          protocol: row.protocol ?? null, relayProtocol: row.relayProtocol ?? null,
+          currentRoundTripTime: row.currentRoundTripTime ?? null,
+          availableOutgoingBitrate: row.availableOutgoingBitrate ?? null,
+        });
+      });
+      return pairs;
+    } catch { return null; }
+  }
+
+  async function dump() {
+    if (state.lagTimer) clearInterval(state.lagTimer);
+    if (state.sampler) clearInterval(state.sampler);
+    const conns = {};
+    for (const [label, conn] of state.conns) {
+      const send = conn.send, recv = conn.recv;
+      const gaps = recv.gaps.slice().sort((a, b) => a - b);
+      const sendMs = send.tEnd > send.t0 ? send.tEnd - send.t0 : 0;
+      const receiveMs = recv.last > recv.first ? recv.last - recv.first : 0;
+      conns[label] = {
+        openAt: conn.openAt, closeAt: conn.closeAt,
+        sctpMaxMessageSize: conn.pc.sctp?.maxMessageSize ?? null,
+        frameUsed: send.frameUsed,
+        route: await routeOf(conn.pc),
+        send: {
+          bytes: send.bytes, frames: send.frames, durationMs: sendMs,
+          rateMibPerSecond: sendMs > 0 ? send.bytes / sendMs * 1000 / 1048576 : null,
+          bpWaitMs: send.bpWaitMs, bpWaits: send.bpWaits, bpMaxMs: send.bpMaxMs,
+          bpDrainBytes: send.bpDrainBytes,
+          bpDrainRateMibPerSecond: send.bpWaitMs > 0 ? send.bpDrainBytes / send.bpWaitMs * 1000 / 1048576 : null,
+          done: send.done,
+          bufferedSeries: send.bufferedSeries.slice(),
+        },
+        recv: {
+          bytes: recv.bytes, frames: recv.frames, first: recv.first, last: recv.last,
+          durationMs: receiveMs,
+          rateMibPerSecond: receiveMs > 0 ? recv.bytes / receiveMs * 1000 / 1048576 : null,
+          gapP50: percentile(gaps, 50), gapP90: percentile(gaps, 90),
+          gapP99: percentile(gaps, 99), gapMax: gaps.length ? gaps[gaps.length - 1] : null,
+          gaps: recv.gaps.slice(),
+        },
+      };
+    }
+    const lag = state.lag.slice().sort((a, b) => a - b);
+    const longtasks = state.longtasks.slice();
+    const longtaskMs = longtasks.reduce((sum, entry) => sum + entry[1], 0);
+    return {
+      self: state.self, frameBytes: state.frameBytes, highWater: state.highWater,
+      totalBytes: state.totalBytes, started: state.started, now: performance.now(),
+      visibility: state.visibility.slice(),
+      lag: { count: state.lag.length, p50: percentile(lag, 50), p90: percentile(lag, 90),
+             p99: percentile(lag, 99), max: lag.length ? lag[lag.length - 1] : null,
+             samples: state.lag.slice(0, 20000) },
+      longtasks: { count: longtasks.length, totalMs: longtaskMs,
+                   maxMs: longtasks.length ? Math.max(...longtasks.map(entry => entry[1])) : null,
+                   samples: longtasks.slice(0, 5000) },
+      conns,
+    };
+  }
+
+  return { init, offer, answer, complete, start, progress, dump };
+})();
+window.bench = bench;
+</script>
+</body>
+</html>
