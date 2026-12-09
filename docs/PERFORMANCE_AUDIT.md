@@ -179,9 +179,9 @@ All experiments reuse `experiments/room/run_ranges_windows.py` and the acceptanc
   `dc.assemble` / `send.ack`. Must not change protocol semantics for acceptance runs. Note
   `PeerConnection.maxMessageSize` falls back to 16 KiB if `rtc.sctp` is unavailable — log the
   negotiated value.
-- **E6 — Incremental WASM SHA-256 for export.** Prototype in a scratch page; compare `digestMs` +
-  `hashMs` against noble at 2 GiB. Keep double-verification semantics (in-pipe digest + saved-file
-  re-hash). Expected cut: ~46 s of hashing → a few seconds.
+- **E6 — Incremental WASM SHA-256 for export.** **Done 2026-12-09 (§12)** — implemented in-app
+  (`hash-wasm`, both export passes, semantics preserved); measured export 19.6–25.0 s at 2 GiB,
+  was 52.4–60.0 s. The optional SIMD investigation is recorded in §12.1 as not needed for targets.
 - **E7 — Memory budget check.** Re-run with `--measure-resources` to record peak RSS per client
   alongside E1 spans (confirms the bounded-memory claim: 4096 samples/category, 1 MiB send limit,
   5 MiB receive guard).
@@ -195,7 +195,7 @@ All experiments reuse `experiments/room/run_ranges_windows.py` and the acceptanc
 | R1 | Root-cause the Edge DataChannel anomaly via E2/E3/E4; if browser-specific throttling is confirmed, document it as a measurement-environment constraint and/or neutralize it in the harness (flags/priority), **not** in app code | Up to ≈2.6–2.7× speedup (meets 2.3× target) | Low–medium (experiments only) | None — measurement/harness change |
 | R2 | Pipeline the block protocol: bounded window of k blocks in flight per connection, keep per-block SHA-256 verification and ack-after-commit semantics | Recovers ~25% per-connection stop-and-wait loss; matters after R1 | Medium | Window bounded → memory bounded; ack-after-commit preserved |
 | R3 | Larger DataChannel frames (up to negotiated `sctp.maxMessageSize`) | Fewer message events; helps if dispatch latency is the cause | Low | No semantic change; frame size already negotiated per peer |
-| R4 | Incremental WASM SHA-256 for both export passes (E6) | Cuts ~40 s of the 54–70 s export tail at 2 GiB | Medium | Same verification semantics; memory bounded by chunk size |
+| R4 | Incremental WASM SHA-256 for both export passes (E6) — **done 2026-12-09, §12**: measured export 19.6–25.0 s at 2 GiB (was 52.4–60.0 s); noble removed | Cuts ~40 s of the 54–70 s export tail at 2 GiB — confirmed (~30–38 s cut) | Medium | Same verification semantics; memory bounded by chunk size — confirmed, peak WS also dropped |
 | R5 | Serialize/overlap the three concurrent end-of-run exports under CPU contention | Minor; removes export inflation in swarm | Medium | Export still verifies full file before declaring success |
 
 Explicitly do **not** do (carried from the static audit, still valid):
@@ -402,3 +402,52 @@ combinations by the §10 anomaly; option (a) (Edge mechanism) investigations are
 unscheduled. (c) Evidence is duplicated into git under `experiments/room/evidence/`
 (`2gib-opera-{screening,repeat}.json` + `-system.jsonl`); the same files plus console logs stay
 under gitignored `.local/e1-results/`.
+
+## 12. Export hashing migrated to streaming WASM SHA-256 (2026-12-09)
+
+User-approved optimization (R4 / E6 from §6–§7). No verification semantics changed: the export
+still computes an in-pipe digest while writing and independently re-hashes the saved file, both
+chunked and memory-bounded. Only the hashing engine changed: the two export passes in
+`opfs.worker.ts` now use incremental WASM SHA-256 (`src/client/src/blocks/streamHash.ts`,
+`hash-wasm@4.13.0`) instead of `@noble/hashes`; `@noble/hashes` was removed from the client
+dependencies. Per-block hashing stays on native `crypto.subtle` (≈3 ms/block, unchanged). Worker
+bundle grew 10.7 → 23.7 kB (inlined WASM); digest verified against an independent SHA-256
+implementation before the E2E run.
+
+E2E validation through the real entry points (three Opera Neon clients, 2 GiB fixture, all
+integrity checks green: independent disk digests, per-receipt block hashes, reference compare,
+read-back verification, `repeatedWorkBytes = 0`, routes `host`↔`host` UDP). Evidence:
+`experiments/room/.local/e1-results/2gib-opera-fast.json`, duplicated to
+`experiments/room/evidence/` (+ `-system.jsonl`).
+
+### 12.1 Export decomposition, before → after (2 GiB)
+
+| Metric | Before (noble, §11) | After (WASM) |
+| --- | --- | --- |
+| In-pipe digest `digestMs` | 22.5–23.3 s | 5.5–5.7 s |
+| Saved-file re-hash `hashMs` | 21.9–24.1 s | 5.6–6.2 s |
+| Export total, solo | 52.4 s | 19.6 s |
+| Export total, swarm A/B/C | 60.0 / 58.8 / 56.9 s | 25.0 / 23.9 / 21.7 s |
+| Peak working set, solo | 2.140–2.162 GiB | 1.474 GiB |
+| Peak working set, swarm A/B/C | 2.271–2.421 GiB | 1.549–1.584 GiB |
+
+The effective update rate is ≈380–400 MB/s per pass — 4× noble's ≈95 MB/s and well below the
+vendor's SIMD figures; the SIMD module likely did not engage. Chasing it is optional: the export
+tail is no longer dominant, and remaining export time is dominated by the 2 GiB file write plus
+OPFS read (`pipeMs` − `digestMs` ≈ 10.5–13.7 s, `readMs` ≈ 0.5 s), which hashing cannot remove.
+The lower peak working set suggests noble's JS buffers were also a memory contributor.
+
+### 12.2 Fast routine test profile (user decision)
+
+Routine speedup tests now run the 2 GiB fixture with doubled source limits 6.4/8/7.2 MiB/s
+(user-selected option; keeps 513 blocks, multi-GiB OPFS and export passes, and the memory check
+in every routine test). Acceptance-grade runs keep 3.2/4/3.6 MiB/s; the §11 records (2.637× /
+2.720×) remain the acceptance baseline. Documented in `experiments/room/README.md`.
+
+Fast-profile validation run: swarm 131.004 s, solo 353.301 s (HTTP end 333.7 s + export
+19.6 s) → **speedup 2.697×** ≥ 2.3×. HTTP group end 105.8 s, global P2P tail 0.2 s, per-connection
+24.8–28.0 MiB/s, commit chain mean 9.2–11.7 ms, peak working set 1.47–1.58 GiB per client,
+system available ≥ 38.7 GiB, swap ≤ 165 MiB, zero LLM processes in 261 samples. Solo test time
+target ≈5 min: measured 5 min 53 s (2× faster than the 708.9 s baseline); residual time is
+paced HTTP (333.7 s vs 320 s theoretical — control re-checks and block-boundary pacing) plus a
+19.6 s export.

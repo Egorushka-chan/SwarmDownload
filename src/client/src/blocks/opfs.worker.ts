@@ -1,8 +1,8 @@
 /// <reference lib="webworker" />
-import { sha256 } from "@noble/hashes/sha2.js";
-import { blockCount, blockHash, blockRange, hex, sha256Pattern } from "./layout";
+import { blockCount, blockHash, blockRange, sha256Pattern } from "./layout";
 import type { BlockSource, Checkpoint, OpenStorage, StorageCommand, StorageRequest, StorageResponse } from "./opfsMessages";
 import { BlockIntegrityError, type ReceivedBlock } from "./BlockProcessor";
+import { createSha256 } from "./streamHash";
 
 const worker = self as unknown as DedicatedWorkerGlobalScope;
 
@@ -111,7 +111,7 @@ class OpfsFile {
     if (this.blocks.size !== this.count || this.payload.getSize() !== this.settings.size)
       throw new Error("Failed · Карта OPFS не покрывает весь файл.");
 
-    const digest = sha256.create();
+    const digest = await createSha256();
     let expected = "";
     let digestMs = 0;
     const verified = this.stream().pipeThrough(new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({
@@ -122,7 +122,7 @@ class OpfsFile {
         controller.enqueue(bytes);
       },
       flush() {
-        expected = hex(digest.digest());
+        expected = digest.digestHex();
         // A failed check rejects the pipe and aborts the pending file replacement.
         if (reference !== null && reference !== expected)
           throw new Error(`Failed · SHA-256 собранного файла ${expected} расходится с ожидаемым.`);
@@ -176,12 +176,12 @@ class OpfsFile {
 }
 
 async function hashStream(stream: ReadableStream<Uint8Array>) {
-  const digest = sha256.create();
+  const digest = await createSha256();
   const reader = stream.getReader();
   try {
     while (true) {
       const { done, value } = await reader.read();
-      if (done) return hex(digest.digest());
+      if (done) return digest.digestHex();
       digest.update(value);
     }
   } finally {
