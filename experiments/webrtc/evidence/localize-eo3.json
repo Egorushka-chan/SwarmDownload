@@ -1,0 +1,807 @@
+{
+ "schema": "dc-localize/1",
+ "tag": "localize-eo3",
+ "generatedUtc": "2026-12-10T12:11:32+00:00",
+ "config": {
+  "attemptsPerLevel": 3,
+  "probeMib": 4.0,
+  "frameBytes": 65536,
+  "sender": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "receiver": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe",
+  "flags": [
+   "--no-first-run",
+   "--disable-background-timer-throttling",
+   "--disable-renderer-backgrounding",
+   "--disable-backgrounding-occluded-windows",
+   "--disable-features=WebRtcHideLocalIpsWithMdns"
+  ]
+ },
+ "systemStart": {
+  "availableMiB": 35608.4,
+  "usedPercent": 44.9,
+  "swapUsedMiB": 179.3
+ },
+ "llmProcessesStart": [],
+ "levels": [
+  {
+   "level": "L0-baseline",
+   "note": "fresh launch, same pages, new PC per probe",
+   "attempts": [
+    {
+     "attemptMs": 386.59999999962747,
+     "rate": 10.346611484748719,
+     "first300Rate": 10.476988722962215,
+     "bpWaits": 6,
+     "bpWaitMs": 385.7999999988824,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 1
+    },
+    {
+     "attemptMs": 387,
+     "rate": 10.335917312661499,
+     "first300Rate": 10.483379078975586,
+     "bpWaits": 6,
+     "bpWaitMs": 386.30000000074506,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 2
+    },
+    {
+     "attemptMs": 383.7000000011176,
+     "rate": 10.424811050269348,
+     "first300Rate": 10.570418204145716,
+     "bpWaits": 6,
+     "bpWaitMs": 383.2000000011176,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 3
+    }
+   ],
+   "identityBefore": {
+    "A": {
+     "roots": [
+      46380
+     ],
+     "renderers": [
+      42236,
+      44948
+     ],
+     "networkService": 44184
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      12808,
+      27792,
+      32316,
+      38408
+     ],
+     "networkService": 13016
+    }
+   },
+   "identityAfter": {
+    "A": {
+     "roots": [
+      46380
+     ],
+     "renderers": [
+      42236,
+      44948
+     ],
+     "networkService": 44184
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      12808,
+      27792,
+      32316,
+      38408
+     ],
+     "networkService": 13016
+    }
+   },
+   "rates": [
+    10.346611484748719,
+    10.335917312661499,
+    10.424811050269348
+   ]
+  },
+  {
+   "level": "L1-reload",
+   "note": "page.reload() both sides",
+   "attempts": [
+    {
+     "attemptMs": 383.5,
+     "rate": 10.430247718383312,
+     "first300Rate": 10.59648581996317,
+     "bpWaits": 6,
+     "bpWaitMs": 383.09999999962747,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 1
+    },
+    {
+     "attemptMs": 436.7999999988824,
+     "rate": 9.157509157532587,
+     "first300Rate": 9.401569653402573,
+     "bpWaits": 6,
+     "bpWaitMs": 436.30000000074506,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 2
+    },
+    {
+     "attemptMs": 382.3999999985099,
+     "rate": 10.460251046065865,
+     "first300Rate": 10.603022825440776,
+     "bpWaits": 6,
+     "bpWaitMs": 381.8999999985099,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 3
+    }
+   ],
+   "identityBefore": {
+    "A": {
+     "roots": [
+      46380
+     ],
+     "renderers": [
+      42236,
+      44948
+     ],
+     "networkService": 44184
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      3748,
+      12808,
+      27792,
+      32316,
+      38408
+     ],
+     "networkService": 13016
+    }
+   },
+   "identityAfter": {
+    "A": {
+     "roots": [
+      46380
+     ],
+     "renderers": [
+      42236,
+      44948
+     ],
+     "networkService": 44184
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      3748,
+      12808,
+      27792,
+      32316,
+      38408
+     ],
+     "networkService": 13016
+    }
+   },
+   "rates": [
+    10.430247718383312,
+    9.157509157532587,
+    10.460251046065865
+   ]
+  },
+  {
+   "level": "L2a-new-tab-A",
+   "note": "sender: context.newPage() (new renderer, same context)",
+   "attempts": [
+    {
+     "attemptMs": 615,
+     "rate": 6.504065040650406,
+     "first300Rate": 7.105783489873077,
+     "bpWaits": 6,
+     "bpWaitMs": 614.0999999959022,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 1
+    },
+    {
+     "attemptMs": 647.3999999985099,
+     "rate": 6.178560395442086,
+     "first300Rate": 7.594417077175698,
+     "bpWaits": 6,
+     "bpWaitMs": 646.5000000018626,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 2
+    },
+    {
+     "attemptMs": 654.4000000003725,
+     "rate": 6.112469437649333,
+     "first300Rate": 7.639577139053393,
+     "bpWaits": 6,
+     "bpWaitMs": 653.3000000007451,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 3
+    }
+   ],
+   "identityBefore": {
+    "A": {
+     "roots": [
+      46380
+     ],
+     "renderers": [
+      42236,
+      44948
+     ],
+     "networkService": 44184
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      3748,
+      12808,
+      27792,
+      32316,
+      38408
+     ],
+     "networkService": 13016
+    }
+   },
+   "identityAfter": {
+    "A": {
+     "roots": [
+      46380
+     ],
+     "renderers": [
+      42236,
+      45480
+     ],
+     "networkService": 44184
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      3748,
+      12808,
+      27792,
+      32316,
+      38408
+     ],
+     "networkService": 13016
+    }
+   },
+   "rates": [
+    6.504065040650406,
+    6.178560395442086,
+    6.112469437649333
+   ]
+  },
+  {
+   "level": "L2b-new-tab-B",
+   "note": "receiver: context.newPage() (new renderer, same context)",
+   "attempts": [
+    {
+     "attemptMs": 624.8999999985099,
+     "rate": 6.401024163881482,
+     "first300Rate": 7.104027674833933,
+     "bpWaits": 6,
+     "bpWaitMs": 624.4000000003725,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 1
+    },
+    {
+     "attemptMs": 653.5,
+     "rate": 6.12088752869166,
+     "first300Rate": 7.4,
+     "bpWaits": 6,
+     "bpWaitMs": 652.7999999988824,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3604480,
+     "attempt": 2
+    },
+    {
+     "attemptMs": 661.1000000014901,
+     "rate": 6.050521857496572,
+     "first300Rate": 7.4023687579937345,
+     "bpWaits": 6,
+     "bpWaitMs": 660.2000000011176,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 3
+    }
+   ],
+   "identityBefore": {
+    "A": {
+     "roots": [
+      46380
+     ],
+     "renderers": [
+      42236,
+      45480
+     ],
+     "networkService": 44184
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      3748,
+      12808,
+      27792,
+      32316,
+      38408
+     ],
+     "networkService": 13016
+    }
+   },
+   "identityAfter": {
+    "A": {
+     "roots": [
+      46380
+     ],
+     "renderers": [
+      42236,
+      45480
+     ],
+     "networkService": 44184
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      3748,
+      12808,
+      32316,
+      38408
+     ],
+     "networkService": 13016
+    }
+   },
+   "rates": [
+    6.401024163881482,
+    6.12088752869166,
+    6.050521857496572
+   ]
+  },
+  {
+   "level": "L2c-cross-origin-A",
+   "note": "sender: same page navigated to a second origin (new renderer)",
+   "attempts": [
+    {
+     "attemptMs": 623.7999999988824,
+     "rate": 6.412311638357112,
+     "first300Rate": 7.024187637448938,
+     "bpWaits": 6,
+     "bpWaitMs": 622.7999999970198,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3604480,
+     "attempt": 1
+    },
+    {
+     "attemptMs": 663.5999999996275,
+     "rate": 6.027727546718272,
+     "first300Rate": 7.2857592942573595,
+     "bpWaits": 6,
+     "bpWaitMs": 663,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 2
+    },
+    {
+     "attemptMs": 632.4000000003725,
+     "rate": 6.325110689433339,
+     "first300Rate": 6.919374247894104,
+     "bpWaits": 6,
+     "bpWaitMs": 631.8000000026077,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3604480,
+     "attempt": 3
+    }
+   ],
+   "identityBefore": {
+    "A": {
+     "roots": [
+      46380
+     ],
+     "renderers": [
+      42236,
+      45480
+     ],
+     "networkService": 44184
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      3748,
+      12808,
+      31764,
+      32316,
+      38408
+     ],
+     "networkService": 13016
+    }
+   },
+   "identityAfter": {
+    "A": {
+     "roots": [
+      46380
+     ],
+     "renderers": [
+      42236,
+      45480
+     ],
+     "networkService": 44184
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      3748,
+      12808,
+      31764,
+      32316,
+      38408
+     ],
+     "networkService": 13016
+    }
+   },
+   "rates": [
+    6.412311638357112,
+    6.027727546718272,
+    6.325110689433339
+   ]
+  },
+  {
+   "level": "L3-new-context-A",
+   "note": "sender: browser.newContext() (same process)",
+   "attempts": [
+    {
+     "attemptMs": 417.40000000037253,
+     "rate": 9.58313368470635,
+     "first300Rate": 9.530080399243417,
+     "bpWaits": 6,
+     "bpWaitMs": 416.30000000074506,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 1
+    },
+    {
+     "attemptMs": 649.0999999996275,
+     "rate": 6.162378678173311,
+     "first300Rate": 7.639577139053393,
+     "bpWaits": 6,
+     "bpWaitMs": 648.5,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 2
+    },
+    {
+     "attemptMs": 605.1999999992549,
+     "rate": 6.609385327172711,
+     "first300Rate": 7.065618087975837,
+     "bpWaits": 6,
+     "bpWaitMs": 604.3000000007451,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 3
+    }
+   ],
+   "identityBefore": {
+    "A": {
+     "roots": [
+      46380
+     ],
+     "renderers": [
+      42236,
+      45480
+     ],
+     "networkService": 44184
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      3748,
+      12808,
+      31764,
+      32316,
+      38408
+     ],
+     "networkService": 13016
+    }
+   },
+   "identityAfter": {
+    "A": {
+     "roots": [
+      46380
+     ],
+     "renderers": [
+      12588,
+      25660
+     ],
+     "networkService": 44184
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      3748,
+      12808,
+      31764,
+      32316,
+      38408
+     ],
+     "networkService": 13016
+    }
+   },
+   "rates": [
+    9.58313368470635,
+    6.162378678173311,
+    6.609385327172711
+   ]
+  },
+  {
+   "level": "L4-new-renderer-A",
+   "note": "one sender renderer killed -> new renderer",
+   "attempts": [],
+   "identityBefore": {
+    "A": {
+     "roots": [
+      46380
+     ],
+     "renderers": [
+      12588,
+      25660
+     ],
+     "networkService": 44184
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      3748,
+      12808,
+      31764,
+      32316,
+      38408
+     ],
+     "networkService": 13016
+    }
+   },
+   "levelError": "could not revive sender page after renderer kill",
+   "rates": []
+  },
+  {
+   "level": "L5a-ns-restart-A",
+   "note": "sender network service killed -> browser restarts it",
+   "attempts": [],
+   "identityBefore": {
+    "A": {
+     "roots": [
+      46380
+     ],
+     "renderers": [],
+     "networkService": 44184
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      3748,
+      12808,
+      31764,
+      32316,
+      38408
+     ],
+     "networkService": 13016
+    }
+   },
+   "levelError": "could not revive sender page after NS restart",
+   "rates": []
+  },
+  {
+   "level": "L5b-ns-restart-B",
+   "note": "receiver network service killed -> browser restarts it",
+   "attempts": [
+    {
+     "error": "Page.evaluate: Target page, context or browser has been closed",
+     "attempt": 1
+    },
+    {
+     "error": "Page.evaluate: Target page, context or browser has been closed",
+     "attempt": 2
+    },
+    {
+     "error": "Page.evaluate: Target page, context or browser has been closed",
+     "attempt": 3
+    }
+   ],
+   "identityBefore": {
+    "A": {
+     "roots": [
+      46380
+     ],
+     "renderers": [],
+     "networkService": 46044
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      3748,
+      12808,
+      31764,
+      32316,
+      38408
+     ],
+     "networkService": 13016
+    }
+   },
+   "identityAfter": {
+    "A": {
+     "roots": [
+      46380
+     ],
+     "renderers": [],
+     "networkService": 46044
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      12808,
+      31764,
+      32316,
+      38408
+     ],
+     "networkService": 31532
+    }
+   },
+   "rates": []
+  },
+  {
+   "level": "L6-restart-A",
+   "note": "full sender browser restart",
+   "attempts": [
+    {
+     "attemptMs": 390.5,
+     "rate": 10.243277848911651,
+     "first300Rate": 10.36328007231962,
+     "bpWaits": 6,
+     "bpWaitMs": 389.90000000037253,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 1
+    },
+    {
+     "attemptMs": 429.3999999985099,
+     "rate": 9.315323707531162,
+     "first300Rate": 9.260506465535828,
+     "bpWaits": 6,
+     "bpWaitMs": 428.6999999973923,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 2
+    },
+    {
+     "attemptMs": 451,
+     "rate": 8.869179600886918,
+     "first300Rate": 9.500991407810771,
+     "bpWaits": 6,
+     "bpWaitMs": 450.30000000074506,
+     "frame": 65536,
+     "bytes": 4194304,
+     "recvBytes": 3670016,
+     "attempt": 3
+    }
+   ],
+   "identityBefore": {
+    "A": {
+     "roots": [
+      46380
+     ],
+     "renderers": [],
+     "networkService": 46044
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      12808,
+      31764,
+      32316,
+      38408
+     ],
+     "networkService": 31532
+    }
+   },
+   "identityAfter": {
+    "A": {
+     "roots": [
+      44380
+     ],
+     "renderers": [
+      43028,
+      45496
+     ],
+     "networkService": 7476
+    },
+    "B": {
+     "roots": [
+      46996
+     ],
+     "renderers": [
+      12808,
+      30184,
+      31764,
+      32316,
+      38408
+     ],
+     "networkService": 31532
+    }
+   },
+   "rates": [
+    10.243277848911651,
+    9.315323707531162,
+    8.869179600886918
+   ]
+  }
+ ],
+ "systemEnd": {
+  "availableMiB": 35436.9,
+  "usedPercent": 45.2,
+  "swapUsedMiB": 179.0
+ },
+ "llmProcessesEnd": []
+}

@@ -1435,12 +1435,13 @@ a continuous ping-pong:
 4. **Sender-thread forensics (deadair_context.py)**: the sender's socket
    thread parks for the whole window on `WrQueue` (thread-pool waitable) with
    a single switch-in, and is readied by a worker thread 0.2-0.7 ms before the
-   bulk resumes — the signature of **dcSCTP's T3-RTX timer firing**: park one
-   RTO, OnRto (`retransmission_queue.cc:360-366`: cwnd = 1×MTU), retransmit,
-   resume. Recovery is near-instant because slow-start doubles every RTT
-   (~29 μs here): cwnd 1 MTU → 400+ packets within ~1 ms — hence burst
-   windows of ~440 packets (≈ the 512 KiB bufferedamountlow batch) separated
-   by one RTO each.
+   bulk resumes — a single **timer-scale park** consistent with a dcSCTP timer
+   firing (candidate: T3-RTX; attribution strength corrected in §16.9.4):
+   park one RTO, OnRto (`retransmission_queue.cc:360-366`: cwnd = 1×MTU),
+   retransmit, resume. Recovery is near-instant because slow-start doubles
+   every RTT (~29 μs here): cwnd 1 MTU → 400+ packets within ~1 ms — hence
+   burst windows of ~440 packets (≈ the 512 KiB bufferedamountlow batch)
+   separated by one RTO each.
 5. Rate law: ~440 packets / ~415 ms ≈ **1.2 MiB/s** ✓ matches the bench.
 6. Sender-side small packets: 130 B class ×**7349** per session (fast capture:
    exactly 1) — gap-block SACK candidates from the per-RTO fast-recovery
@@ -1463,18 +1464,149 @@ family of session-sticky states with at least two distinct wire anatomies —
 - **B. RTO burst-idle cycles** — fast-speed burst windows separated by ~410 ms
   T3-RTX parks (Opera↔Opera warm sessions today at 1.2-2.1 MiB/s).
 
-Both are drawn at session level and never redraw per association (§16.8.2);
-both have instant receiver acks (receiver exonerated from *dispatch* lag in
-every capture); both lose nothing on the wire. What remains un-attributed is
-which side stops first in anatomy B — the sender's send path freezing vs the
-receiver's ack/window gate closing (a_rwnd exhaustion as its delivery path
-lags is the leading candidate and reproduces the rate, but the discrete 400 ms
-park is sender-side by construction: dcSCTP only arms t3-rtx on unacked
-outstanding data, i.e. the sender believed data was in flight and unacked).
-Discriminator probe (next): load the *receiver* page artificially during a
-redraw session and watch the dead-air rate respond; or correlate receiver
-network-service thread state across the same windows from this trace.
+Both are session-sticky against association redraw (§16.8.2) — though the
+draw itself can flip mid-session at minutes scale without any restart
+(§16.9.1: an oo session went 1.5-1.7 → 63.29 MiB/s on attempt 3; redraw-oo
+run 1 flipped fast→slow the same way), so the carrier of the state is the
+host window, not the process. Both have instant receiver acks (receiver
+exonerated from *dispatch* lag in every capture); both lose nothing on the
+wire. What remains un-attributed is which side stops first in anatomy B —
+the sender's send path freezing vs the receiver's ack/window gate closing.
+Discriminators were run in §16.9 (receiver dispatch stall: no wire effect;
+receiver network-service freeze: one RTO-class pause, no cycle seeded).
 
 Constraints check: still measurement-only — bench.html, run_redraw.py,
 analyze_setup.py, analyze_clusters.py, run_etw.ps1 -RedrawAttempts, the stand's
 --recv-stall-ms; no production code touched.
+
+### 16.9 Directed round 2: localization ladder, receiver-gate causality, JS-path exculpation (2026-12-10) [MEASURED]
+
+Follows the user-directed plan after §16.8: (1) localize the state that
+survives RTCPeerConnection recreation, (2) correlate the anatomy-B burst
+boundaries with the JS send path, (3) test the receiver-window hypothesis
+causally, (4) keep T3-RTX/SACK-gap at candidate strength, (5) keep the
+portable stand buildable from sources.
+
+#### 16.9.1 Where the slow draw lives (run_localize.py, localize-eo3.json)
+
+Ladder of destruction, 2-3 probes per level, 4 MiB, Edge sender → Opera
+receiver; process identity (renderer pids, network-service pid) verified via
+psutil at every level:
+
+| level | verified change | rates MiB/s |
+|---|---|---|
+| L0 fresh launch | — | 10.35-10.42 |
+| L1 page.reload() both sides | nothing (same pids) | 9.16-10.46 |
+| L2a new tab, sender | sender renderer 44948→45480, NS same | **6.11-6.50** (persistent shift) |
+| L2b new tab, receiver | receiver renderer, NS same | 6.05-6.40 |
+| L2c same-page cross-origin nav | same renderer (same-origin port) | 6.03-6.41 |
+| L3 new context, sender | sender renderers 12588/25660, NS same | 6.16-9.58 |
+| L4 kill one sender renderer | Edge tree death under playwright CDP target loss | n/a (blocked) |
+| L5 kill network service | NS can restart without the browser (39152→44356, run 1), but with a live page untested in eo3 | n/a |
+| L6 restart sender browser | new browser root/renderers/NS | 8.87-10.24 (redrawn) |
+
+- The slow draw **survives every sub-browser boundary playwright can cross**:
+  reload, new tab on either side, new context, and a new renderer process —
+  with the network service untouched throughout. A browser restart redraws.
+- Replacing the sender's renderer **permanently shifted the state 10.4 →
+  6.2** (both anatomy-A values, never into fast): sub-states move on process
+  events; the draw (fast vs slow family) does not redraw.
+- The draw is **not strictly session-sticky**: `wgstall-oo-base` (oo, no
+  stall) went 1.50/1.70 → **63.29 MiB/s on attempt 3** of the same page pair,
+  and redraw-oo run 1 had flipped fast→slow the same way. Combined with
+  §15.9's launch-time localization: the state tracks a minutes-scale host
+  window while the session lives inside it; process restart redraws, and the
+  window can also flip under a live session.
+- Playwright blocks the kill-ladder below L4 (a non-persistent page's CDP
+  target dies with its renderer); L6 covers the ladder top. NS restart with a
+  live page remains untested.
+
+#### 16.9.2 Receiver JS dispatch stall: null result (bench.html recvStallMs)
+
+`--recv-stall-ms 20 --recv-stall-every 2` (busy-wait the receiver renderer
+main thread 20 ms every 2nd bulk frame — consumption cap ~3.2 MiB/s if it
+reached the wire): Edge→Opera rates 6.33-6.74 vs baseline 6.01-6.31 —
+**unchanged**; the received bytes simply lag in the dispatch queue. Renderer
+JS lag does not backpressure the mojo pipe, does not drain a_rwnd, and has
+zero wire effect. Page callbacks are exonerated from the window gate entirely
+(consistent with §16.8.3's instant-receiver acks).
+
+#### 16.9.3 Receiver network-service freeze: the causal gate test
+
+Socket owner verified first (`port_owner.py`): the nominated pair's UDP port
+is owned by the receiver's `network.mojom.NetworkService` utility process;
+psutil suspend/resume verified (`stopped` while suspended).
+`--ns-freeze-ms 400 --ns-freeze-after-ms 400` suspends the receiver NS once,
+400 ms into the transfer (nsfreeze-{eo2,oo2}-400.json; the first
+nsfreeze-{eo,oo}-400 runs froze during the connect sleep — superseded):
+
+| pairing | rate | receiver dead airs (JS gaps) |
+|---|---|---|
+| eo (anatomy A) | 6.6-6.8 → 5.00-5.07 | exactly 2 per attempt: the usual ~130-145 ms + **the forced one 462-472 ms** = freeze 400 + ~65-70 ms drain; **no cascade**, A stays A |
+| oo (anatomy B) | 3.06-3.58 (already slow) | forced dead airs **737-762 ms** = freeze 400 + ~340-360 ms extra sender-side recovery (≈ one more rto_min); spontaneous 403-430 ms parks continue unchanged |
+
+A hard receiver gate (acks and window closing together) costs exactly one
+RTO-class pause and does **not** seed the repeating cycle. In A the sender
+recovers instantly; in B the same freeze costs ~350 ms extra — B carries a
+sender-side condition the freeze does not create. Receiver starvation alone
+is not sufficient for anatomy B.
+
+#### 16.9.4 The ~410 ms park: what can and cannot be claimed
+
+- The "52/52 tail ACKED" discriminator proves only that a SACK arrived
+  0.06-0.1 ms after the tail DATA — not that cumulative TSN closed. SACK
+  contents (gap blocks, duplicate TSNs) are invisible through DTLS, so
+  whether outstanding was empty at each park is **unknown**.
+- dcSCTP has **no zero-window probe timer** (none in net/dcsctp), but
+  implements RFC 4960 §6.1 rule B: with outstanding empty, ONE DATA chunk may
+  always be sent regardless of rwnd = 0 (`retransmission_queue.cc:472-478`).
+  An rwnd = 0 park with empty outstanding therefore cannot be a 400 ms timer
+  wait — the socket would ping single chunks at send-opportunity cadence.
+- `StartT3RtxTimerIfOutstandingData` arms t3-rtx only with outstanding > 0
+  (`retransmission_queue.cc:208-221`); the timer stops on cumulative progress.
+- A 403-430 ms park thus requires an armed timer, and the only candidate is
+  t3-rtx on non-empty outstanding — i.e., tail SACKs that left gap blocks
+  open (the 130 B small-packet class remains the correlate). This stays a
+  **candidate, not proven**: TSN-level content is not observable through
+  DTLS and getStats exposes no cwnd. The standing rule: T3-RTX/SACK-gap is
+  not treated as proven from timing and packet sizes (applies to §16.8.3
+  point 4 as written there).
+
+#### 16.9.5 Burst boundaries vs the JS send path (oo-quiet-169b.json)
+
+oo anatomy-B session, 8 MiB probes, sender bufferedAmount sampled at 100 ms
+(probeSend now records the series): during every dead air the sender's
+bufferedAmount is stuck at ~0.9-1.0 MiB (no run at 0 longer than 100 ms in
+any attempt), bpWaitMs 2278-2652 ms ≈ the whole attempt, bpWaits 12 — the JS
+pump is blocked on `bufferedamountlow` with a full buffer for the entire
+transfer, and burst boundaries are its refill wakeups (highWater 1 MiB,
+threshold 0.5 MiB ≈ the ~440-packet bursts). The JS send path is fully
+exonerated: it is always ready and waiting; the parks live in the stack.
+Receiver gaps in the same attempts: 404-443 ms, 5-6 per attempt.
+
+#### 16.9.6 Status of the directed round-2 items
+
+1. Localization — done (16.9.1): survives reload/tab/context/renderer;
+   restart redraws; the state itself flips at host-window scale mid-session.
+2. Burst boundaries vs bufferedamountlow/send()/UDP — done at JS granularity
+   (16.9.5): boundaries = bufferedamountlow refills, pump drain-blocked
+   throughout; chunk-level correlation would need decrypted SCTP (unavailable).
+3. a_rwnd vs cwnd vs delivery lag — separated causally (16.9.2/16.9.3): JS
+   delivery lag cannot close the window; a forced receiver stop costs one
+   RTO-class pause and does not seed B.
+4. T3-RTX/SACK-gap — kept at candidate strength (16.9.4); §16.8.3 wording
+   corrected.
+5. Portable stand with sources — done this round: portable/src/{real.cpp,
+   sim.cpp, shim, build.ps1} + README instructions; `--drop-every`
+   reproduces the RTO signature directly (t3-rtx ×15, cwnd min 1191 = 1×MTU,
+   collapse to 0.092 MiB/s at 1/300 loss).
+
+Next open: catch a fast→slow flip in one ETW trace (host-window dependent;
+a window did reopen today — wgstall-oo-base attempt 3); the gap-block-tail
+attribution may need a loopback build with SCTP debug logging (outside the
+portable bench's scope).
+
+Constraints check: measurement-only — run_localize.py, run_redraw.py
+(recv-stall/ns-freeze/gaps/bufferedSeries), bench.html (recvStallMs,
+probeSend sampler), .local scripts (port_owner.py, gap_anatomy.py,
+burst_correlate.py), the stand's --drop-every; no production code touched.

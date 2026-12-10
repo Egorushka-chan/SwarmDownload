@@ -1,0 +1,399 @@
+{
+ "schema": "dc-redraw/1",
+ "tag": "wgstall-oo-base",
+ "generatedUtc": "2026-12-10T12:18:16+00:00",
+ "config": {
+  "attempts": 3,
+  "probeMib": 4.0,
+  "frameBytes": 65536,
+  "highWaterBytes": 1048576,
+  "recvStallMs": 0,
+  "recvStallEvery": 1,
+  "sender": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe",
+  "receiver": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe",
+  "states": {
+   "A": "foreground",
+   "B": "background"
+  },
+  "flags": [
+   "--no-first-run",
+   "--disable-background-timer-throttling",
+   "--disable-renderer-backgrounding",
+   "--disable-backgrounding-occluded-windows"
+  ]
+ },
+ "systemStart": {
+  "availableMiB": 32470.6,
+  "usedPercent": 49.8,
+  "swapUsedMiB": 179.0
+ },
+ "llmProcessesStart": [],
+ "attempts": [
+  {
+   "attemptMs": 2673.60000000149,
+   "rate": 1.4961101137035349,
+   "first300Rate": 1.309096349490593,
+   "bpWaits": 5,
+   "bpWaitMs": 2672.9000000003725,
+   "frame": 65536,
+   "bytes": 4194304,
+   "wallMs": 2677.5,
+   "recvBytes": 2555904,
+   "receiverRoute": [
+    {
+     "localCandidateType": "host",
+     "remoteCandidateType": "host",
+     "localIp": "",
+     "localPort": 57620,
+     "localNetworkType": "unknown",
+     "remoteIp": "",
+     "remotePort": 59342,
+     "protocol": null,
+     "relayProtocol": null,
+     "currentRoundTripTime": 0,
+     "availableOutgoingBitrate": null
+    }
+   ],
+   "receiverSctpMax": 262144,
+   "senderSctpStats": {
+    "types": {
+     "certificate": 2,
+     "candidate-pair": 1,
+     "data-channel": 2,
+     "local-candidate": 4,
+     "remote-candidate": 1,
+     "peer-connection": 1,
+     "transport": 1
+    },
+    "sctp": null,
+    "transports": [
+     {
+      "dtlsState": "connected"
+     }
+    ],
+    "pairs": [
+     {
+      "state": "succeeded",
+      "nominated": true,
+      "currentRoundTripTime": 0
+     }
+    ],
+    "channels": [
+     {
+      "label": "bench",
+      "state": "open",
+      "messagesSent": 64,
+      "messagesReceived": 0,
+      "bytesSent": 4194304,
+      "bytesReceived": 0
+     },
+     {
+      "label": "ctl",
+      "state": "open",
+      "messagesSent": 0,
+      "messagesReceived": 0,
+      "bytesSent": 0,
+      "bytesReceived": 0
+     }
+    ]
+   },
+   "attempt": 1
+  },
+  {
+   "attemptMs": 2351.7000000011176,
+   "rate": 1.7008972232844748,
+   "first300Rate": 1.521354281920779,
+   "bpWaits": 6,
+   "bpWaitMs": 2351.10000000149,
+   "frame": 65536,
+   "bytes": 4194304,
+   "wallMs": 2371.7,
+   "recvBytes": 2555904,
+   "receiverRoute": [
+    {
+     "localCandidateType": "host",
+     "remoteCandidateType": "host",
+     "localIp": "",
+     "localPort": 62461,
+     "localNetworkType": "unknown",
+     "remoteIp": "",
+     "remotePort": 53872,
+     "protocol": null,
+     "relayProtocol": null,
+     "currentRoundTripTime": 0,
+     "availableOutgoingBitrate": null
+    }
+   ],
+   "receiverSctpMax": 262144,
+   "senderSctpStats": {
+    "types": {
+     "certificate": 2,
+     "candidate-pair": 1,
+     "data-channel": 2,
+     "local-candidate": 4,
+     "remote-candidate": 1,
+     "peer-connection": 1,
+     "transport": 1
+    },
+    "sctp": null,
+    "transports": [
+     {
+      "dtlsState": "connected"
+     }
+    ],
+    "pairs": [
+     {
+      "state": "succeeded",
+      "nominated": true,
+      "currentRoundTripTime": 0
+     }
+    ],
+    "channels": [
+     {
+      "label": "bench",
+      "state": "open",
+      "messagesSent": 64,
+      "messagesReceived": 0,
+      "bytesSent": 4194304,
+      "bytesReceived": 0
+     },
+     {
+      "label": "ctl",
+      "state": "open",
+      "messagesSent": 0,
+      "messagesReceived": 0,
+      "bytesSent": 0,
+      "bytesReceived": 0
+     }
+    ]
+   },
+   "attempt": 2
+  },
+  {
+   "attemptMs": 63.20000000111759,
+   "rate": 63.29113923938713,
+   "first300Rate": 63.29113923938713,
+   "bpWaits": 5,
+   "bpWaitMs": 62.500000001862645,
+   "frame": 65536,
+   "bytes": 4194304,
+   "wallMs": 66.1,
+   "recvBytes": 1900544,
+   "receiverRoute": [
+    {
+     "localCandidateType": "host",
+     "remoteCandidateType": "host",
+     "localIp": "",
+     "localPort": 63838,
+     "localNetworkType": "unknown",
+     "remoteIp": "",
+     "remotePort": 61335,
+     "protocol": null,
+     "relayProtocol": null,
+     "currentRoundTripTime": 0,
+     "availableOutgoingBitrate": null
+    }
+   ],
+   "receiverSctpMax": 262144,
+   "senderSctpStats": {
+    "types": {
+     "certificate": 2,
+     "candidate-pair": 1,
+     "data-channel": 2,
+     "local-candidate": 4,
+     "remote-candidate": 1,
+     "peer-connection": 1,
+     "transport": 1
+    },
+    "sctp": null,
+    "transports": [
+     {
+      "dtlsState": "connected"
+     }
+    ],
+    "pairs": [
+     {
+      "state": "succeeded",
+      "nominated": true,
+      "currentRoundTripTime": 0
+     }
+    ],
+    "channels": [
+     {
+      "label": "bench",
+      "state": "open",
+      "messagesSent": 64,
+      "messagesReceived": 0,
+      "bytesSent": 4194304,
+      "bytesReceived": 0
+     },
+     {
+      "label": "ctl",
+      "state": "open",
+      "messagesSent": 0,
+      "messagesReceived": 0,
+      "bytesSent": 0,
+      "bytesReceived": 0
+     }
+    ]
+   },
+   "attempt": 3
+  }
+ ],
+ "processes": {
+  "A": [
+   {
+    "pid": 488,
+    "name": "opera_crashreporter.exe",
+    "isParent": false,
+    "type": "crashpad-handler",
+    "rssMiB": 10.6,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera_crashreporter.exe --type=crashpad-handler --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-A /prefetch:4 --monitor-self-annotation=ptype=crashpad-handler --database=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-A\\Crash Reports --crash-count-file=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-A\\crash_count.txt --url=https://crashstats-collector-2.opera.com/ --annotation=channel=Stable --annotation=plat=Win64 --annotation=prod=OperaDesktopNeon --annotation=ver=141.0.6089.60 --initial-client-data=0x144,0x148,0x14c,0x140,0x150,0x7ffa671d9258,0x7ffa671d9268,0x7ffa671d9278"
+   },
+   {
+    "pid": 1284,
+    "name": "opera.exe",
+    "isParent": false,
+    "type": "renderer",
+    "rssMiB": 161.5,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe --type=renderer --noerrdialogs --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-A --no-pre-read-main-dll --with-feature:acceptable-ads=off --with-feature:ai-blocklist-cdp-gate=on --with-feature:ai-chat-in-side-panel=off --with-feature:ai-domain-access=on --with-feature:ai-domain-in-page-info=on --with-feature:ai-in-private-window=on --with-feature:browser-operator-extension=on --with-feature:cashback-assistant=off --with-feature:certificate-transparency-enforcement=on --with-feature:deep-research=on --with-feature:device-keys-service=on --with-feature:empty-prompt-with-cards=on --with-feature:enable-webmcp=on --with-feature:feature-remote-disable-updates-testing-flag=off --with-feature:feature-remote-updates-testing-flag=on --with-feature:gcm-store-self-repair=on --with-feature:in-house-autocomplete-send=off --with-feature:installer-experiment-test=off --with-feature:installer-move-opera-exe=off --with-feature:installer-verify-ipc-client=off --with-feature:local-research=on --with-feature:more-split-screen=on --with-feature:neon-for-free-limited-omnibox=on --with-feature:neon-login-page-v2=on --with-feature:neon-ws-gateway-extension=on --with-feature:one-min-research=on --with-feature:run-at-startup-default=off --with-feature:saved-tab-groups=on --with-feature:sitecheck-age=on --with-feature:slack-in-sidebar=off --with-feature:start-neon-for-free=on --with-feature:"
+   },
+   {
+    "pid": 5956,
+    "name": "opera.exe",
+    "isParent": false,
+    "type": "renderer",
+    "rssMiB": 173.4,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe --type=renderer --noerrdialogs --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-A --no-pre-read-main-dll --with-feature:acceptable-ads=off --with-feature:ai-blocklist-cdp-gate=on --with-feature:ai-chat-in-side-panel=off --with-feature:ai-domain-access=on --with-feature:ai-domain-in-page-info=on --with-feature:ai-in-private-window=on --with-feature:browser-operator-extension=on --with-feature:cashback-assistant=off --with-feature:certificate-transparency-enforcement=on --with-feature:deep-research=on --with-feature:device-keys-service=on --with-feature:empty-prompt-with-cards=on --with-feature:enable-webmcp=on --with-feature:feature-remote-disable-updates-testing-flag=off --with-feature:feature-remote-updates-testing-flag=on --with-feature:gcm-store-self-repair=on --with-feature:in-house-autocomplete-send=off --with-feature:installer-experiment-test=off --with-feature:installer-move-opera-exe=off --with-feature:installer-verify-ipc-client=off --with-feature:local-research=on --with-feature:more-split-screen=on --with-feature:neon-for-free-limited-omnibox=on --with-feature:neon-login-page-v2=on --with-feature:neon-ws-gateway-extension=on --with-feature:one-min-research=on --with-feature:run-at-startup-default=off --with-feature:saved-tab-groups=on --with-feature:sitecheck-age=on --with-feature:slack-in-sidebar=off --with-feature:start-neon-for-free=on --with-feature:"
+   },
+   {
+    "pid": 12712,
+    "name": "opera.exe",
+    "isParent": false,
+    "type": "utility",
+    "rssMiB": 18.5,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe --type=utility --utility-sub-type=storage.mojom.StorageService --lang=ru --service-sandbox-type=service --no-sandbox --mute-audio --enable-quic --noerrdialogs --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-A --no-pre-read-main-dll --with-feature:acceptable-ads=off --with-feature:ai-blocklist-cdp-gate=on --with-feature:ai-chat-in-side-panel=off --with-feature:ai-domain-access=on --with-feature:ai-domain-in-page-info=on --with-feature:ai-in-private-window=on --with-feature:browser-operator-extension=on --with-feature:cashback-assistant=off --with-feature:certificate-transparency-enforcement=on --with-feature:deep-research=on --with-feature:device-keys-service=on --with-feature:empty-prompt-with-cards=on --with-feature:enable-webmcp=on --with-feature:feature-remote-disable-updates-testing-flag=off --with-feature:feature-remote-updates-testing-flag=on --with-feature:gcm-store-self-repair=on --with-feature:in-house-autocomplete-send=off --with-feature:installer-experiment-test=off --with-feature:installer-move-opera-exe=off --with-feature:installer-verify-ipc-client=off --with-feature:local-research=on --with-feature:more-split-screen=on --with-feature:neon-for-free-limited-omnibox=on --with-feature:neon-login-page-v2=on --with-feature:neon-ws-gateway-extension=on --with-feature:one-min-research=on --with-feature:run-at-startup-default=off --with-feature:saved-tab-gro"
+   },
+   {
+    "pid": 23844,
+    "name": "opera.exe",
+    "isParent": false,
+    "type": "renderer",
+    "rssMiB": 179.9,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe --type=renderer --noerrdialogs --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-A --no-pre-read-main-dll --with-feature:acceptable-ads=off --with-feature:ai-blocklist-cdp-gate=on --with-feature:ai-chat-in-side-panel=off --with-feature:ai-domain-access=on --with-feature:ai-domain-in-page-info=on --with-feature:ai-in-private-window=on --with-feature:browser-operator-extension=on --with-feature:cashback-assistant=off --with-feature:certificate-transparency-enforcement=on --with-feature:deep-research=on --with-feature:device-keys-service=on --with-feature:empty-prompt-with-cards=on --with-feature:enable-webmcp=on --with-feature:feature-remote-disable-updates-testing-flag=off --with-feature:feature-remote-updates-testing-flag=on --with-feature:gcm-store-self-repair=on --with-feature:in-house-autocomplete-send=off --with-feature:installer-experiment-test=off --with-feature:installer-move-opera-exe=off --with-feature:installer-verify-ipc-client=off --with-feature:local-research=on --with-feature:more-split-screen=on --with-feature:neon-for-free-limited-omnibox=on --with-feature:neon-login-page-v2=on --with-feature:neon-ws-gateway-extension=on --with-feature:one-min-research=on --with-feature:run-at-startup-default=off --with-feature:saved-tab-groups=on --with-feature:sitecheck-age=on --with-feature:slack-in-sidebar=off --with-feature:start-neon-for-free=on --with-feature:"
+   },
+   {
+    "pid": 35812,
+    "name": "opera.exe",
+    "isParent": true,
+    "type": "browser",
+    "rssMiB": 360.1,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hi"
+   },
+   {
+    "pid": 39232,
+    "name": "opera.exe",
+    "isParent": false,
+    "type": "renderer",
+    "rssMiB": 31.9,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe --type=renderer --noerrdialogs --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-A --no-pre-read-main-dll --with-feature:acceptable-ads=off --with-feature:ai-blocklist-cdp-gate=on --with-feature:ai-chat-in-side-panel=off --with-feature:ai-domain-access=on --with-feature:ai-domain-in-page-info=on --with-feature:ai-in-private-window=on --with-feature:browser-operator-extension=on --with-feature:cashback-assistant=off --with-feature:certificate-transparency-enforcement=on --with-feature:deep-research=on --with-feature:device-keys-service=on --with-feature:empty-prompt-with-cards=on --with-feature:enable-webmcp=on --with-feature:feature-remote-disable-updates-testing-flag=off --with-feature:feature-remote-updates-testing-flag=on --with-feature:gcm-store-self-repair=on --with-feature:in-house-autocomplete-send=off --with-feature:installer-experiment-test=off --with-feature:installer-move-opera-exe=off --with-feature:installer-verify-ipc-client=off --with-feature:local-research=on --with-feature:more-split-screen=on --with-feature:neon-for-free-limited-omnibox=on --with-feature:neon-login-page-v2=on --with-feature:neon-ws-gateway-extension=on --with-feature:one-min-research=on --with-feature:run-at-startup-default=off --with-feature:saved-tab-groups=on --with-feature:sitecheck-age=on --with-feature:slack-in-sidebar=off --with-feature:start-neon-for-free=on --with-feature:"
+   },
+   {
+    "pid": 42164,
+    "name": "opera.exe",
+    "isParent": false,
+    "type": "utility",
+    "rssMiB": 34.8,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=ru --service-sandbox-type=none --no-sandbox --mute-audio --enable-quic --noerrdialogs --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-A --no-pre-read-main-dll --with-feature:acceptable-ads=off --with-feature:ai-blocklist-cdp-gate=on --with-feature:ai-chat-in-side-panel=off --with-feature:ai-domain-access=on --with-feature:ai-domain-in-page-info=on --with-feature:ai-in-private-window=on --with-feature:browser-operator-extension=on --with-feature:cashback-assistant=off --with-feature:certificate-transparency-enforcement=on --with-feature:deep-research=on --with-feature:device-keys-service=on --with-feature:empty-prompt-with-cards=on --with-feature:enable-webmcp=on --with-feature:feature-remote-disable-updates-testing-flag=off --with-feature:feature-remote-updates-testing-flag=on --with-feature:gcm-store-self-repair=on --with-feature:in-house-autocomplete-send=off --with-feature:installer-experiment-test=off --with-feature:installer-move-opera-exe=off --with-feature:installer-verify-ipc-client=off --with-feature:local-research=on --with-feature:more-split-screen=on --with-feature:neon-for-free-limited-omnibox=on --with-feature:neon-login-page-v2=on --with-feature:neon-ws-gateway-extension=on --with-feature:one-min-research=on --with-feature:run-at-startup-default=off --with-feature:saved-tab-groups"
+   },
+   {
+    "pid": 44740,
+    "name": "opera.exe",
+    "isParent": false,
+    "type": "gpu-process",
+    "rssMiB": 111.7,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe --type=gpu-process --gpu-recent-crash-count=0 --no-sandbox --disable-breakpad --headless --enable-unsafe-swiftshader --noerrdialogs --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-A --no-pre-read-main-dll --with-feature:acceptable-ads=off --with-feature:ai-blocklist-cdp-gate=on --with-feature:ai-chat-in-side-panel=off --with-feature:ai-domain-access=on --with-feature:ai-domain-in-page-info=on --with-feature:ai-in-private-window=on --with-feature:browser-operator-extension=on --with-feature:cashback-assistant=off --with-feature:certificate-transparency-enforcement=on --with-feature:deep-research=on --with-feature:device-keys-service=on --with-feature:empty-prompt-with-cards=on --with-feature:enable-webmcp=on --with-feature:feature-remote-disable-updates-testing-flag=off --with-feature:feature-remote-updates-testing-flag=on --with-feature:gcm-store-self-repair=on --with-feature:in-house-autocomplete-send=off --with-feature:installer-experiment-test=off --with-feature:installer-move-opera-exe=off --with-feature:installer-verify-ipc-client=off --with-feature:local-research=on --with-feature:more-split-screen=on --with-feature:neon-for-free-limited-omnibox=on --with-feature:neon-login-page-v2=on --with-feature:neon-ws-gateway-extension=on --with-feature:one-min-research=on --with-feature:run-at-startup-default=off --with-feature:saved-tab-groups=on --with-feature:sitec"
+   }
+  ],
+  "B": [
+   {
+    "pid": 16296,
+    "name": "opera.exe",
+    "isParent": true,
+    "type": "browser",
+    "rssMiB": 360.1,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hi"
+   },
+   {
+    "pid": 20492,
+    "name": "opera.exe",
+    "isParent": false,
+    "type": "utility",
+    "rssMiB": 18.4,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe --type=utility --utility-sub-type=storage.mojom.StorageService --lang=ru --service-sandbox-type=service --no-sandbox --mute-audio --enable-quic --noerrdialogs --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-B --no-pre-read-main-dll --with-feature:acceptable-ads=off --with-feature:ai-blocklist-cdp-gate=on --with-feature:ai-chat-in-side-panel=off --with-feature:ai-domain-access=on --with-feature:ai-domain-in-page-info=on --with-feature:ai-in-private-window=on --with-feature:browser-operator-extension=on --with-feature:cashback-assistant=off --with-feature:certificate-transparency-enforcement=on --with-feature:deep-research=on --with-feature:device-keys-service=on --with-feature:empty-prompt-with-cards=on --with-feature:enable-webmcp=on --with-feature:feature-remote-disable-updates-testing-flag=off --with-feature:feature-remote-updates-testing-flag=on --with-feature:gcm-store-self-repair=on --with-feature:in-house-autocomplete-send=off --with-feature:installer-experiment-test=off --with-feature:installer-move-opera-exe=off --with-feature:installer-verify-ipc-client=off --with-feature:local-research=on --with-feature:more-split-screen=on --with-feature:neon-for-free-limited-omnibox=on --with-feature:neon-login-page-v2=on --with-feature:neon-ws-gateway-extension=on --with-feature:one-min-research=on --with-feature:run-at-startup-default=off --with-feature:saved-tab-gro"
+   },
+   {
+    "pid": 31060,
+    "name": "opera_crashreporter.exe",
+    "isParent": false,
+    "type": "crashpad-handler",
+    "rssMiB": 10.6,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera_crashreporter.exe --type=crashpad-handler --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-B /prefetch:4 --monitor-self-annotation=ptype=crashpad-handler --database=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-B\\Crash Reports --crash-count-file=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-B\\crash_count.txt --url=https://crashstats-collector-2.opera.com/ --annotation=channel=Stable --annotation=plat=Win64 --annotation=prod=OperaDesktopNeon --annotation=ver=141.0.6089.60 --initial-client-data=0x144,0x148,0x14c,0x114,0x150,0x7ffa671d9258,0x7ffa671d9268,0x7ffa671d9278"
+   },
+   {
+    "pid": 38928,
+    "name": "opera.exe",
+    "isParent": false,
+    "type": "gpu-process",
+    "rssMiB": 112.7,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe --type=gpu-process --gpu-recent-crash-count=0 --no-sandbox --disable-breakpad --headless --enable-unsafe-swiftshader --noerrdialogs --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-B --no-pre-read-main-dll --with-feature:acceptable-ads=off --with-feature:ai-blocklist-cdp-gate=on --with-feature:ai-chat-in-side-panel=off --with-feature:ai-domain-access=on --with-feature:ai-domain-in-page-info=on --with-feature:ai-in-private-window=on --with-feature:browser-operator-extension=on --with-feature:cashback-assistant=off --with-feature:certificate-transparency-enforcement=on --with-feature:deep-research=on --with-feature:device-keys-service=on --with-feature:empty-prompt-with-cards=on --with-feature:enable-webmcp=on --with-feature:feature-remote-disable-updates-testing-flag=off --with-feature:feature-remote-updates-testing-flag=on --with-feature:gcm-store-self-repair=on --with-feature:in-house-autocomplete-send=off --with-feature:installer-experiment-test=off --with-feature:installer-move-opera-exe=off --with-feature:installer-verify-ipc-client=off --with-feature:local-research=on --with-feature:more-split-screen=on --with-feature:neon-for-free-limited-omnibox=on --with-feature:neon-login-page-v2=on --with-feature:neon-ws-gateway-extension=on --with-feature:one-min-research=on --with-feature:run-at-startup-default=off --with-feature:saved-tab-groups=on --with-feature:sitec"
+   },
+   {
+    "pid": 41684,
+    "name": "opera.exe",
+    "isParent": false,
+    "type": "renderer",
+    "rssMiB": 159.0,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe --type=renderer --noerrdialogs --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-B --no-pre-read-main-dll --with-feature:acceptable-ads=off --with-feature:ai-blocklist-cdp-gate=on --with-feature:ai-chat-in-side-panel=off --with-feature:ai-domain-access=on --with-feature:ai-domain-in-page-info=on --with-feature:ai-in-private-window=on --with-feature:browser-operator-extension=on --with-feature:cashback-assistant=off --with-feature:certificate-transparency-enforcement=on --with-feature:deep-research=on --with-feature:device-keys-service=on --with-feature:empty-prompt-with-cards=on --with-feature:enable-webmcp=on --with-feature:feature-remote-disable-updates-testing-flag=off --with-feature:feature-remote-updates-testing-flag=on --with-feature:gcm-store-self-repair=on --with-feature:in-house-autocomplete-send=off --with-feature:installer-experiment-test=off --with-feature:installer-move-opera-exe=off --with-feature:installer-verify-ipc-client=off --with-feature:local-research=on --with-feature:more-split-screen=on --with-feature:neon-for-free-limited-omnibox=on --with-feature:neon-login-page-v2=on --with-feature:neon-ws-gateway-extension=on --with-feature:one-min-research=on --with-feature:run-at-startup-default=off --with-feature:saved-tab-groups=on --with-feature:sitecheck-age=on --with-feature:slack-in-sidebar=off --with-feature:start-neon-for-free=on --with-feature:"
+   },
+   {
+    "pid": 42948,
+    "name": "opera.exe",
+    "isParent": false,
+    "type": "renderer",
+    "rssMiB": 180.3,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe --type=renderer --noerrdialogs --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-B --no-pre-read-main-dll --with-feature:acceptable-ads=off --with-feature:ai-blocklist-cdp-gate=on --with-feature:ai-chat-in-side-panel=off --with-feature:ai-domain-access=on --with-feature:ai-domain-in-page-info=on --with-feature:ai-in-private-window=on --with-feature:browser-operator-extension=on --with-feature:cashback-assistant=off --with-feature:certificate-transparency-enforcement=on --with-feature:deep-research=on --with-feature:device-keys-service=on --with-feature:empty-prompt-with-cards=on --with-feature:enable-webmcp=on --with-feature:feature-remote-disable-updates-testing-flag=off --with-feature:feature-remote-updates-testing-flag=on --with-feature:gcm-store-self-repair=on --with-feature:in-house-autocomplete-send=off --with-feature:installer-experiment-test=off --with-feature:installer-move-opera-exe=off --with-feature:installer-verify-ipc-client=off --with-feature:local-research=on --with-feature:more-split-screen=on --with-feature:neon-for-free-limited-omnibox=on --with-feature:neon-login-page-v2=on --with-feature:neon-ws-gateway-extension=on --with-feature:one-min-research=on --with-feature:run-at-startup-default=off --with-feature:saved-tab-groups=on --with-feature:sitecheck-age=on --with-feature:slack-in-sidebar=off --with-feature:start-neon-for-free=on --with-feature:"
+   },
+   {
+    "pid": 43124,
+    "name": "opera.exe",
+    "isParent": false,
+    "type": "utility",
+    "rssMiB": 34.8,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=ru --service-sandbox-type=none --no-sandbox --mute-audio --enable-quic --noerrdialogs --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-B --no-pre-read-main-dll --with-feature:acceptable-ads=off --with-feature:ai-blocklist-cdp-gate=on --with-feature:ai-chat-in-side-panel=off --with-feature:ai-domain-access=on --with-feature:ai-domain-in-page-info=on --with-feature:ai-in-private-window=on --with-feature:browser-operator-extension=on --with-feature:cashback-assistant=off --with-feature:certificate-transparency-enforcement=on --with-feature:deep-research=on --with-feature:device-keys-service=on --with-feature:empty-prompt-with-cards=on --with-feature:enable-webmcp=on --with-feature:feature-remote-disable-updates-testing-flag=off --with-feature:feature-remote-updates-testing-flag=on --with-feature:gcm-store-self-repair=on --with-feature:in-house-autocomplete-send=off --with-feature:installer-experiment-test=off --with-feature:installer-move-opera-exe=off --with-feature:installer-verify-ipc-client=off --with-feature:local-research=on --with-feature:more-split-screen=on --with-feature:neon-for-free-limited-omnibox=on --with-feature:neon-login-page-v2=on --with-feature:neon-ws-gateway-extension=on --with-feature:one-min-research=on --with-feature:run-at-startup-default=off --with-feature:saved-tab-groups"
+   },
+   {
+    "pid": 44084,
+    "name": "opera.exe",
+    "isParent": false,
+    "type": "renderer",
+    "rssMiB": 180.9,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe --type=renderer --noerrdialogs --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-B --no-pre-read-main-dll --with-feature:acceptable-ads=off --with-feature:ai-blocklist-cdp-gate=on --with-feature:ai-chat-in-side-panel=off --with-feature:ai-domain-access=on --with-feature:ai-domain-in-page-info=on --with-feature:ai-in-private-window=on --with-feature:browser-operator-extension=on --with-feature:cashback-assistant=off --with-feature:certificate-transparency-enforcement=on --with-feature:deep-research=on --with-feature:device-keys-service=on --with-feature:empty-prompt-with-cards=on --with-feature:enable-webmcp=on --with-feature:feature-remote-disable-updates-testing-flag=off --with-feature:feature-remote-updates-testing-flag=on --with-feature:gcm-store-self-repair=on --with-feature:in-house-autocomplete-send=off --with-feature:installer-experiment-test=off --with-feature:installer-move-opera-exe=off --with-feature:installer-verify-ipc-client=off --with-feature:local-research=on --with-feature:more-split-screen=on --with-feature:neon-for-free-limited-omnibox=on --with-feature:neon-login-page-v2=on --with-feature:neon-ws-gateway-extension=on --with-feature:one-min-research=on --with-feature:run-at-startup-default=off --with-feature:saved-tab-groups=on --with-feature:sitecheck-age=on --with-feature:slack-in-sidebar=off --with-feature:start-neon-for-free=on --with-feature:"
+   },
+   {
+    "pid": 45336,
+    "name": "opera.exe",
+    "isParent": false,
+    "type": "renderer",
+    "rssMiB": 31.9,
+    "cmdline": "C:\\Users\\egorb\\AppData\\Local\\Programs\\Opera Neon\\141.0.6089.60\\opera.exe --type=renderer --noerrdialogs --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\wgstall-oo-base\\profile-B --no-pre-read-main-dll --with-feature:acceptable-ads=off --with-feature:ai-blocklist-cdp-gate=on --with-feature:ai-chat-in-side-panel=off --with-feature:ai-domain-access=on --with-feature:ai-domain-in-page-info=on --with-feature:ai-in-private-window=on --with-feature:browser-operator-extension=on --with-feature:cashback-assistant=off --with-feature:certificate-transparency-enforcement=on --with-feature:deep-research=on --with-feature:device-keys-service=on --with-feature:empty-prompt-with-cards=on --with-feature:enable-webmcp=on --with-feature:feature-remote-disable-updates-testing-flag=off --with-feature:feature-remote-updates-testing-flag=on --with-feature:gcm-store-self-repair=on --with-feature:in-house-autocomplete-send=off --with-feature:installer-experiment-test=off --with-feature:installer-move-opera-exe=off --with-feature:installer-verify-ipc-client=off --with-feature:local-research=on --with-feature:more-split-screen=on --with-feature:neon-for-free-limited-omnibox=on --with-feature:neon-login-page-v2=on --with-feature:neon-ws-gateway-extension=on --with-feature:one-min-research=on --with-feature:run-at-startup-default=off --with-feature:saved-tab-groups=on --with-feature:sitecheck-age=on --with-feature:slack-in-sidebar=off --with-feature:start-neon-for-free=on --with-feature:"
+   }
+  ]
+ },
+ "systemEnd": {
+  "availableMiB": 31595.3,
+  "usedPercent": 51.1,
+  "swapUsedMiB": 179.0
+ },
+ "llmProcessesEnd": []
+}

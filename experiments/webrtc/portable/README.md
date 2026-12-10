@@ -45,6 +45,24 @@ collapse cwnd at protocol level (§16.4). The probe reproduces both sides:
 - No admin needed for steps 1-2; one UAC prompt for the optional ETW step.
 - Disk: ~1 GB of evidence per full run (net-log dumps + JSONL).
 
+## Building the stand from sources
+
+`portable\src\` carries the full stand sources (`real.cpp` — real UDP sockets,
+Windows threads, system timers; `sim.cpp` — discrete-event virtual clock; the
+`shim\` headers; `build.ps1`). The stand binaries in `stand\` were built from
+exactly these sources against the dcSCTP revision fb1c41a (Chromium 158). To
+rebuild elsewhere:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File portable\src\build.ps1 `
+  -Dcsctp C:\path\to\dcsctp-tree [-Zig C:\path\to\zig.exe]
+```
+
+`-Dcsctp` points at a tree containing `net\dcsctp`, `rtc_base` and `api` of the
+fb1c41a revision (see the header comment in `src\build.ps1` for the exact file
+list). Zig c++ 0.14.x is the supported compiler (mingw-w64 target
+x86_64-windows-gnu). Successors overwrite `stand\` binaries manually if wanted.
+
 ## Reading the results
 
 Copy `-OutDir` back and attach it to the audit. Verdict heuristics:

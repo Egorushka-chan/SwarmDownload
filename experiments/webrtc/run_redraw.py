@@ -32,26 +32,78 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
+import psutil
 from playwright.sync_api import sync_playwright
 
 from run_dc_matrix import (HERE, LOCAL, MIB, MDNS_FEATURE, apply_states,
                            browser_processes, llm_processes, system_snapshot)
 
 
-def run_attempt(pages, sender, receiver, probe_bytes):
-    """One fresh association + probe. Returns per-attempt metrics."""
-    sdp = pages[sender].evaluate(f"bench.offer({json.dumps(receiver)})")
-    answer = pages[receiver].evaluate(f"bench.answer({json.dumps(sender)}, {json.dumps(sdp)})")
-    pages[sender].evaluate(f"bench.complete({json.dumps(receiver)}, {json.dumps(answer)})")
-    time.sleep(2.0)  # let ICE connect and channels open (matches run_dc_matrix)
-    t0 = time.time()
-    result = pages[sender].evaluate("bytes => bench.probe(" + json.dumps(receiver) + ", bytes)",
-                                    probe_bytes)
-    # bench.progress() conns are keyed by PEER label: on the receiver page the
-    # connection to the sender is labeled with the sender's slot name.
-    recv = pages[receiver].evaluate("bench.progress()")["conns"][sender]
-    result["wallMs"] = round((time.time() - t0) * 1000, 1)
-    result["recvBytes"] = recv["recv"]
+def find_receiver_ns_pid(exe_b, profile_b):
+    """Network service utility pid of the receiver browser (§16.9 freeze test).
+
+    Chromium children carry the root's --user-data-dir, so matching the
+    persistent context's profile directory picks the right tree even when both
+    slots run the same executable.
+    """
+    marker = f"--user-data-dir={profile_b}"
+    for proc in psutil.process_iter(["pid", "name", "cmdline"]):
+        try:
+            args = proc.info["cmdline"] or []
+            if exe_b.name.lower() not in (proc.info["name"] or "").lower():
+                continue
+            joined = " ".join(args)
+            if marker in joined and "--utility-sub-type=network.mojom.NetworkService" in joined:
+                return proc.info["pid"]
+        except (psutil.NoSuchProcess, psutil.AccessDenied, OSError):
+            continue
+    return None
+
+
+def run_attempt(pages, sender, receiver, probe_bytes, freeze=None):
+    """One fresh association + probe. Returns per-attempt metrics.
+
+    freeze: optional (ns_pid, after_ms, duration_ms) - suspends the receiver's
+    network service once mid-TRANSFER (§16.9 causal gate test); after_ms counts
+    from the probe start, not from the association setup.
+    """
+
+    def start_freeze():
+        ns_pid, after_ms, duration_ms = freeze
+
+        def freeze_job():
+            time.sleep(after_ms / 1000.0)
+            try:
+                process = psutil.Process(ns_pid)
+                process.suspend()
+                time.sleep(duration_ms / 1000.0)
+                process.resume()
+            except (psutil.Error, OSError):
+                pass
+
+        thread = Thread(target=freeze_job, daemon=True)
+        thread.start()
+        return thread
+
+    freeze_thread = None
+    try:
+        sdp = pages[sender].evaluate(f"bench.offer({json.dumps(receiver)})")
+        answer = pages[receiver].evaluate(f"bench.answer({json.dumps(sender)}, {json.dumps(sdp)})")
+        pages[sender].evaluate(f"bench.complete({json.dumps(receiver)}, {json.dumps(answer)})")
+        time.sleep(2.0)  # let ICE connect and channels open (matches run_dc_matrix)
+        if freeze is not None:
+            freeze_thread = start_freeze()
+        t0 = time.time()
+        result = pages[sender].evaluate("bytes => bench.probe(" + json.dumps(receiver) + ", bytes)",
+                                        probe_bytes)
+        # bench.progress() conns are keyed by PEER label: on the receiver page the
+        # connection to the sender is labeled with the sender's slot name.
+        recv = pages[receiver].evaluate("bench.progress()")["conns"][sender]
+        result["wallMs"] = round((time.time() - t0) * 1000, 1)
+        result["recvBytes"] = recv["recv"]
+    finally:
+        if freeze_thread is not None:
+            freeze_thread.join()
     # Per-attempt association identity + any exposed SCTP counters: nominated
     # candidate pair (ports show whether attempts reuse or allocate fresh
     # 5-tuples) and the build-agnostic SCTP stats snapshot (congestionWindow is
@@ -59,6 +111,11 @@ def run_attempt(pages, sender, receiver, probe_bytes):
     recv_dump = pages[receiver].evaluate("bench.dump()")
     result["receiverRoute"] = recv_dump["conns"][sender].get("route")
     result["receiverSctpMax"] = recv_dump["conns"][sender].get("sctpMaxMessageSize")
+    result["receiverGapsMs"] = recv_dump["conns"][sender].get("recv", {}).get("gaps")
+    # Sender-side bufferedAmount trace: correlates the 512 KiB batch refill
+    # (bufferedamountlow) with receiver-side burst windows / dead airs (§16.9).
+    sender_dump = pages[sender].evaluate("bench.dump()")
+    result["senderBufferedSeries"] = sender_dump["conns"][receiver].get("send", {}).get("bufferedSeries")
     # On the sender page conns are keyed by the PEER label (= receiver name).
     result["senderSctpStats"] = pages[sender].evaluate("bench.sctpStats()")[receiver]
     return result
@@ -75,6 +132,14 @@ def main():
     parser.add_argument("--frame", type=int, default=64 * 1024)
     parser.add_argument("--high-water", type=int, default=MIB)
     parser.add_argument("--states", default="A=foreground,B=background")
+    parser.add_argument("--recv-stall-ms", type=int, default=0,
+                        help="receiver-side delivery lag: busy-wait the receiver renderer this long per frame (§16.9 window-gate test)")
+    parser.add_argument("--recv-stall-every", type=int, default=1,
+                        help="apply the receiver stall to every Nth frame (1 = every frame)")
+    parser.add_argument("--ns-freeze-ms", type=int, default=0,
+                        help="causal gate test: suspend the receiver's network service process this long once per attempt (§16.9)")
+    parser.add_argument("--ns-freeze-after-ms", type=int, default=800,
+                        help="delay from probe start to the network-service freeze")
     parser.add_argument("--real-ips", action="store_true")
     parser.add_argument("--tag", default="redraw")
     parser.add_argument("--evidence", type=Path, required=True)
@@ -104,6 +169,10 @@ def main():
                 "generatedUtc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "config": {"attempts": args.attempts, "probeMib": args.probe_mib,
                            "frameBytes": args.frame, "highWaterBytes": args.high_water,
+                           "recvStallMs": args.recv_stall_ms,
+                           "recvStallEvery": args.recv_stall_every,
+                           "nsFreezeMs": args.ns_freeze_ms,
+                           "nsFreezeAfterMs": args.ns_freeze_after_ms,
                            "sender": str(args.browser_a), "receiver": str(args.browser_b),
                            "states": states, "flags": flags},
                 "systemStart": system_snapshot(), "llmProcessesStart": llm_processes(),
@@ -125,18 +194,29 @@ def main():
                 page.evaluate("config => bench.init(config)", {
                     "self": name, "frameBytes": args.frame, "highWater": args.high_water,
                     "totalBytes": probe_bytes, "sendTo": None,
-                    "ctlMode": "off", "ctlSend": [], "ifaceFilter": ""})
+                    "ctlMode": "off", "ctlSend": [], "ifaceFilter": "",
+                    "recvStallMs": args.recv_stall_ms if name == "B" else 0,
+                    "recvStallEvery": args.recv_stall_every})
                 cdp = context.new_cdp_session(page)
                 cdps[name] = cdp
                 versions[name] = cdp.send("Browser.getVersion").get("product")
                 pages[name] = page
             apply_states(pages, cdps, states)
+            ns_freeze = None
+            if args.ns_freeze_ms > 0:
+                ns_pid = find_receiver_ns_pid(args.browser_b, work / "profile-B")
+                if ns_pid is None:
+                    raise SystemExit("receiver network service process not found")
+                print(f"[{args.tag}] receiver network service pid {ns_pid}, "
+                      f"freeze {args.ns_freeze_ms} ms after {args.ns_freeze_after_ms} ms "
+                      f"of each probe", flush=True)
+                ns_freeze = (ns_pid, args.ns_freeze_after_ms, args.ns_freeze_ms)
             print(f"[{args.tag}] {versions['A']} (sender) -> {versions['B']} (receiver), "
                   f"{args.attempts} attempts x {args.probe_mib} MiB", flush=True)
 
             for k in range(1, args.attempts + 1):
                 try:
-                    r = run_attempt(pages, "A", "B", probe_bytes)
+                    r = run_attempt(pages, "A", "B", probe_bytes, freeze=ns_freeze)
                 except Exception as error:            # attempt failed: log and continue
                     r = {"error": str(error)[:300]}
                 r["attempt"] = k
