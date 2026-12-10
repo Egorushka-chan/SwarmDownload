@@ -643,7 +643,7 @@ Hypotheses (explicitly NOT established):
   explain the temporal clustering of escapes. Untested; this is the target of the §10.3(a)/6
   probes: `chrome://net-export` trace comparison between a slow and an escaped association,
   netsh/WFP capture, Defender network-inspection check, alternate Edge/Chrome channel builds.
-- **H3 (sender-queue accounting deadlock)**: the 16 MiB stall is a libwebrtc/usrsctp-common
+- **H3 (sender-queue accounting deadlock)**: the 16 MiB stall is a libwebrtc/dcSCTP-common
   queue-accounting or cwnd-recovery defect (build-independent). Consistent with identical
   behavior on both builds; unverified.
 
@@ -662,3 +662,666 @@ Hypotheses (explicitly NOT established):
   host-influenceable mode with a measurable signature (ctl RTT p50 ≤18 ms vs ≥150 ms at the
   first probes).
 - No production code changed in this step.
+
+### 15. Interface matrix, tunnel chronology, packet-level net-log (2026-12-09)
+
+#### 15.1 P1 interface matrix [MEASURED]
+
+Single flow A=B, 16 MiB, 2 repeats per config (`run_iface_matrix.ps1`, evidence
+`evidence/iface-*.json`):
+
+- All passive runs (Opera / Edge / mixed) bound the association to **pritunl0**
+  (10.10.67.251 → 10.10.67.251): 5.69–8.29 MiB/s.
+- Both-peers-forced runs: **only the pritunl0 filter yields associations** — forced
+  wifi / radmin / defswitch / wsl all time out. Chromium gathers usable host candidates on
+  pritunl0 only; the other IPv4 interfaces are excluded during gathering (reason unknown).
+- On the identical binding the builds **do not differ**: forced-pritunl Opera 5.5–6.8 ≈
+  Edge 5.8–6.1 ≈ mixed 6.78–6.79 MiB/s.
+- Conclusion: which interface ICE binds to sets the speed class; the browser build does not
+  matter at a fixed binding. The battery-era "browser factor" is a consequence of changed
+  interface sets / binding, not of the binary.
+
+#### 15.2 Tunnel chronology [MEASURED]
+
+`C:\ProgramData\Pritunl\pritunl-client.log` and `%APPDATA%\pritunl\pritunl.log` freeze at
+13:40:05–13:40:08: the WireGuard tunnel came up at 13:40:08 and has logged **no event since**
+(keepalive every 30 s produces no log lines; no reconnects around 16:08 or 17:0x). The
+battery-era runs (15:41–16:49) and all of today's runs share the same tunnel-up state; the
+morning screening ran with the tunnel down. Tunnel state therefore cannot explain Opera
+15–24 → 5.7–8.3 MiB/s on the same binding.
+
+#### 15.3 Harness flags exonerated [MEASURED]
+
+`nl-opera-mdns` (battery-era flag set: mDNS hiding, no `--real-ips`) produced 4.0–4.8 MiB/s —
+the same slow state as the `--real-ips` runs. The only functional difference between today's
+harness and the battery-era harness cannot explain the era delta. Evidence:
+`evidence/nl-opera-mdns.json`.
+
+#### 15.4 NetLog packet-level picture [MEASURED]
+
+Per-socket UDP events from Chromium net-log dumps (`run_netlog.ps1` → `.local/netlog/*.json`,
+analyzed by `analyze_netlog.py`; bulk packets ≥512 B, 100 ms bins):
+
+- **Edge 158.0.4370.61 sender: steady pacing.** 0.48–0.72 MiB per 100 ms bin (≈5–7 MiB/s on
+  the wire) for the whole transfer, inter-packet gaps p50 0 / p99 1 ms, one ≈1.0 s stall per
+  run. Bulk window 16.66 MiB in 4.57 s = 3.65 MiB/s including the stall.
+- **Opera Neon sender (both flag sets): bursts + dead stalls.** Bursts of 2.2–5.05 MiB per
+  100 ms bin (≈20–50 MiB/s on the wire) separated by multi-second gaps with zero packets
+  (r1: 16.63 MiB delivered in ~6 bursts ≈ 0.9 s of wire time inside a 4.12 s window;
+  receiver gap p50 1.1–1.7 ms, p99 ≈ 415–426 ms, max ≈ 437–453 ms).
+- **Sender and receiver byte counts match 1:1** in every run (no loss, no reordering); the
+  receiver's 100 ms bin profile mirrors the sender's exactly, so the receiver-side ~420 ms
+  gaps are the sender's stall phases arriving over the wire.
+- Every sender shows exactly one ≈1030–1044 ms stall (all six senders: 1032–1044 ms) —
+  timer-like, position varies; consistent with a one-shot dcSCTP T1-init/T1-cookie
+  retransmit (1000 ms default), not the
+  dominant cost.
+- The loopback path demonstrably carries ≥40 MiB/s bursts today. The low averages are
+  **sender-gated** (Opera: dead-air stalls; Edge: steady pacing at ≈6.5 MiB/s), not
+  wire-limited. In the battery era Opera ran the same bursty profile with gapMax 0.0, i.e.
+  stalls eliminated; today stalls dominate. The variable is host state, still unidentified
+  (HWiNFO question open, §15.8).
+
+#### 15.5 CfT revision bisection [MEASURED]
+
+64 MiB single-flow A=B at 18:40–18:42 (`run_cft.ps1`; evidence `evidence/cft36.json`,
+`evidence/cft107.json`, `evidence/cft-ref-opera.json`, `evidence/cft-ref-edge.json`):
+
+| run | rate r1/r2 | ctl RTT p50 r1/r2 | recv gap p50 r1/r2 |
+|---|---|---|---|
+| CfT 158.0.8127.36 | 6.84 / 6.67 MiB/s | 142 / 147 ms | 9.1 / 9.4 ms |
+| CfT 158.0.8127.107 | 6.36 / 6.44 MiB/s | 160 / 146 ms | 10.3 / 10.0 ms |
+| Opera Neon 141 (ref) | **18.55 / 18.38 MiB/s** | **0.5 / 0.4 ms** | 1.4 / 1.0 ms |
+| Edge 158 (ref) | 5.84 / 6.36 MiB/s | 165 / 190 ms | 11.3 / 10.3 ms |
+
+- Both Google builds run the slow mode with the standard Google signature (ctl p50 ≈150 ms,
+  recv gap p50 ≈10 ms): **no revision regression between .36 and .107** — the battery-era
+  browser factor is not a code change on the Google branch 158.0.8127.
+- Surprise: stock Opera escaped 2/2 at 18:41 — its first fast runs since the battery era,
+  minutes after 8 slow runs (18:29–18:38).
+
+#### 15.6 Binary-location test [MEASURED]
+
+`run_binary_location.ps1` at 18:45–18:47 (evidence `evidence/opera-copy.json`,
+`evidence/opera-stock-ctl.json`, `evidence/edge-ctl.json`, `evidence/chrome-as-opera.json`):
+
+- **opera-copy** — installed Opera dir copied to `.local`, launched from there (same bytes,
+  different path): 16.49 / 20.48 MiB/s, ctl p50 7.4 / 0.5 ms → **fast**.
+- **opera-stock-ctl** (same minutes): 20.33 MiB/s → fast. **edge-ctl**: 6.51 MiB/s → slow.
+- **chrome-as-opera** — CfT chrome.exe copied to `opera.exe` in its own dir: 6.19 / 6.61
+  MiB/s, ctl p50 ≈150 ms → **slow**.
+
+The fast mode **follows the binary content** (hash/signature): not the install path
+(opera-copy fast) and not the image name (chrome-as-opera slow). Either the behavior is
+code-intrinsic to Opera's build, or a host verdict keys on binary content (e.g. Defender
+reputation by hash). Path- and name-keyed host filtering are ruled out.
+
+#### 15.7 The fast window closes [MEASURED]
+
+- Opera state timeline (identical harness all day): slow 18:29–18:38 (8 runs, 4.0–7.6 MiB/s)
+  → **fast 18:41–18:46** (5/5 runs, 16.5–20.5 MiB/s) → slow again 18:48–18:50 (4 runs,
+  4.3–6.6 MiB/s). Edge slow in every run today.
+- The fast window lasted ~5–7 min (vs ~70 min in the battery era). Defender operational,
+  System and Application logs contain **no event at either boundary**; IsolatedUserMode
+  trustlet events merely track browser launches. The flip is OS-silent.
+- The net-log rerun (18:48–18:50) missed the window and re-confirmed the slow-state packet
+  profile of §15.4 exactly. The packet-level profile of the fast mode remains unmeasured
+  (analysis of both slow generations: `evidence/netlog-analysis.txt`).
+
+#### 15.8 Where the mechanism search stands [ANALYSIS]
+
+Established today:
+1. The interface ICE binds to sets the speed class; at a fixed binding the builds do not
+   differ (15.1). Chromium gathers host candidates on pritunl0 only.
+2. The slow mode's cost is sender-side: Opera stops writing for 0.4–1 s stretches between
+   20–50 MiB/s bursts; Google builds pace steadily at ≈6.5 MiB/s. Zero packet loss, bytes
+   1:1, receiver gaps are the sender's stalls (15.4).
+3. The fast mode follows binary content — not path, not name — and is not a Google revision
+   regression (15.5, 15.6).
+4. The mode flips per binary over time with OS-silent boundaries; today's Opera window was
+   ~5–7 min (15.7).
+
+Leading hypotheses (explicitly NOT established):
+- **H-A (host verdict keyed by binary content)**: a Windows-level per-binary network verdict
+  (e.g. Defender cloud reputation by hash) toggles silently. Explains content-following,
+  temporal windows, and OS-silent flips. Weakness: §15.4 shows the sender's UDP writes stop
+  while nothing is lost in flight — pure in-flight wire filtering is not what we observe.
+- **H-B (in-binary SCTP regime with host bias)**: at association setup dcSCTP lands either
+  in a healthy-cwnd regime (fast) or a collapsed-cwnd/RTO-backoff regime (slow); the binary
+  sets the odds (Opera's build differs from Google's), the host state biases the outcome
+  (explains windows). Fits the one-shot ≈1.03–1.07 s stall per sender and the ≈400 ms stall
+  quantization (RTO-scale timers); ctl p99 stalls of 1.9–3.2 s fit retransmit retries.
+
+Agreed next steps (user-approved 2026-12-09):
+- **Watchdog with net-log on EVERY probe** (user decision: the mode is fixed at association
+  setup, so a capture started after a fast probe may lose the state). `run_fast_watchdog.ps1`
+  probes Opera every ~90 s (16 MiB single flow, net-log always on), deletes slow artifacts,
+  keeps fast ones, and runs two confirmation runs on detection to test whether the fast
+  state persists across new associations.
+- **P3 extended beyond `netsh wfp show state`** (user decision: static filter lists do not
+  reveal dynamic decisions of third-party drivers): `run_p3_wfp.ps1` runs live
+  `netsh wfp capture start/stop` around the probe window plus state/filter snapshots and
+  Defender NIS status; needs elevation (auto-UAC).
+- **ICE RTT vs application RTT separation** (user decision): `getStats()`
+  `RTCIceCandidatePairStats.currentRoundTripTime` is recorded per run already
+  (`dumps.*.route[]` and `statsSeries`); it is now printed in the summary line as
+  `ice crt` next to `ctl rtt` so ICE-path latency and SCTP/application-side latency can be
+  told apart. §14.6 measured `currentRoundTripTime = 0` on loopback — if that holds in both
+  modes while ctl RTT flips 0.5 ms ↔ 150 ms, the anomaly is confirmed to live above ICE.
+- **Search focus: SCTP / Chromium internal state** (user decision). Added
+  `stall_acks()` to `analyze_netlog.py`: on the sender's socket, recv events are the peer's
+  SACK stream; for each send-side stall >= 200 ms it reports whether ACKs kept arriving.
+  "Feedback present but sender refuses to send" pins the stall inside the SCTP sender
+  regime (H-B); "zero ACKs" points at the peer/wire instead.
+
+#### 15.9 Fast-mode profile captured; per-association draw, not a window (2026-12-09 evening)
+
+- Watchdog (16 MiB probes every ≈90 s, net-log on every probe): 30 slow probes 19:02–19:45
+  (3.9–8.0 MiB/s), then **wd-31 at 19:47:05 = 35.22 MiB/s** — net-log kept; confirmations
+  13 s / 27 s later: 7.71 / 4.81 MiB/s (slow).
+- The fast state therefore does not persist as a window: each association's setup draws the
+  mode independently, and "eras" are periods of elevated draw odds (battery era ≈70 min at
+  p≈1; five consecutive fast at 18:41–18:46; 1/31 at 19:02–19:47). This refines §14.5's
+  window model.
+- First packet-level profile of the fast mode (`evidence/fast-mode-netlog-analysis.txt`):
+  the same 20–50 MiB/s burst cadence as slow Opera, but **no dead-air stalls** — only the
+  one-shot ≈1 s stall. The slow mode's entire rate loss is explained by recurring ≥200 ms
+  write stalls (9 in a 16 MiB run) that the fast draw avoids.
+- ACKs arrive during every stall in every run (0 stalls with zero ACKs): the SCTP sender
+  holds back despite receiver feedback — the mechanism is inside the sender's SCTP regime
+  (H-B), not the wire, not the receiver.
+- Cross-binary check 2 min after the fast draw (evidence `evidence/xfast-*.json`): Edge
+  4.39 MiB/s but with Opera-style 413 ms receiver gaps and ctl p50 22–31 ms; CfT .107
+  6.49 MiB/s with **ctl p50 0.5 ms (was ≈150 ms all day)**; Opera slow again. The host
+  state visibly re-rolled around 19:47: the Google ctl ≈150 ms anomaly vanished right
+  after the Opera fast draw — ctl signatures are host-state-dependent, not binary-fixed.
+- ICE separation (user-requested): `ice crt = 0.0 ms` in every run of every mode while ctl
+  p50 flips 0.4 ↔ 150 ms — the ctl anomaly lives above ICE, in the SCTP/application path.
+- P3 WFP capture: the harness hung on the capture-start pipeline (fixed in
+  `run_p3_wfp.ps1` — Start-Process fire-and-forget); the session is being stopped manually.
+  If it stayed alive from 19:07:50, the capture covers the 19:47:05 fast event; analysis
+  pending the .cab.
+
+Evidence: `evidence/wd-31-fast.json`, `evidence/wd-31-c1.json`, `evidence/wd-31-c2.json`,
+`evidence/xfast-*.json`, `evidence/fast-mode-netlog-analysis.txt`; watchdog log and kept
+net-log dumps in `.local/watchdog/` (gitignored).
+
+#### 15.10 P3 executed: WFP capture covered a fast draw — zero drops on probe flows (2026-12-09 evening)
+
+Setup: watchdog round 2 (16 MiB probes every ≈90 s, net-log on every probe) + `run_p3_wfp.ps1`
+(fixed: fire-and-forget `netsh wfp capture start`, poll the watchdog log, stop 60 s after
+`FAST MODE`). Result: **wd-20 at 20:31:53 = 45.53 MiB/s (new maximum)** with the capture
+alive; confirmations 13/25 s later: 6.62 / 6.78 MiB/s (slow again — per-association draw
+re-confirmed). Artifacts: `wfpdiag.cab` → `wfpdiag.etl` (5257 events) + `wfpdiag.xml`
+(3294 netEvents, initial+final state), analysis in `evidence/wfp-analysis.txt`.
+
+Findings:
+1. **Zero WFP CLASSIFY_DROP events on the probe flows** (10.10.67.251 ↔ 10.10.67.251,
+   opera.exe) in the fast window AND in the slow baseline (1631 vs 296 drops in the two
+   windows, none touching the bench flows). All observed drops are:
+   - WireGuard (pritunl0) kill-switch filters — provider {1ad48a97-5909-44d1-9096-aa4e442a9f6e}
+     ("Permit unrestricted inbound traffic for WireGuard service"): "Block all
+     inbound/outbound (IPv4/IPv6)", "Block DNS outbound" — eating mDNS (5353) and background
+     noise, identical in both windows;
+   - "Фильтр предотвращения сканирования портов" (port-scan prevention) discarding tunnel
+     noise on INBOUND_TRANSPORT_V4_DISCARD.
+2. No third-party drop-based verdicts on the probe flows: **H-A in its drop form is dead**.
+   Combined with §15.4 (sender's UDP writes stop, nothing lost in flight) and §15.9 (ACKs
+   keep flowing during stalls), the mechanism lives inside the sender's SCTP regime (H-B):
+   the association's setup draws healthy vs collapsed-cwnd/RTO-backoff, the binary biases
+   the odds, and the host state shifts the odds over hours — but not by touching packets.
+3. Defender snapshots (`defender-status/preference-*.txt`) taken in the same minute — NIS
+   enabled state recorded for the record.
+
+Consequence for the search: packet-level Windows filtering is exonerated for the slow mode.
+The remaining discriminator is inside Chromium's dcSCTP path (the only SCTP implementation
+since Google removed usrsctp from upstream WebRTC in April 2022) — see §15.11 for the
+source-level direction. For production:
+all-Opera rooms stay the fast topology; the anomaly is a per-association draw, so retries
+(re-establish the association) are a legitimate mitigation strategy.
+
+No production code changed in this step.
+
+#### 15.11 Correction and redirection: dcSCTP source-level investigation (2026-12-09, late evening)
+
+User correction (accepted, all three points):
+
+1. **Wrong implementation named.** Google removed usrsctp from upstream WebRTC on
+   2022-04-04; dcSCTP is the only SCTP implementation in Chromium 158. All earlier
+   "usrsctp" wording in §14/§15 refers to dcSCTP.
+
+2. **Measured stall timings match dcSCTP constants** (`net/dcsctp/public/dcsctp_options.h`):
+
+   | dcSCTP constant | default | measured |
+   |---|---|---|
+   | `rto_min` | **400 ms** | receiver gap p99 ≈ 415–426 ms, max ≈ 437–453 ms |
+   | `rto_initial` | 500 ms | — |
+   | `delayed_ack_max_timeout` | **200 ms** | (stall threshold chosen at 200 ms in §15.9) |
+   | `t1_init_timeout` / `t1_cookie_timeout` | **1000 ms** | one-shot stall ≈ 1030–1049 ms in every sender |
+
+   The recurring ≈420 ms dead-air stalls read as **T3-RTX firing at `rto_min`**; the
+   per-sender one-shot ≈1.03 s stall reads as **T1-init/T1-cookie retransmit**. The fast
+   draw is the regime where these timers never fire (all data acknowledged below `rto_min`).
+
+3. **Congestion window is NOT proven.** SCTP packets ride inside DTLS; UDP-level net-log
+   cannot confirm that the small packets arriving during stalls are SACKs, nor what they
+   acknowledge. The §15.9 wording "ACKs present but sender refuses to send" is therefore
+   downgraded to hypothesis: what is measured is *small packets arriving*, not their SCTP
+   semantics. dcSCTP's C++ `GetMetrics()` exposes the needed counters (`cwnd_bytes`,
+   `srtt_ms`, `rtx_packets_count`, `unack_data_count`, `peer_rwnd_bytes`), but Chromium does
+   not surface them to JavaScript (§14.6: no `sctp-transport` stats rows in any build).
+
+Direction (per user decision): **stop JavaScript parameter sweeps**; move the
+investigation into the dcSCTP sources — the timers (`t1_init`/`t1_cookie`, RTO backoff),
+the retransmission/ack processing path, and what at association setup could select the
+stalling regime. HWiNFO confounder question is CLOSED: Prefetch (`*HWiNFO*`) and Security
+log 4688/4689 for today contain no HWiNFO entries — it did not run today.
+
+#### 15.12 dcSCTP source pass 1 + stall-arrival offsets (2026-12-09, night)
+
+Sources fetched to `.local/dcsctp-src/` (webrtc.googlesource.com, main): `dcsctp_options.h`,
+`timer.cc`, `dcsctp_socket.cc`, `retransmission_queue.cc`, `outstanding_data.cc`,
+`retransmission_timeout.cc`. Copy of the options header: `evidence/dcsctp_options.h.txt`.
+
+Source facts (file:line):
+- `retransmission_timeout.cc`: `min_rtt_variance` (220 ms) is divided by
+  `kHeuristicVarianceAdjustment = 8.0` → variance floor 27.5 ms; `rto = srtt + 4*rtt_var`
+  clamped to `[rto_min, rto_max]`. On loopback (srtt ≈ sub-ms) **RTO is pinned at
+  `rto_min` = 400 ms** after the first RTT sample.
+- `retransmission_queue.cc:360-366`: on T3-RTX expiry `ssthresh = max(cwnd/2, 4*MTU)`,
+  **`cwnd = 1 MTU`**; slow start grows `cwnd += min(bytes_acked, MTU)` per SACK
+  (line 127); fast recovery freezes cwnd (line 194); sending is capped by
+  `cwnd - unacked` (line 467).
+- `dcsctp_socket.cc:196-207`: t1-init / t1-cookie / t2-shutdown at 1000 ms, exponential
+  backoff, `max_init_retransmits = 8` → the one-shot ≈1.03 s stall inside the bulk window
+  is the handshake retransmit, not part of the transfer.
+- `dcsctp_options.h`: `delayed_ack_max_timeout = 200 ms` (min(RTO/2, 200)),
+  `immediate_sack_under_cwnd_mtus = 10` (I-bit only below 10 MTU), `max_send_buffer_size`
+  2 MB, `max_receiver_window_buffer_size` 5 MB, `cwnd_mtus_initial = 10`.
+
+Measured stall-arrival offsets (`analyze_stall_arrivals.py`, kept dumps, sender socket):
+- The bulk-window's first stall (≈1030 ms, offset ≈210 ms) is the T1 handshake retransmit.
+- **Recurring sender dead-air is 203–258 ms — the delayed-ack scale, not `rto_min`.**
+  (The receiver-side ≈420 ms gaps of §15.9 are consecutive stalls merged by 50–250 ms
+  bursts between them.)
+- In every stall, the unblocking packet(s) arrive **exactly at the stall's end**
+  (arrival offset == stall duration): the sender resumes the moment a SACK-sized packet
+  lands. 1–3 packets may also arrive at stall start.
+
+Working model (hypothesis, source-grounded but not yet proven — SACK semantics invisible
+through DTLS): the bulk pipeline drains whenever the receiver's SACK cadence falls behind
+— the odd unpaired tail chunk is held for `delayed_ack_max_timeout` (200 ms) — and while
+cwnd is exhausted the sender sends nothing for that whole window; the delayed SACK then
+unblocks a burst. Slow draw = the pipeline repeatedly drains (cwnd/outstanding balance
+trailing); fast draw = cwnd stays ahead of outstanding so no delayed-ack wait ever blocks
+sends. Which of the two states an association lands in is decided around setup — that is
+the remaining unknown, to be answered at the source level (receiver SACK cadence in
+`dc_sctp_socket` `OnData`/`MaybeSendSack`, fast-recovery exit conditions in
+`outstanding_data.cc`, and Chromium's own option overrides in `media/sctp/`), not by
+JavaScript sweeps.
+
+No production code changed in this step.
+
+#### 15.13 dcSCTP experiment battery: mechanism proven at protocol level, regime selector identified (2026-12-09, night)
+
+**Setup.** A standalone simulator was built that runs two *real* dcSCTP sockets of the exact
+revision under study — `third_party/webrtc` pin of Chromium 158.0.8127.107,
+`fb1c41a93d92d4188f068f437d80ef2c4b50c3a9` — over a discrete-event virtual clock. Socket
+options default to the Chromium integration profile (`media/sctp/dcsctp_transport.cc`
+`CreateDcSctpOptions`), not library defaults. Every packet send/recv, timer start/stop/fire
+and `GetMetrics()` snapshot is logged to JSONL. 58 runs recorded, all ending with byte-exact
+integrity (received == expected). Compiler: portable zig c++ 0.14.1 (no system changes).
+Harness, shims, sources and raw logs live under `experiments/webrtc/.local/dcsctp-sim/`
+(gitignored); a compact summary of every run is duplicated in git at
+`experiments/webrtc/evidence/dcsctp-sim-runs-summary.json`.
+
+**Source facts added** (revision `fb1c41a`, file:line):
+- `net/dcsctp/rx/data_tracker.cc:305-333` — exact delayed-SACK machine. `Observe(DATA)`:
+  `kIdle→kBecomingDelayed`, `kDelayed→kImmediate` (pairing counted per DATA *chunk*;
+  RFC 4960 "every second packet"). `ObservePacketEnd`: `kBecomingDelayed→kDelayed` — this
+  is where the timer is armed (`UpdateAckState`, lines 335-347). A batch ending on an odd
+  unpaired chunk therefore leaves the timer running; expiry forces `kImmediate` (line 325).
+- `net/dcsctp/socket/transmission_control_block.cc` — delayed-ack duration is recomputed on
+  every RTT sample as `min(RTO/2, delayed_ack_max_timeout)` (`ObserveRTT` → `set_duration`),
+  i.e. on loopback (RTO pinned at `rto_min`=400) it is exactly 200 ms for the whole transfer.
+  Timer options built from `delayed_ack_max_timeout` (`TimerOptions(..., kExponential,
+  max_restarts=0)`); the I-bit is set on outgoing DATA only while `cwnd < 10 MTU`
+  (`ShouldSendAck(also_if_delayed=true)` piggyback path), and initial cwnd is exactly
+  10 MTU — the association starts precisely at the delayed-SACK boundary.
+
+**Experiment matrix** (16 MiB or 64 MiB, frame 16384 B, `--seed 1`; `delay` = one-way):
+
+| run | condition | result |
+|---|---|---|
+| e1/dly0-dly10 | loopback, delay ≤ 10 ms | fast: 0 stalls, delayed-ack timer *never fires*; up to 355 MiB/s virtual |
+| dly25/dly50 | RTT 50/100 ms | no stalls ≥ 200 ms; timer armed 7.7k times, fired 0 — always cancelled by the next packet |
+| e3/dly100 | RTT 200 ms | slow equilibrium: 20 stalls of *exactly* 200 ms; 10 visible delayed-ack *fires*; 3.56 MiB/s |
+| w1/w2/w4 | single 250-450 ms freeze (A or B), incl. a real T3-RTX | absorbed — system returns to fast; 1 fire each |
+| w5 | 1 % packet loss, RTT 2 ms | fast-recovery works, throughput 6.8 MiB/s, no 200 ms stalls (gap-acks are immediate) |
+| w6 | initial cwnd = 4 MTU (I-bit active from start), RTT 200 ms | same 20×200 ms stalls — I-bit does not break the slow equilibrium |
+| eB/eC | single receiver freeze 210-500 ms | absorbed (≤ RTO); at ≥ RTO a single T3 fires, still recovers |
+| eD | receiver starved 450 ms of every 600 ms (≥ RTO) | **T3-collapse regime**: 23 stalls of ~400 ms (13 T3 fires), 7.6 MiB/s — distinct mode, *not* the measured 203-258 ms pattern |
+| eH | receiver "network thread" wakes 20 ms per period P ∈ {130,180,250,330,380} | **slow-draw emulation**: stalls track P (100/150/220/300/350 ms), 46 stalls each, unblocking exactly at stall end, bursts between; 10.5→3.6 MiB/s; delayed-ack fires appear exactly when P > 200; T3 never fires below RTO |
+| eI | RTT 200, `delayed_ack_max_timeout` sweep 200/100/50/10/0 | 200→20×200 ms/3.56; 100→3.64; 50→4.32; 10→4.53 (stalls decay away); 0→3.56 (log confirms `dur:0` instant releases; cycle remains RTT-bound) |
+
+**Mechanism (now causally evidenced, not inferred from durations).** The §15.12 hypothesis is
+confirmed with the timers themselves visible in the logs: when the SACK cadence reaches the
+delayed-ack quantum, the *delayed-ack timer expiry events* are what release the sender
+(`t-fire` events at stall ends; in eH-p250: 40 fires ≈ 46 stalls). Two stable equilibria of
+the *same* code:
+- **fast** — SACK cadence ≈ RTT; cwnd explodes (slow start +1 MTU per SACK); the sender is
+  never cwnd-blocked; the delayed-ack timer is always cancelled by the next packet;
+- **slow** — SACK cadence pinned by the receiver's dispatch rhythm; cwnd grows only a few
+  MTU per cycle; the sender is cwnd-blocked between SACKs; each cycle ends in an odd
+  unpaired tail held `delayed_ack_max_timeout` (200 ms) — the measured 203-258 ms stalls are
+  200 ms (timer) + 3-58 ms dispatch jitter;
+- (third regime, distinct: receiver starvation ≥ RTO → T3-collapse, ~400 ms stalls, matches
+  the *receiver-side* ≈420 ms merged gaps of §15.9, not the sender-side 203-258 ms pattern.)
+
+**Answer to the §15.12 open question ("which of the two states an association lands in is
+decided around setup").** Nothing in the association setup selects the regime. The Chromium
+option profile is fixed (§15.12 sources), the only field trial in the path is
+`WebRTC-DataChannelMessageInterleaving` (OFF), and w6 shows even a non-default initial cwnd
+does not change the outcome. The regime is chosen *at runtime* by the receiving process's
+dispatch cadence against two dcSCTP thresholds — `delayed_ack_max_timeout` (200 ms) and
+`rto_min` (400 ms):
+
+| receiver dispatch cadence | regime | measured browser analog |
+|---|---|---|
+| < 200 ms | fast (per-RTT cadence, cwnd explodes) | Opera↔Opera 36-38 MiB/s (sim fast runs 35-60 MiB/s) |
+| ~200-300 ms | slow draw: recurring 200 ms-scale dead-air, sender cwnd-blocked | Edge-involving 1.7-5 MiB/s, stalls 203-258 ms (sim eH-p250/eH-p330: 5.5/4.1 MiB/s) |
+| ≥ ~400 ms | T3-collapse: 400 ms stalls | receiver-side ≈420 ms gaps of §15.9 |
+
+Single disturbances do not flip the regime (w1/w2/w4/eB/eC): the fast equilibrium absorbs
+freezes, and the slow equilibrium self-sustains because the 1-MTU-per-SACK growth keeps the
+sender cwnd-blocked at the cadence the receiver maintains. A regime switch mid-transfer
+(§15.7 "the fast window closes") is therefore a change in the receiver's runtime dispatch
+behavior, not an association event. This also satisfies the one-model requirement: burst/
+stall profile and steady pacing are the same implementation in two equilibria; no browser
+code difference is required beyond dispatch cadence.
+
+**Confidence split.** *Proven at protocol level* (this section, simulator): the delayed-ack
+timer is the stall clock; slow draws self-sustain on loopback without any loss; the regime
+thresholds are the dcSCTP constants; integrity holds in every run. *Hypothesis about the
+real browsers* (consistent, not yet verified live): Edge-involving slow draws correspond to
+coarse dispatch quanta (~200-300 ms) of the Edge network thread (§3.1 measured dispatch
+20-50× slower). **Decisive live probes** (not executed here): (1) WFP capture on a *slow*
+draw — §15.10 covered only a fast draw; expectation: SACK-sized packets land exactly at
+stall ends (already seen §15.12) and zero in-flight drops; (2) chrome://net-export or ETW
+wake timestamps of the Edge network process during a slow draw, expected ~200-300 ms
+quanta; (3) a slow draw repeated with Edge process priority pinned — cadence below 200 ms
+should flip it to the fast draw.
+
+Reproduction: `powershell -NoProfile -File experiments/webrtc/.local/dcsctp-sim/build.ps1`,
+then e.g. `dcsctp_sim.exe --mib 64 --frame 16384 --delay-ms 1 --pump-latency-ms 30
+--stall-every b:250:230 --out runs/slow-draw.jsonl`; analyzers `analyze_sim.py`,
+`stall_context.py`, `stall_window.py`, `summarize_runs.py` in the same directory. No
+production code changed in this step.
+
+#### 15.14 Correction to §15.13's emulation target (2026-12-10)
+
+§15.13's eH receiver-starvation runs model a regime the real slow draws do not
+occupy: in the browser ETW trace (§16.2) the receiver acknowledges every DATA
+chunk immediately (p50 0.088 ms) and the delayed-ack timer never fires, while
+eH's stalls are *released by* delayed-ack fires. The eH/eD families remain
+valid as protocol-level regimes of the same code, but they are no longer the
+claimed browser analog. See §16.3 for the reconciliation.
+
+## 16. ETW tracing + real-socket dcSCTP stand (2026-12-10)
+
+Per user direction: settle the §15.13 mechanism in the real browser — ETW first,
+extend the native stand with real sockets/timers/threads if ETW is insufficient,
+resolve the §13.2-vs-§15.13 contradiction, and package a portable benchmark.
+Constraints honored: measurement-only (all changes under `experiments/` +
+`docs/`), no production code touched, no Chromium build, closed experiments
+(§14 parameter battery, window states, WFP-on-fast-draw) not repeated.
+
+### 16.1 Tooling [MEASURED]
+
+- `experiments/webrtc/run_etw.ps1` — self-elevating kernel ETW capture around one
+  bench run: `xperf -on PROC_THREAD+LOADER+NETWORK+CSWITCH+DISPATCHER+TIMER`,
+  classic NT Kernel Logger (this WPT 10.0.19041 build rejects kernel flags on
+  *named* loggers on 26H2, error 0x3ec — all named-session variants fail;
+  the classic logger works). `xperf -a dumper` text is parsed by the new
+  `analyze_etw.py` (UDP per-packet timeline with sizes/directions, CSwitch with
+  wait reasons, ReadyThread attribution incl. InDPC, timer arm/cancel rows,
+  per-thread wake-gap and ready→run latency distributions, stall windows,
+  ping-pong depth per SACK cycle, decile trend). Validated on a synthetic UDP
+  pinger (`-SmokeSeconds`); a 21 s trace = 80-107 MB ETL / 360-460 MB dump,
+  parse ≈ 2-3 min.
+- Chromium's app-level ETW export is **gone**: `base/trace_event/etw_*` files
+  404 at tag 158.0.8127.107 and on main; the `--trace-export-events-to-etw`
+  switch string is absent from the Edge 158 / Opera 141 binaries (binary grep
+  validated against a control switch present in the same binary). Kernel ETW +
+  net-log are therefore the only instrumentation paths — no browser rebuild.
+- Kernel UDP row convention (verified): every datagram logs twice — `UdpSend`
+  on the sender's socket and `UdpRecv` on the receiver's socket with identical
+  sizes; `UdpRecv` rows carry the remote/local port columns **swapped**
+  (documented in `analyze_etw.py`).
+- The bench traffic rides pritunl0 (10.10.67.235 today; .251 yesterday) and IS
+  fully visible to kernel ETW and WFP (0 lost buffers/events in all traces).
+
+### 16.2 Slow-draw ETW capture [MEASURED — the §15.13 decisive probe 2]
+
+`etw-slow-eo`: Edge (sender, slot A) → Opera (receiver, slot B), single flow
+A=B, 16 MiB, net-log on, ETW covering launch + handshake + transfer. Bench:
+**7.93 MiB/s** = slow class; ctl RTT p50 0.5 ms (the battery-era ≈150 ms ctl
+signature did *not* reproduce — host-state dependent, consistent with §15.9's
+re-roll); ICE crt 0.0 ms. Kernel flow: Edge PID 29404 (socket :58711) → Opera
+PID 17832 (socket :54090), 16.66 MiB DATA in 14 436 packets.
+
+**Answer to directed question 2: periodic 200-300 ms dispatch delays do NOT
+exist in the real slow draw.**
+
+| metric (mid-transfer) | value |
+|---|---|
+| sender network thread wake gap p50 / p99 | 0.106 / 1.05 ms |
+| receiver network thread wake gap p50 / p99 | 0.09 / 0.33 ms |
+| ready→run latency, both threads p50 / p99 | 5 μs / ≤ 9 μs |
+| receiver DATA→next-SACK-send delta p50 / p99 | **0.088 / 0.292 ms** |
+| delayed-ack timer arms / cancels / fires | 28 / 28 / **0** |
+| sender UDP-write stalls ≥ 200 ms during bulk | **0** |
+
+The only ≥ 200 ms event in the whole trace is a single **2001 ms gap at
+association setup** (between bulk packets 7 and 8; contains the receiver's
+one 1200 B DTLS-flight send) — the handshake window with T1-cookie backoff
+(kMaxTimerBackoffDuration 3000 ms; T1 backoff 1.0 → 2.0 s), i.e. the receiver
+was unresponsive at setup for ~2 s. Not a transfer-phase event.
+
+**The slow draw's actual signature is a steady ping-pong at 1-3 packets in
+flight:**
+
+- per-SACK-cycle burst depth mid-transfer: **p50 1, max 3-4** (2 075 cycles in
+  the 20 % analysis window: 1 214×1 + 861×2-4);
+- burst/cycle trend by transfer decile: **flat** (no ratchet, no recovery);
+- SACK inter-arrival at the sender p50 0.253 ms ≈ cycle time; SACK/packet ratio
+  0.57 (immediate paired acks); SACK sizes p50 50 B; **991 receiver packets in
+  the 101-140 B class** (the fast draw has exactly 1 — see §16.7; plausible
+  gap-block SACKs from seed-gap recovery churn, unattributed without SACK
+  visibility through DTLS);
+- packet counts equal payload expectations (any retransmissions are ≤ ~1 % —
+  the §15.4 zero-loss finding holds at the byte level);
+- rate law check: ~1.5 packets × 1191 B MTU / 0.204 ms cycle ≈ 7-11 MB/s —
+  matches the measured 7.93 MiB/s.
+
+Scheduling is exonerated on BOTH ends (sub-ms wakes, μs ready→run, no
+200-300 ms quanta anywhere in the trace). The limiter is inside the sender's
+SCTP stack — a sender-side regime, which resolves the §13.2-vs-§15.13
+contradiction: §13.2's sender attribution was pointing at the right side;
+§15.13's receiver-dispatch-quanta hypothesis is **[REFUTED]** for real browsers
+(it was also the basis of the eH slow-draw emulation — see §15.14).
+
+### 16.3 Reconciliation of §13.2 (sender) and §15.13 (emulation)
+
+- §13.2 measured "rate follows the sending browser's build" — correct, because
+  the regime-defining state (congestion window) lives in the **sender's**
+  dcSCTP instance and is drawn once at association setup (§15.9 per-association
+  draw). §15.6's binary-content association and §15.7-15.9 host-state windows
+  map onto *the odds of the setup-time collapse*, not onto any transfer-phase
+  behavior.
+- §15.13's eH emulation (coarse receiver dispatch) forced a *different* regime
+  of the same code: stalls released by delayed-ack fires. The browser slow draw
+  has none of that (immediate I-bit acks, zero timer fires) — the emulation is
+  superseded by the collapse+pin mechanism below. The earlier "receiver
+  dispatch cadence 200-300 ms" rows in §15.13's table are retracted as browser
+  claims; they describe simulator-only regimes.
+
+### 16.4 dcSCTP law: setup-time cwnd collapse, growth gate, and the pin [CONFIRMED at protocol level; browser mapping = HYPOTHESIS]
+
+New source facts (revision fb1c41a, file:line):
+- `dcsctp_options.h:36` — `kMaxSafeMTUSize = 1191`: the library-default MTU;
+  Chromium does **not** override `mtu` (checked the full `CreateDcSctpOptions`
+  override list in `media/sctp/dcsctp_transport.cc`, fetched to
+  `.local/dcsctp-src-r158/media_sctp_dcsctp_transport.cc`) — matches the ~1200 B
+  wire packets.
+- `dcsctp_options.h:200` — `max_burst = 4` (packets per send wakeup, not
+  overridden by Chromium) — the fast-regime per-cycle depth (4×1191 B/RTT ≈
+  23 MB/s at the measured 0.204 ms cycle ≈ battery-era fast draws 17-45 MiB/s).
+- `retransmission_queue.cc:78` — initial `ssthresh_ = rwnd_`.
+- `:117-129` — slow-start growth **only when `is_fully_utilized`**
+  (`unacked + MTU ≥ cwnd` evaluated when the SACK arrives, i.e. *after* the
+  arriving SACK credited its bytes) and not in fast recovery.
+- `:141-158` — congestion avoidance: +MTU per cwnd-worth of acked bytes, same
+  fully-utilized gate.
+- `:167-194` — on a SACK-reported gap: `ssthresh = max(cwnd/2, 4×MTU)`,
+  `cwnd = ssthresh`, fast-recovery entry (exit at cumulative ack ≥ entry-point
+  TSN). (§15.12's "cwnd = 1 MTU on T3" was usrsctp-style; this revision drops
+  to half, floored at 4 MTU.)
+- `GetChunksToSend` — per-wakeup budget = min(cwnd − outstanding, peer a_rwnd,
+  packet space).
+- I-bit (§15.13 source fact): the sender sets immediate-ack on its DATA while
+  `cwnd < 10 MTU` — explains the measured 0.088 ms receiver SACKs in the slow
+  draw (collapsed cwnd ⇒ I-bit on ⇒ no delayed-ack lingers, pairing resolves
+  every cycle).
+
+**The law, now reproduced with the real code in both stands:**
+
+1. A packet gap in the association's early life (or any SACK-reported gap)
+   collapses cwnd to max(cwnd/2, 4 MTU).
+2. Once collapsed, a **dribbled** sender input (the browser's renderer →
+   network-service per-message enqueueing) can never satisfy the growth gate:
+   outstanding at SACK-credit time stays below cwnd − MTU, so `is_fully_utilized`
+   is false at every SACK, so cwnd never grows — the association is pinned for
+   its whole life. Rate = (collapsed-cwnd-limited in-flight) × MTU / internal
+   cycle time ≈ 1-2 × 1191 B / 0.2 ms ≈ 6-12 MB/s = the browser slow draw.
+3. A deep bulk enqueue (one synchronous loop filling the send buffer) DOES
+   satisfy the gate, ratchets cwnd back up, and the flow escapes to the fast
+   regime — this is why the fast draw exists and why the virtual-clock sim
+   recovered while the browser does not.
+
+Evidence (all under `experiments/webrtc/.local/dcsctp-sim/`, gitignored; law
+runs + analyzers `analyze_law.py`):
+- virtual-clock sim, `--drop-first N` (new primitive): baseline 326 MiB/s
+  (cwnd → 1.75 MB) vs **one** dropped packet → cwnd collapses to 8337 B (7 MTU)
+  → rate 46.9 MiB/s at the same RTT — 7× suppression from a single gap;
+- real-socket/thread/timer stand (`real.cpp` → `dcsctp_real.exe`): two real
+  dcSCTP sockets on two Windows threads over real loopback UDP, real timers,
+  bench-mirroring pump (sync fill-to-high-water / async one-message-per-turn),
+  calibrated per-node dispatch latency (`--dispatch-us`), cwnd sampled via
+  `GetMetrics()` every 2 ms. With zero dispatch latency even a collapsed cwnd
+  drains at 77-88 MiB/s (μs cycles) — the collapse alone does not make the
+  *rate* slow; the slow rate = collapsed cwnd × internal cycle latency, and
+  the browser's ~0.204 ms cycle (ETW-measured) supplies that latency.
+- stand binaries are committed for portability:
+  `experiments/webrtc/portable/stand/dcsctp_{real,sim}.exe` (sources:
+  `.local/dcsctp-sim/{real,sim}.cpp` + `build.ps1`; the `.local` tree is
+  gitignored, so `portable/stand/` is the tracked copy).
+
+**Confidence split.** [CONFIRMED at protocol level]: one early gap → cwnd
+collapse → deep rate suppression (sim + stand, real code, integrity byte-exact).
+[MEASURED in browser]: the slow draw is sender-gated ping-pong with immediate
+receiver acks, no timer fires, no dispatch quanta, flat burst trend (§16.2).
+[HYPOTHESIS, signature-consistent]: the browser's slow draws are exactly this
+collapsed-cwnd pin (browser `cwnd` itself is unobservable — `GetMetrics()` is
+not exposed to JS, §14.6). The seed question is open: the ~2 s setup
+receiver-unresponsive window exists in BOTH the slow and the fast capture
+(§16.7), so it is not the discriminator itself; the working candidate is an
+early-life gap event whose *occurrence* differs per association draw — the slow
+draw shows 991 mid-size (101-140 B) receiver packets vs 1 in the fast draw,
+consistent with (but not proven to be) gap-block SACKs from seed-gap recovery
+churn. SACK contents are invisible through DTLS, so seed attribution needs a
+different probe (e.g. correlation with net-log socket timing at setup, or a
+controlled deficit experiment).
+
+### 16.5 Portable benchmark [PREPARED]
+
+`experiments/webrtc/portable/` — copy the `experiments/webrtc/` folder to any
+Windows PC, `run_probe.ps1` runs: (1) net-log-based single-flow browser probes
+in both directions (rate, ctl RTT, gap pattern, per-socket packet analysis — no
+WPT/admin needed), (2) the prebuilt native stand (clean / drop1 / drop3 at
+calibrated dispatch latency), (3) optional kernel ETW when xperf exists.
+`portable/README.md` documents prerequisites, evidence layout and the
+slow-vs-fast verdict heuristics. No production code; binaries 1.2 MB each.
+E2E-verified on the original host (2026-12-10, `--Mib 2` smoke run): both
+browser probes + net-log analyses completed, the stand reproduced the
+collapse/pin split at the small scale (base 0.78 vs drop1 0.16 / drop3
+0.16 MiB/s — fixed setup overhead dominates a 2 MiB transfer, as expected),
+xperf detection worked; evidence in `.local/portable-smoke/`.
+
+### 16.6 Status of the directed questions
+
+1. **ETW fast vs slow**: slow captured and analyzed (§16.2). Fast-mode capture:
+   `run_etw_watchdog.ps1` probes Opera↔Opera with the kernel trace running on
+   EVERY probe and keeps the fast draw's full evidence
+   (`.local/etw/wdetw-*`). **Caught on the first probe** — `wdetw-1`,
+   analyzed in §16.7.
+2. **200-300 ms periodic dispatch delays in real Chromium**: refuted for the
+   slow draw — every measured dispatch/wake/response latency is sub-ms; the
+   only ≈200 ms-scale mechanism (delayed-ack timer) never fired (§16.2).
+3. **§13.2 vs §15.13 contradiction**: resolved — sender-side cwnd regime drawn
+   at setup; receiver exonerated by direct measurement (§16.2-16.4).
+4. **Native stand extension**: done — real UDP sockets, real Windows threads,
+   real system timers, seeded-drop + calibrated dispatch latency, cwnd visible
+   (§16.4); results compared against browser measurements above.
+5. **Portable benchmark**: prepared (§16.5).
+
+Constraints honored: no production code changed in this step either; all new
+code lives under `experiments/` (measurement-only) and `docs/`.
+
+### 16.7 Fast-draw ETW capture [MEASURED — the contrast completed]
+
+`run_etw_watchdog.ps1` (probes Opera↔Opera with the kernel trace running on
+every probe, keeps the fast draw's evidence, deletes slow-probe artifacts)
+caught a fast draw on its **first probe**: `wdetw-1`, rate **35.72 MiB/s**,
+ctl RTT p50 0.4 ms (evidence `.local/etw/wdetw-1/`: etl + 660 MB dump + net-log
+kept; the analyzer's `--sender-sub/--receiver-sub` filters resolve the flow).
+Kernel flow: Opera PID 22496 (socket :63269) → Opera PID 35400 (socket :55140),
+16.61 MiB DATA in 14 393 packets; the bulk compresses into a fraction of the
+trace span (the transfer itself is ~0.5 s at this rate). One ≥ 200 ms stall in
+the whole trace = the ~2.0 s setup window — present in BOTH regimes, so setup
+cold-start is **not** the regime discriminator (§16.4).
+
+Side-by-side, same host, same day, same bench (mid-transfer metrics):
+
+| metric | slow (etw-slow-eo, 7.93 MiB/s) | fast (wdetw-1, 35.72 MiB/s) |
+|---|---|---|
+| per-SACK-cycle burst depth | p50 1, max 3-4, flat trend | p50 1, **max 33 / 19** in the two bulk deciles |
+| SACK cycles analyzed | 2 075 (probe window in bulk) | 8 682 (bulk deciles 2-3: 5 535 + 3 147; bulk ≈ 0.5 s of the span) |
+| receiver SACK inter-arrival p50 | 0.253 ms | **0.029 ms** |
+| receiver DATA→SACK delta p50 | 0.088 ms | 0.040 ms |
+| receiver thread wake gap p50 | 0.09 ms | 0.036 ms |
+| delayed-ack fires | 0 | 0 |
+| ready→run, both threads | ≤ 9 μs | ≤ 9 μs |
+| ~2.0 s setup stall | present | **present too** |
+| mid-size (101-140 B) receiver packets | 991 | **1** |
+
+Findings:
+
+1. The fast draw's deep bursts (max 33 and 19 packets in a single SACK cycle
+   across the two bulk deciles; average DATA/SACK = 14 393/8 739 = 1.65) show
+   the growth gate passing **in vivo**: outstanding ≥ cwnd − MTU at
+   SACK-credit time, slow start ratchets cwnd up — the escaped regime of
+   §16.4's law, observed in a real browser. Combined with the 8.7× faster
+   SACK cadence (0.029 vs 0.253 ms p50) this yields the measured 4.5× rate.
+2. The receiver is exonerated in BOTH regimes (sub-ms responses, zero timer
+   fires, μs scheduling; in-bulk SACK-arrival p99 0.211 ms) — the §15.13
+   dispatch-quanta hypothesis is refuted against the fast reference as well.
+   §16.6 item 2's refutation extends to the fast regime.
+3. The discriminator between regimes is the early-life gap event (991 vs 1
+   mid-size packets — plausible gap-block SACKs, attribution open per §16.4),
+   not the setup cold window, not the browser build's scheduler, not the
+   receiver.
+4. Fast rate law: deep bursts × 1191 B MTU over sub-ms cycles ≈ 25-37 MB/s ✓
+   matches the measured 35.72 MiB/s. `max_burst = 4` does not bound a deep
+   drain (the socket re-arms within one event batch; §15.13 source facts),
+   consistent with >8-packet bursts seen in the stands.
