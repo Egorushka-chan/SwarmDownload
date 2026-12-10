@@ -1,0 +1,22 @@
+CfT 158.0.8127.107 x2, 4 MiB A=B, --enable-logging=stderr --v=1 (no vmodule),
+playwright DEBUG=pw:browser capture (§17.2 stock-CfT logging probe).
+
+result: null for SCTP visibility.
+- total stderr lines captured: 36602
+- chromium VERBOSE1 lines: 555
+- emitting process pids: 25500, 34500 (the two browser roots; zero child processes)
+- distinct VERBOSE1 source files (top): mutable_profile_oauth2_token_service_delegate.cc x136, segment_result_provider.cc x106, signal_filter_processor.cc x82, account_reconcilor.cc x38, device_event_log_impl.cc x34, partitioned_lock_manager.cc x24
+- 'SCTP_PACKET' occurrences: 0
+
+sample line:
+2026-12-10T13:20:47.718Z pw:browser [pid=34500][err] [34500:18764:1210/172047.718:VERBOSE1:components\policy\core\common\policy_service_impl.cc:626] Taking initial snapshot of POLI
+2026-12-10T13:20:47.719Z pw:browser [pid=34500][err] [34500:18764:1210/172047.719:VERBOSE1:components\variations\service\variations_field_trial_creator.cc:85] VariationsSeedUsage:2
+
+conclusion: the VLOG machinery works in the official build, but only the browser
+process parses --v/--vmodule/--enable-logging (renderer copy list and utility
+copy list exclude them; ChildProcessLauncherHelper::PassLoggingSwitches is
+#if !IS_WIN). dcSCTP's RTC_LOG_CHECK_LEVEL(LS_VERBOSE) gate therefore evaluates
+false in the process that runs the stack, and TextPcapPacketObserver is never
+created. Full evidence: .local/sctplog/cft-v{mod1,1}.console.txt (gitignored);
+the small vmod1 capture (the user-suggested --vmodule=*/webrtc/*=1 flag) is
+duplicated here as sctplog-cft-vmod1.console.txt.

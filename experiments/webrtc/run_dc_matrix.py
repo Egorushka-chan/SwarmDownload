@@ -314,6 +314,12 @@ def main():
                         help="launch browsers without backgrounding-throttling suppression")
     parser.add_argument("--headless", action="store_true",
                         help="launch browsers headless (network-service probe, no window effects)")
+    parser.add_argument("--extra-arg", action="append", default=[],
+                        help="extra Chromium launch argument, repeatable; applied to every slot "
+                             "(measurement-only, e.g. --enable-logging=stderr --vmodule=...)")
+    parser.add_argument("--browser-stderr", action="store_true",
+                        help="surface browser-process stderr via playwright (sets DEBUG=pw:browser) "
+                             "so --enable-logging=stderr output reaches the harness console")
     parser.add_argument("--evidence", type=Path, required=True)
     args = parser.parse_args()
 
@@ -331,6 +337,12 @@ def main():
         features.append(MDNS_FEATURE)
     if features:
         args.flags.append("--disable-features=" + ",".join(features))
+    args.flags += list(args.extra_arg)
+    if args.browser_stderr:
+        # Playwright pipes browser stdio; DEBUG=pw:browser makes it print the
+        # browser processes' stderr (incl. --enable-logging=stderr) to our stderr.
+        import os
+        os.environ["DEBUG"] = "pw:browser"
     args.iface_map = {name: "" for name, _ in slots}
     if args.iface:
         if "=" in args.iface:

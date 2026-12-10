@@ -305,7 +305,11 @@ const bench = (() => {
   // CURRENT association with the same backpressure semantics as sendLoop. Returns
   // per-attempt metrics; the first-300 ms instantaneous rate is the pin
   // discriminator (pinned associations pace at ~1-3 packets per ~0.2 ms cycle).
-  async function probeSend(label, bytes) {
+  // opts (measurement-only, §17 in-association regime-switch probe):
+  //   dribble  — sender enqueues one frame per setTimeout turn (no synchronous
+  //              fill): models a dribbled sender input against the growth gate;
+  //   dribbleMs — the inter-frame delay in dribble mode (default 10 ms).
+  async function probeSend(label, bytes, opts = {}) {
     const conn = state.conns.get(label);
     if (!conn) throw new Error(`no connection for ${label}`);
     const dc = conn.dc;
@@ -313,6 +317,8 @@ const bench = (() => {
     const max = conn.pc.sctp?.maxMessageSize || SCTP_FALLBACK;
     const frame = Math.min(state.frameBytes, max);
     const payload = new Uint8Array(frame);
+    const dribble = !!opts.dribble;
+    const dribbleMs = opts.dribbleMs || 10;
     let sent = 0, waits = 0, waitMs = 0;
     let t300 = null, sent300 = 0;
     // Sample bufferedAmount at 100 ms into conn.send.bufferedSeries so probe
@@ -323,7 +329,9 @@ const bench = (() => {
     }, 100);
     const t0 = performance.now();
     while (sent < bytes) {
-      if (dc.bufferedAmount > state.highWater) {
+      if (dribble) {
+        await new Promise(resolve => setTimeout(resolve, dribbleMs));
+      } else if (dc.bufferedAmount > state.highWater) {
         const w0 = performance.now();
         await waitDrain(dc);
         waitMs += performance.now() - w0;
@@ -535,7 +543,15 @@ const bench = (() => {
     return out;
   }
 
-  return { init, offer, answer, complete, start, progress, sctpStats, dump, probe: probeSend };
+  // Live receiver-delivery lag control for the in-association phase probe
+  // (§17): mirrors init()'s recvStallMs without re-initializing the bench.
+  function setRecvStall(ms) {
+    state.recvStallMs = ms || 0;
+    log(`recvStallMs=${state.recvStallMs}`);
+  }
+
+  return { init, offer, answer, complete, start, progress, sctpStats, dump,
+           probe: probeSend, setRecvStall };
 })();
 window.bench = bench;
 </script>

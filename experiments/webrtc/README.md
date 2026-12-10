@@ -91,6 +91,19 @@ no HTTP source, no SignalR, no SwarmDownload scheduler, no file dialogs.
   stall), `--ns-freeze-ms/--ns-freeze-after-ms` (suspends the receiver's network service
   once mid-transfer; the process owning the socket is found via `--user-data-dir`),
   per-attempt receiver gap arrays and sender `bufferedAmount` series in the evidence JSON.
+- `run_inassoc.py` — in-association regime-switch driver (§17.3): ONE association,
+  K phases (base / idle / receiver NS freeze ≥ RTO / receiver JS stall / dribbled
+  sender input / burst-after-dribble) probing the same RTCPeerConnection, with fresh
+  associations at the end as the redraw control.
+- `analyze_sctp_log.py` — parser for dcSCTP diagnostic logs (stock
+  `TextPcapPacketObserver` text2pcap dumps + the §17.4 patch lines): DATA TSNs incl.
+  retransmissions, SACK cumulative TSN / gap blocks / a_rwnd / dup TSNs, timer fires,
+  cwnd series, sender silent windows with events inside; `--selftest` validates the
+  chunk decoding against synthetic packets.
+- `patches/dcsctp-diag-logging.patch` — minimal Chromium diagnostic patch (§17.4):
+  forwards the logging switches to renderer/utility processes on Windows and adds
+  `ssthresh`/`outstanding_bytes` to `Metrics`, a release-visible T3-RTX line, a generic
+  timer-fire line, and a 10 ms metrics sampler in `media/sctp/dcsctp_transport.cc`.
 - `run_localize.py` — §16.9.1 localization ladder: baseline → page reload → new tab
   (either side) → new context → kill one renderer → kill network service → full browser
   restart, with renderer/NS pid verification (psutil) at every level.

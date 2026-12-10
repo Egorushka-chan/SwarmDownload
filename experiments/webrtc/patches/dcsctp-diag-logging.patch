@@ -1,0 +1,233 @@
+# Minimal Chromium diagnostic patch — dcSCTP regime visibility (§17)
+
+Purpose: make `--enable-logging=stderr --vmodule=*/webrtc/*=1` work on **Windows**
+and expose the dcSCTP internal state required by directed item 5: `cwnd`,
+`outstanding_bytes`, `a_rwnd` (`peer_rwnd_bytes`), `ssthresh`, and timer fires.
+
+Why needed (verified against 158.0.8127.107 sources, PERFORMANCE_AUDIT.md §17.1):
+`TextPcapPacketObserver` is compiled in and gated by `RTC_LOG_CHECK_LEVEL(LS_VERBOSE)`
+(`media/sctp/dcsctp_transport.cc:220`), which maps to the per-file Chromium vlog level
+(`CheckVlogIsOnHelper`, `third_party/webrtc_overrides/`). On Windows the switches never
+reach the processes that run WebRTC: `ChildProcessLauncherHelper::PassLoggingSwitches`
+is `#if !BUILDFLAG(IS_WIN)`; the renderer copy list (`render_process_host_impl.cc`,
+line ~3942/4002) and the utility copy list (`utility_process_host.cc`, line ~427/438)
+lack the logging switches. Empirically confirmed (§17.2): `--v=1` produced 36k VLOG
+lines, all from browser processes, zero from renderer/network-service, zero
+`SCTP_PACKET` records.
+
+With this patch, one bench run with `--enable-logging=stderr --vmodule=*/webrtc/*=1`
+yields, per socket:
+- every SCTP packet as text2pcap hex (`O/I HH:MM:SS.mmm 0000 <hex> # SCTP_PACKET <name>`)
+  -> DATA TSNs, SACK cum TSN / gap blocks / a_rwnd / dup TSNs, retransmissions;
+- every dcSCTP timer fire by name (`t3-rtx timer expired (count=N, duration=...)`,
+  `delayed-ack ...`, `t1-init/cookie ...`) — stock code has no timer logging;
+- a throttled (>= 10 ms) internal-state series piggybacked on the packet path:
+  `cwnd= ssthresh= outstandingBytes= unackData= rwnd= srttMs= rtxPackets=`;
+- the existing (debug-only) T3-RTX line upgraded to release-visible.
+
+All dcSCTP edits are additive; the only behavior-affecting edit re-enables an existing
+RTC_DLOG line. The sampler piggybacks on `SendPacketWithStatus` (network thread only,
+time-gated) instead of self-rescheduling tasks, so there is no object-lifetime hazard.
+Switch symbols (`switches::kEnableLogging`, `kLogFile`, `kLoggingLevel`, `kV`,
+`kVModule`) come from `base/base_switches.h`, which both Chromium-side files already
+include; the forwarded set mirrors the POSIX `PassLoggingSwitches` list.
+
+Apply from the Chromium `src/` checkout root:
+
+    git apply experiments/webrtc/patches/dcsctp-diag-logging.patch
+
+`third_party/webrtc/...` paths assume the Chromium DEPS checkout; drop the prefix in a
+standalone webrtc checkout. Context verified line-by-line against
+tag 158.0.8127.107 / WebRTC pin fb1c41a93d92d4188f068f437d80ef2c4b50c3a9; the hunk
+shapes were validated with `git apply --check` against the fetched sources (see
+`experiments/webrtc/.local/`).
+
+Build:
+
+    gn gen out/Diag --args='is_debug=false target_os="win"'
+    autoninja -C out/Diag chrome
+
+Run with the existing harness (see §17.4 for the full command), then parse with
+`experiments/webrtc/analyze_sctp_log.py`.
+
+--- a/content/browser/renderer_host/render_process_host_impl.cc
++++ b/content/browser/renderer_host/render_process_host_impl.cc
+@@ -3942,10 +3942,13 @@ void RenderProcessHostImpl::PropagateBrowserCommandLineToRenderer(
+       switches::kDisableV8IdleTasks,
+       switches::kDisableVideoCaptureUseGpuMemoryBuffer,
+       switches::kDomAutomationController,
+       switches::kEnableAutomation,
++      switches::kEnableLogging,
++      switches::kLogFile,
++      switches::kLoggingLevel,
+       switches::kEnableExperimentalAccessibilityLabelsDebugging,
+       switches::kEnableExperimentalWebPlatformFeatures,
+       switches::kEnableBlinkTestFeatures,
+       switches::kExposeInternalsForTesting,
+       switches::kEnableGPUClientLogging,
+       switches::kEnableGpuClientTracing,
+@@ -4000,6 +4003,8 @@ void RenderProcessHostImpl::PropagateBrowserCommandLineToRenderer(
+       embedder_support::kUseMobileUserAgent,
+       switches::kVideoCaptureUseGpuMemoryBuffer,
+       switches::kVideoThreads,
++      switches::kV,
++      switches::kVModule,
+       switches::kWaitForDebuggerOnNavigation,
+       switches::kWebAuthRemoteDesktopSupport,
+       switches::kWebViewDrawFunctorUsesVulkan,
+--- a/content/browser/service_host/utility_process_host.cc
++++ b/content/browser/service_host/utility_process_host.cc
+@@ -425,7 +425,10 @@ std::unique_ptr<base::CommandLine> UtilityProcessHost::BuildCommandLine() {
+       sandbox::policy::switches::kEnableSandboxLogging,
+ #endif
+       switches::kBackgroundThreadPoolFieldTrial,
++      switches::kEnableLogging,
++      switches::kLogFile,
++      switches::kLoggingLevel,
+       switches::kEnableExperimentalCookieFeatures,
+       switches::kForceTextDirection,
+       switches::kForceUIDirection,
+       switches::kIgnoreCertificateErrors,
+@@ -435,7 +438,9 @@ std::unique_ptr<base::CommandLine> UtilityProcessHost::BuildCommandLine() {
+       switches::kUseFakeDeviceForMediaStream,
+       switches::kUseFakeMjpegDecodeAccelerator,
+       switches::kUseFileForFakeVideoCapture,
+       switches::kVideoCaptureUseVirtualDevicesOnly,
++      switches::kV,
++      switches::kVModule,
+       switches::kUseMockCertVerifierForTesting,
+       switches::kMockCertVerifierDefaultResultForTesting,
+       switches::kUtilityStartupDialog,
+--- a/third_party/webrtc/net/dcsctp/tx/retransmission_queue.h
++++ b/third_party/webrtc/net/dcsctp/tx/retransmission_queue.h
+@@ -111,9 +111,13 @@ class RetransmissionQueue {
+   // Returns the size of the congestion window, in bytes. This is the number of
+   // bytes that may be in-flight.
+   size_t cwnd() const { return cwnd_; }
+
++  // Returns the current slow-start threshold, in bytes.
++  // (diagnostics-only addition, dcSCTP regime investigation)
++  size_t ssthresh() const { return ssthresh_; }
++
+   // Overrides the current congestion window size.
+   void set_cwnd(size_t cwnd) { cwnd_ = cwnd; }
+
+   // Returns the current receiver window size.
+   size_t rwnd() const { return rwnd_; }
+--- a/third_party/webrtc/net/dcsctp/public/dcsctp_socket.h
++++ b/third_party/webrtc/net/dcsctp/public/dcsctp_socket.h
+@@ -224,7 +224,15 @@ struct Metrics {
+
+   // The current congestion window (cwnd) in bytes, corresponding to spinfo_cwnd
+   // defined in RFC6458.
+   size_t cwnd_bytes = 0;
+
++  // The current slow-start threshold, in bytes (diagnostics-only addition for
++  // the dcSCTP regime investigation).
++  size_t ssthresh_bytes = 0;
++
++  // Bytes currently in flight on the wire (retransmission-queue packet bytes;
++  // excludes send-queue data not yet packetized). Diagnostics-only addition.
++  size_t outstanding_bytes = 0;
++
+   // Smoothed round trip time, corresponding to spinfo_srtt defined in RFC6458.
+   int srtt_ms = 0;
+--- a/third_party/webrtc/net/dcsctp/socket/dcsctp_socket.cc
++++ b/third_party/webrtc/net/dcsctp/socket/dcsctp_socket.cc
+@@ -686,6 +686,9 @@ std::optional<Metrics> DcSctpSocket::GetMetrics() const {
+   // Note: `metrics_` has some pre-calculated (negotiated) values set already.
+   Metrics metrics = metrics_;
+   metrics.cwnd_bytes = tcb_->cwnd();
++  metrics.ssthresh_bytes = tcb_->retransmission_queue().ssthresh();
++  metrics.outstanding_bytes =
++      tcb_->retransmission_queue().unacked_packet_bytes();
+   metrics.srtt_ms = tcb_->current_srtt().ms();
+   size_t packet_payload_size =
+       options_.mtu - SctpPacket::kHeaderSize - DataChunk::kHeaderSize;
+--- a/third_party/webrtc/net/dcsctp/tx/retransmission_queue.cc
++++ b/third_party/webrtc/net/dcsctp/tx/retransmission_queue.cc
+@@ -393,7 +393,7 @@ void RetransmissionQueue::HandleT3RtxTimerExpiry(Timestamp now) {
+
+   // Already done by the Timer implementation.
+
+-  RTC_DLOG(LS_INFO) << log_prefix_ << "t3-rtx expired. new cwnd=" << cwnd_
++  RTC_LOG(LS_INFO) << log_prefix_ << "t3-rtx expired. new cwnd=" << cwnd_
+                     << " (" << old_cwnd << "), ssthresh=" << ssthresh_
+                     << ", unacked_packet_bytes " << unacked_packet_bytes()
+                     << " (" << old_unacked_packet_bytes << ")";
+--- a/third_party/webrtc/net/dcsctp/timer/timer.cc
++++ b/third_party/webrtc/net/dcsctp/timer/timer.cc
+@@ -21,5 +21,6 @@
+ #include "net/dcsctp/public/timeout.h"
+ #include "net/dcsctp/public/types.h"
+ #include "rtc_base/checks.h"
++#include "rtc_base/logging.h"
+
+ namespace dcsctp {
+@@ -99,5 +100,7 @@ void Timer::Trigger(TimerGeneration generation) {
+   if (is_running_ && generation == generation_) {
+     ++expiration_count_;
+     is_running_ = false;
++    RTC_LOG(LS_INFO) << name_ << " timer expired (count=" << expiration_count_
++                     << ", duration=" << duration_.ms() << " ms)";
+     if (!options_.max_restarts.has_value() ||
+         expiration_count_ <= *options_.max_restarts) {
+--- a/third_party/webrtc/media/sctp/dcsctp_transport.h
++++ b/third_party/webrtc/media/sctp/dcsctp_transport.h
+@@ -126,7 +126,12 @@ class RTC_EXPORT DcSctpTransport : public SctpTransport {
+   const std::unique_ptr<dcsctp::DcSctpSocketFactory> socket_factory_;
+   dcsctp::TaskQueueTimeoutFactory task_queue_timeout_factory_;
+   std::unique_ptr<dcsctp::DcSctpSocketInterface> socket_;
+   const std::string debug_name_;
+   CopyOnWriteBuffer receive_buffer_;
+
++  // Diagnostics (dcSCTP regime investigation): throttled internal-state
++  // sampler, piggybacked on the packet path; network thread only.
++  void LogMetricsSampleIfDue();
++  int64_t last_metrics_sample_ms_ = -1000;
++
+   // Used to keep track of the state of data channels.
+--- a/third_party/webrtc/media/sctp/dcsctp_transport.cc
++++ b/third_party/webrtc/media/sctp/dcsctp_transport.cc
+@@ -466,6 +466,8 @@ SendPacketStatus DcSctpTransport::SendPacketWithStatus(
+   RTC_DLOG(LS_VERBOSE) << debug_name_ << "->SendPacket(length=" << data.size()
+                        << ")";
+
++  LogMetricsSampleIfDue();
++
+   auto result =
+       transport_->SendPacket(reinterpret_cast<const char*>(data.data()),
+                              data.size(), AsyncSocketPacketOptions(), 0);
+@@ -489,9 +491,32 @@ SendPacketStatus DcSctpTransport::SendPacketWithStatus(
+ }
+
+ dcsctp::TimeMs DcSctpTransport::TimeMillis() {
+   return dcsctp::TimeMs(env_.clock().TimeInMilliseconds());
+ }
+
++void DcSctpTransport::LogMetricsSampleIfDue() {
++  RTC_DCHECK_RUN_ON(network_thread_);
++  int64_t now_ms = env_.clock().TimeInMilliseconds();
++  if (now_ms - last_metrics_sample_ms_ < 10) {
++    return;
++  }
++  last_metrics_sample_ms_ = now_ms;
++  if (socket_ == nullptr) {
++    return;
++  }
++  std::optional<dcsctp::Metrics> metrics = socket_->GetMetrics();
++  if (!metrics.has_value()) {
++    return;
++  }
++  RTC_LOG(LS_INFO) << debug_name_ << " cwnd=" << metrics->cwnd_bytes
++                   << " ssthresh=" << metrics->ssthresh_bytes
++                   << " outstandingBytes=" << metrics->outstanding_bytes
++                   << " unackData=" << metrics->unack_data_count
++                   << " rwnd=" << metrics->peer_rwnd_bytes
++                   << " srttMs=" << metrics->srtt_ms
++                   << " rtxPackets=" << metrics->rtx_packets_count;
++}
++
+ uint32_t DcSctpTransport::GetRandomInt(uint32_t low, uint32_t high) {
+   return random_.Rand(low, high);
+ }

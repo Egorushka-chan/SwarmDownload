@@ -1631,3 +1631,228 @@ Constraints check: measurement-only — run_localize.py, run_redraw.py
 (recv-stall/ns-freeze/gaps/bufferedSeries), bench.html (recvStallMs,
 probeSend sampler), .local scripts (port_owner.py, gap_anatomy.py,
 burst_correlate.py), the stand's --drop-every; no production code touched.
+
+## 17. Direct SCTP instrumentation: TextPcapPacketObserver, stock-CfT attempt, in-association switching, diagnostic patch (2026-12-10)
+
+User-directed next stage: instrument SCTP directly instead of widening the
+JS-experiment matrix. (1) verify `TextPcapPacketObserver` and its
+`RTC_LOG_CHECK_LEVEL(LS_VERBOSE)` activation gate in the exact revision and try
+stock-CfT logging via `--enable-logging`/`--vmodule` before any Chromium
+rebuild; (2) if logs are available, extract DATA TSN / cumulative TSN ACK /
+gap ACK blocks / a_rwnd / retransmissions and map them onto every ~410 ms dead
+window; (3) test fast/slow switching inside one continuously existing
+association with fresh associations as control; (4) identify the event that
+precedes the first collapse; (5) if stock logging is unavailable, prepare a
+minimal diagnostic Chromium patch for cwnd / outstanding_bytes / a_rwnd /
+ssthresh / timers. Standing rule honored: a duration match is not T3-RTX proof.
+
+### 17.1 Source verification at the exact revision [CONFIRMED]
+
+Pin fb1c41a93d92d4188f068f437d80ef2c4b50c3a9 (Chromium 158.0.8127.107,
+sources in `.local/dcsctp-src-r158/`, Chromium-side fetches in
+`.local/chromium-r158/`):
+
+- `net/dcsctp/public/text_pcap_packet_observer.{h,cc}` — exists. It prints ALL
+  sent/received packets at `LS_VERBOSE` via
+  `RTC_LOG(LS_VERBOSE) << "\n" << webrtc::Text2Pcap::DumpPacket(...) << " # SCTP_PACKET " << name_`;
+  the observer fires at the SCTP layer, ABOVE DTLS, so the dump is plaintext
+  SCTP (DATA TSNs, SACK cum TSN / gap blocks / a_rwnd / dup TSNs are decodable).
+  Dump format: `O|I HH:MM:SS.mmm 0000 <hex bytes>` (`rtc_base/text2pcap.cc`).
+- The socket takes a `PacketObserver`; **Chromium itself creates the observer**:
+  `media/sctp/dcsctp_transport.cc:219-223` —
+  `if (RTC_LOG_CHECK_LEVEL(LS_VERBOSE)) packet_observer = make_unique<TextPcapPacketObserver>(debug_name_);`
+  evaluated once at `Start()`, i.e. at association setup; logging enabled later
+  cannot attach to an existing association.
+- The gate maps to Chromium's per-file vlog level: in the Chromium build
+  (`LOGGING_INSIDE_WEBRTC`, `third_party/webrtc/rtc_base/BUILD.gn:507-542` swaps
+  in `third_party/webrtc_overrides/rtc_base/logging.{h,cc}`),
+  `RTC_LOG_CHECK_LEVEL(sev)` = `CheckVlogIsOn(sev, __FILE__)` =
+  `WebRtcVerbosityLevel(sev) <= logging::GetVlogLevelHelper(__FILE__)`, and
+  `WebRtcVerbosityLevel(LS_VERBOSE) == 1`. So the observer activates when the
+  calling file's effective vlog level ≥ 1, i.e. `--v=1` or a matching
+  `--vmodule` entry (the overrides header explicitly documents `--v/--vmodule`).
+  `--vmodule=*/webrtc/*=1` matches the real `__FILE__`
+  `..\..\third_party\webrtc\media\sctp\dcsctp_transport.cc` (base/vlog.cc treats
+  `/` and `\` as equivalent in patterns).
+- Binary check: CfT 158.0.8127.107 `chrome.dll` contains `SCTP_PACKET` and
+  `..\..\third_party\webrtc\net\dcsctp\public\text_pcap_packet_observer.cc`
+  (one occurrence each) — the observer path is compiled into stock builds.
+
+### 17.2 Stock-CfT logging attempt [MEASURED — null; root-caused in source]
+
+Runs (CfT 158.0.8127.107 ↔ CfT, 8/4 MiB A=B, stderr surfaced via playwright
+`DEBUG=pw:browser`, harness gained `--extra-arg`/`--browser-stderr`,
+measurement-only): evidence `.local/sctplog/cft-vmod1.console.txt` (duplicated
+to `evidence/sctplog-cft-vmod1.console.txt`) and
+`evidence/sctplog-cft-v1-analysis.txt`.
+
+- `--enable-logging=stderr --vmodule=*/webrtc/*=1` (the suggested flags):
+  zero `SCTP_PACKET` records; only WARNING-level output appears.
+- Control `--enable-logging=stderr --v=1`: **36 602 stderr lines / 4.4 MB of
+  VLOG output — the VLOG machinery works in the official build — but every
+  line is from the two browser root processes; zero lines from renderer or
+  utility processes, zero `SCTP_PACKET`.**
+- Root cause (source-level, tag 158.0.8127.107): on Windows the logging
+  switches are never forwarded to the processes that run WebRTC.
+  `ChildProcessLauncherHelper::PassLoggingSwitches` (which forwards
+  `--enable-logging/--v/--vmodule`) is `#if !BUILDFLAG(IS_WIN)`;
+  `render_process_host_impl.cc` `kSwitchNames` (renderer copy list) and
+  `utility_process_host.cc` `kSwitchNames` (utility/network-service copy list)
+  contain no logging switches. `VlogInfo` is built from the **current
+  process's** command line (`base/logging.cc VlogInfoFromCommandLine`), so
+  `RTC_LOG_CHECK_LEVEL(LS_VERBOSE)` evaluates false in the renderer/network
+  service and the observer is never created.
+- On POSIX the same flags plausibly work out of the box (children DO receive
+  the switches via `PassLoggingSwitches`) — recorded as an option if a Linux
+  host becomes available.
+- Checked and also ruled out: the new `RTCDiagnosticLogging` API
+  (`RTCPeerConnection.startDiagnosticLogging()`, blink 2026 → mojo
+  `RTCLoggingDispatcher` → chrome `WebRtcLoggingController` → renderer
+  `WebRtcLoggingAgent` → `blink::InitWebRtcLogging` → webrtc-override delegate).
+  The delegate receives only `severity_ <= LS_INFO` messages
+  (`~DiagnosticLogMessage`); packet dumps are `LS_VERBOSE` and excluded by
+  design. dcSCTP production files have no INFO/WARNING logs for timers or
+  congestion state (only the debug-only `RTC_DLOG` t3-rtx line), so this route
+  cannot see the regime either.
+
+**Conclusion: on Windows, packet-level SCTP visibility requires a build.
+The §17.4 patch is the prepared instrument.**
+
+### 17.3 In-association regime switching [MEASURED]
+
+Tooling (measurement-only): `run_inassoc.py` — ONE offer/answer/complete, then
+K phases probing the SAME association: base ×2, idle 10 s → probe, receiver NS
+freeze 400 ms and 700 ms mid-transfer (the ≥ rto_min variant forces a real
+RTO-class recovery in the sender), receiver JS stall 20 ms/frame, dribbled sender input
+(`bench.probe(..., {dribble: true})`, one 64 KiB frame per 10 ms — the §16.4
+growth-gate's "dribbled input" pattern), burst-after-dribble, idle again, then
+fresh associations as redraw control. `bench.html` gained `setRecvStall()` and
+the probe dribble mode. Evidence: `evidence/inassoc-{oo1,oo2,eo1}.json`
+(+ `.local/inassoc-*.console.txt`).
+
+Opera↔Opera (2/2 runs, anatomy-B draws):
+
+| phase | oo1 | oo2 |
+|---|---|---|
+| p01 base (fresh association) | 1.76 MiB/s, 5 dead airs 409.7–452.6 ms | 1.33 MiB/s, 7 dead airs 406.3–451.5 ms |
+| p02 base | 10.47 (transitional) | **49.81 — fast** |
+| p03 idle 10 s → probe | **56.90 — fast** | 59.26 |
+| p04/p05 NS freeze 400/700 ms mid-transfer | 47.85 / 59.08 | 48.66 / 57.72 |
+| p06 receiver JS stall 20 ms/frame | 61.92 | 53.05 |
+| p07 dribble input 2 MiB | 4.04 (input-limited) | 3.99 |
+| p08 burst after dribble | 58.31 | 59.70 |
+| p09/p10 post, idle again | 42.60 / 49.44 | 50.51 / 59.88 |
+| c11 NEW association (control) | 2.14 — slow, 0 new airs ≥200 ms | 1.81 — slow, 0 new airs ≥200 ms |
+| c12 NEW association #2 | 10.64 (one 403.1 ms air) | 42.69 — fast |
+
+Findings:
+
+1. **[CONFIRMED — the fast/slow switch happens inside one association.]**
+   The slow→fast flip occurred on the SAME RTCPeerConnection in 2/2 runs:
+   oo2 escaped between p01 and p02 (p02's first 300 ms already ran at 49.8 —
+   the escape completed between probes, with no traffic in between); oo1 was
+   transitional in p02 and fast from p03 onward. This refines §15.9/§16.8.2:
+   the regime is not only drawn per launch/window — an association that started
+   collapsed can escape in place, and today that took 1–2 probes (4–8 MiB of
+   deep-bulk traffic), versus yesterday's redraw-oo pin (9–10 attempts × 4 MiB
+   without escape). The odds of escaping are therefore window-dependent, but
+   the escape itself is an in-association event.
+2. **[CONFIRMED — fast equilibrium is in-association-stable.]** No tested
+   perturbation re-collapsed a fast association: idle 10 s twice, forced
+   receiver freezes, receiver JS stall, dribbled input, and deep bulk after
+   dribble — all subsequent phases stayed fast (42–62 MiB/s), replicating
+   §16.9.3's no-cascade result. The freezes' cost was causal and wire visible
+   but size-dependent: the 700 ms freeze (≥ rto_min) cost exactly one
+   RTO-class pause in all three runs (695.9–705.4 ms, then full speed); the
+   400 ms freeze was absorbed by the fast oo associations with no new
+   ≥200 ms receiver gap (and cost one 414.4 ms pause in the pinned eo run);
+   the receiver JS stall cost one ~1012 ms delivery-lag dead air (1012.1 /
+   1011.5 in oo1/oo2).
+3. **[MEASURED — fresh associations re-draw the collapsed start.]** The
+   redraw control drew the slow state again in both runs (first300
+   1.59–1.87 MiB/s; first300 of every first probe was 1.16–1.87) — the
+   collapsed starting state exists from the first bytes of a new association,
+   with no wire-visible loss (§16.8.1 stands) and no mid-transfer seed event:
+   the discriminating event is inside the stacks at setup, still invisible
+   without the §17.4 patch.
+4. **Anatomy A (Edge→Opera) is in-association invariant** (1 run): every
+   phase 3.2–8.5 MiB/s, first300 5.7–7.8; no flip to fast from idle, forced
+   T3-class freezes, receiver stall, dribble+burst; redraws stayed pinned
+   (6.47/7.25). No dead airs except the forced ones (414.4/705.4 ms) and the
+   idles — the A-vs-B wire-anatomy split (§16.8.3) reproduced live.
+5. **The ~410 ms dead windows appeared live again** (406.3–452.6 ms, 5–7 per
+   4 MiB probe in the collapsed phase, with per-phase `bufferedAmount` series
+   recorded). Attribution status unchanged per the standing rule (§16.9.4):
+   timing ≈ `rto_min` is not proof. What today's data adds: the ≥rto_min
+   forced freeze produces exactly one RTO-class recovery pause (causal, wire
+   visible) — while the spontaneous parks still lack direct TSN/timer
+   attribution. §17.4's timer lines are the instrument that will settle it.
+
+### 17.4 Minimal diagnostic Chromium patch [PREPARED — not built]
+
+`experiments/webrtc/patches/dcsctp-diag-logging.patch` (applies to a
+158.0.8127.107-class checkout, `git apply` from `src/`; all dcSCTP edits
+additive):
+
+1. `render_process_host_impl.cc` + `utility_process_host.cc`: forward
+   `--enable-logging/--log-file/--log-level/--v/--vmodule` (the POSIX
+   `PassLoggingSwitches` set minus `--disable-logging`; symbols from
+   `base/base_switches.h`, already included by both files) to renderer and
+   utility processes on Windows (the exact gap §17.2 root-caused). This alone
+   unlocks the stock `TextPcapPacketObserver` path with the documented flags.
+2. `retransmission_queue.h`: `ssthresh()` getter (next to existing `cwnd()`).
+3. `dcsctp_socket.h`: `Metrics.ssthresh_bytes`, `Metrics.outstanding_bytes`.
+4. `dcsctp_socket.cc`: populate both in `GetMetrics()`.
+5. `retransmission_queue.cc`: upgrade the existing debug-only t3-rtx
+   `RTC_DLOG` line to `RTC_LOG` (release-visible, with old/new cwnd,
+   ssthresh, in-flight bytes).
+6. `timer.cc`: generic `RTC_LOG(LS_INFO)` fire line for every dcSCTP timer by
+   name (`t3-rtx`, `delayed-ack`, `t1-init/cookie`, ...) with count and
+   backoff duration — stock code has no timer logging at all.
+7. `media/sctp/dcsctp_transport.{h,cc}`: throttled (≥ 10 ms) sampler
+   piggybacked on `SendPacketWithStatus` (network thread only; no
+   self-rescheduling tasks, so no object-lifetime hazard) logging
+   `cwnd= ssthresh= outstandingBytes= unackData= rwnd= srttMs= rtxPackets=`.
+
+With the patch + `--enable-logging=stderr --vmodule=*/webrtc/*=1`, one bench
+run yields the full item-2 extraction set: DATA TSNs and retransmissions
+(observed on the sender), SACK cumulative TSN / gap blocks / a_rwnd / dup TSNs
+(observed on the receiver), timer fires (item 4's first-collapse attribution),
+and the cwnd/ssthresh/outstanding series. Parser:
+`experiments/webrtc/analyze_sctp_log.py` (decodes text2pcap hex against the
+pin's chunk layouts; `--selftest` green; finds the sender's silent windows
+from the O-direction timeline and counts timer fires inside each — the
+dead-window mapping becomes automatic). **Patch validation:** hunk contexts were
+taken line-by-line from the fetched 158.0.8127.107 sources
+(`.local/chromium-r158/`, `.local/dcsctp-src-r158/`) and the patch was
+mechanically verified: every hunk's declared/actual line counts were cross-checked
+by script, `git apply --check` passed on all 9 files, and the patch applies
+cleanly (+59/−1) to a sandbox tree built from those same fetched sources. Compile
+validation happens with the build itself. The patch was NOT built: a Windows
+Chromium build is a multi-hour operation and is submitted for user decision;
+until then item 4 keeps its candidate status.
+
+### 17.5 Status of the directed questions after this round
+
+1. **Stock logging**: impossible on Windows, root-caused at source level and
+   reproduced empirically (§17.2); POSIX noted; patch prepared (§17.4).
+2. **TSN/SACK/a_rwnd/rtx extraction**: tooling ready and self-tested
+   (`analyze_sctp_log.py`); executes as soon as a patched build exists.
+3. **Fast/slow inside one association**: measured (§17.3) — slow→fast flips
+   in-association (2/2); no fast→slow flip without association recreation;
+   anatomy A invariant in-association.
+4. **First-collapse event**: unchanged formally — no wire-visible loss, no
+   mid-transfer seed (§16.8.1); the collapse exists from the first bytes of a
+   fresh association (§17.3(3)); attribution of the parks needs the §17.4
+   build. The standing rule stands: 406–453 ms ≈ `rto_min` timing is a
+   candidate signature, not proof.
+5. **Diagnostic patch**: prepared, self-consistent with the pin sources,
+   awaiting the build decision.
+
+Constraints honored: measurement-only — `run_inassoc.py`,
+`analyze_sctp_log.py`, `bench.html` (setRecvStall, dribble probe),
+`run_dc_matrix.py` (--extra-arg/--browser-stderr), the patch text under
+`experiments/webrtc/patches/`; no production code touched. Evidence:
+`evidence/inassoc-{oo1,oo2,eo1}.json`, `evidence/sctplog-cft-vmod1.console.txt`,
+`evidence/sctplog-cft-v1-analysis.txt`; raw consoles and net-log stay under
+gitignored `.local/`.
