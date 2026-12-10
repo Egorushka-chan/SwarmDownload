@@ -73,6 +73,31 @@ no HTTP source, no SignalR, no SwarmDownload scheduler, no file dialogs.
 - `analyze_netlog.py` — UDP packet-level view of net-log dumps: per-socket send/receive
   counts, rates, and inter-event gap distributions; localizes a slow DataChannel to sender
   writes, receiver reads, or an idle wire.
+- `run_etw.ps1` — kernel-ETW capture around bench sessions (classic NT Kernel Logger;
+  self-elevates via one UAC prompt). Modes: slow/fast captures (§16.2/§16.7) and
+  `-RedrawAttempts` (trace across a multi-attempt redraw session, §16.8.3).
+- `run_etw_watchdog.ps1` — fast-draw ETW watchdog: probes Opera↔Opera with the kernel
+  trace running on every probe until a fast draw is caught (§16.7, `wdetw-*`).
+- `analyze_etw.py` — ETW dump parser: UDP/DTLS packet timelines per pid/port flow,
+  context-switch and readiness rows for sender-thread forensics; feeds the analyses below.
+- `analyze_setup.py` — §16.8.1 setup-window forensics: first-seconds packet timelines
+  (STUN/DTLS control plane vs DATA-class bulk) of slow vs fast captures.
+- `analyze_clusters.py` — §16.8.3 per-attempt cluster analysis for ETW traces spanning
+  redraw sessions (attempts split by fresh 5-tuples; per-attempt rate, dead airs, SACK
+  cadence; sackGap printed in µs).
+- `run_redraw.py` — association-redraw driver (§16.8.2) and the §16.9 causal-test
+  harness: K fresh associations in one page pair (`bench.offer/answer/complete` +
+  `bench.probe`); options: `--recv-stall-ms/--recv-stall-every` (receiver JS dispatch
+  stall), `--ns-freeze-ms/--ns-freeze-after-ms` (suspends the receiver's network service
+  once mid-transfer; the process owning the socket is found via `--user-data-dir`),
+  per-attempt receiver gap arrays and sender `bufferedAmount` series in the evidence JSON.
+- `run_localize.py` — §16.9.1 localization ladder: baseline → page reload → new tab
+  (either side) → new context → kill one renderer → kill network service → full browser
+  restart, with renderer/NS pid verification (psutil) at every level.
+- `.local/` scripts (gitignored, referenced from the audit): `deadair_context.py`
+  (sender-thread state in the §16.8.3 dead airs), `port_owner.py` (UDP socket owner +
+  suspend check), `gap_anatomy.py`, `burst_correlate.py` (§16.9 receiver-gap/bufferedAmount
+  correlation); key evidence is duplicated into `evidence/`.
 
 ## Experiments and what answers them
 

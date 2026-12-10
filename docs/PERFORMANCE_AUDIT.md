@@ -1273,7 +1273,28 @@ xperf detection worked; evidence in `.local/portable-smoke/`.
 4. **Native stand extension**: done — real UDP sockets, real Windows threads,
    real system timers, seeded-drop + calibrated dispatch latency, cwnd visible
    (§16.4); results compared against browser measurements above.
-5. **Portable benchmark**: prepared (§16.5).
+5. **Portable benchmark**: prepared (§16.5); sources + build instructions
+   committed in round 2 (§16.5/README, `portable/src`).
+
+Directed round 2 (2026-12-10, §16.8-16.9):
+
+1. **Setup-window forensics**: seed-gap hypothesis has no wire support — slow
+   and fast setup timelines are byte-identical (§16.8.1).
+2. **Association redraw**: refuted as mitigation and as the draw's carrier —
+   the regime survives fresh associations; the draw flips at host-window
+   scale, including mid-session (§16.8.2, §16.9.1).
+3. **Localization ladder**: the state survives reload / new tab / new context
+   / a new renderer process; a browser restart redraws it (§16.9.1).
+4. **Receiver-window causality**: JS dispatch lag cannot touch the wire; a
+   forced receiver network-service stop costs one RTO-class pause and does
+   not seed the cycle (§16.9.2-16.9.3) — receiver starvation alone is not
+   anatomy B.
+5. **T3-RTX/SACK-gap**: kept at candidate strength, never proven from timing
+   and sizes (§16.9.4); the stand reproduces the RTO signature directly with
+   `--drop-every` (§16.9.6).
+6. **Burst boundaries**: sender JS pump drain-blocked with a full buffer
+   through every dead air; boundaries are bufferedamountlow refills
+   (§16.9.5).
 
 Constraints honored: no production code changed in this step either; all new
 code lives under `experiments/` (measurement-only) and `docs/`.
