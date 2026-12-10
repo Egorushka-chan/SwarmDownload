@@ -191,8 +191,22 @@ const bench = (() => {
     log(`init self=${state.self} frame=${state.frameBytes} highWater=${state.highWater} total=${state.totalBytes}`);
   }
 
+  // Redraw support (audit §16.8): tear down the previous association with this peer
+  // so the next offer/answer creates a FRESH RTCPeerConnection = a new ICE + DTLS +
+  // SCTP association (a fresh congestion-window draw). Without the close, the old
+  // association would stay alive and makeConn would silently orphan it.
+  function resetPeer(label) {
+    const old = state.conns.get(label);
+    if (old) {
+      try { old.pc.close(); } catch { /* already closed */ }
+      state.conns.delete(label);
+      log(`${label}: previous association closed`);
+    }
+  }
+
   // Offerer side for a pair. Returns the local SDP for the harness to forward.
   async function offer(label) {
+    resetPeer(label);
     const pc = new RTCPeerConnection({ iceServers: [] }); // host-only candidates, like the direct runs
     const conn = makeConn(label, pc);
     pc.ondatachannel = event => setupChannel(conn, event.channel);
@@ -205,6 +219,7 @@ const bench = (() => {
 
   // Answerer side for a pair. Returns the answer SDP for the harness to forward back.
   async function answer(label, sdp) {
+    resetPeer(label);
     const pc = new RTCPeerConnection({ iceServers: [] });
     const conn = makeConn(label, pc);
     pc.ondatachannel = event => setupChannel(conn, event.channel);
@@ -269,6 +284,41 @@ const bench = (() => {
     send.tEnd = performance.now();
     send.done = true;
     log(`${conn.label}: send complete, ${sent} bytes in ${(send.tEnd - send.t0) / 1000} s`);
+  }
+
+  // Probe transfer for the redraw experiment (§16.8): a small bulk run on the
+  // CURRENT association with the same backpressure semantics as sendLoop. Returns
+  // per-attempt metrics; the first-300 ms instantaneous rate is the pin
+  // discriminator (pinned associations pace at ~1-3 packets per ~0.2 ms cycle).
+  async function probeSend(label, bytes) {
+    const conn = state.conns.get(label);
+    if (!conn) throw new Error(`no connection for ${label}`);
+    const dc = conn.dc;
+    await waitForOpen(dc);
+    const max = conn.pc.sctp?.maxMessageSize || SCTP_FALLBACK;
+    const frame = Math.min(state.frameBytes, max);
+    const payload = new Uint8Array(frame);
+    let sent = 0, waits = 0, waitMs = 0;
+    let t300 = null, sent300 = 0;
+    const t0 = performance.now();
+    while (sent < bytes) {
+      if (dc.bufferedAmount > state.highWater) {
+        const w0 = performance.now();
+        await waitDrain(dc);
+        waitMs += performance.now() - w0;
+        waits += 1;
+      }
+      const chunk = Math.min(frame, bytes - sent);
+      dc.send(payload.subarray(0, chunk));
+      sent += chunk;
+      const now = performance.now();
+      if (t300 === null && now - t0 >= 300) { t300 = now; sent300 = sent; }
+    }
+    const tEnd = performance.now();
+    return { attemptMs: tEnd - t0, rate: sent / (tEnd - t0) * 1000 / 1048576,
+             first300Rate: t300 !== null ? sent300 / (t300 - t0) * 1000 / 1048576
+                                         : sent / (tEnd - t0) * 1000 / 1048576,
+             bpWaits: waits, bpWaitMs: waitMs, frame, bytes: sent };
   }
 
   function waitForOpen(dc, timeoutMs = 30000) {
@@ -463,7 +513,7 @@ const bench = (() => {
     return out;
   }
 
-  return { init, offer, answer, complete, start, progress, sctpStats, dump };
+  return { init, offer, answer, complete, start, progress, sctpStats, dump, probe: probeSend };
 })();
 window.bench = bench;
 </script>

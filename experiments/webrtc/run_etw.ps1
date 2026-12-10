@@ -19,6 +19,8 @@ param(
   [double]$Mib = 16,
   [string]$Directions = 'A=B',
   [int]$SmokeSeconds = 0,          # >0: capture N seconds of a synthetic UDP pinger instead of a bench run
+  [int]$RedrawAttempts = 0,        # >0: run_redraw.py association-redraw session instead of the matrix (§16.8)
+  [double]$ProbeMib = 4,
   [switch]$SkipNetLog,
   [switch]$SkipDump
 )
@@ -48,7 +50,8 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
   Log "not elevated — relaunching via UAC; log: $log"
   $args = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSCommandPath`"",
     '-Tag', $Tag, '-BrowserA', "`"$BrowserA`"", '-BrowserB', "`"$BrowserB`"",
-    '-Mib', $Mib, '-Directions', $Directions, '-SmokeSeconds', $SmokeSeconds)
+    '-Mib', $Mib, '-Directions', $Directions, '-SmokeSeconds', $SmokeSeconds,
+    '-RedrawAttempts', $RedrawAttempts, '-ProbeMib', $ProbeMib)
   if ($SkipNetLog) { $args += '-SkipNetLog' }
   if ($SkipDump) { $args += '-SkipDump' }
   $proc = Start-Process -FilePath 'powershell.exe' -ArgumentList $args -Verb RunAs -WorkingDirectory $PSScriptRoot -PassThru
@@ -120,6 +123,12 @@ print(f'sender done: {n} datagrams', flush=True)
       $rp.WaitForExit() | Out-Null
       $sp.WaitForExit() | Out-Null
       Log "smoke pinger finished (recv exit $($rp.ExitCode), send exit $($sp.ExitCode))"
+    } elseif ($RedrawAttempts -gt 0) {
+      Log "redraw: run_redraw A=$BrowserA B=$BrowserB attempts=$RedrawAttempts probe=$ProbeMib MiB"
+      & $py (Join-Path $PSScriptRoot 'run_redraw.py') --browser-a $BrowserA --browser-b $BrowserB `
+        --attempts $RedrawAttempts --probe-mib $ProbeMib --tag $Tag --real-ips `
+        --evidence (Join-Path $dir "$Tag.json") 2>&1 | ForEach-Object { Log "redraw: $_" }
+      Log "redraw finished (exit $LASTEXITCODE)"
     } else {
       $nlArgs = @()
       if (-not $SkipNetLog) { $nlArgs = @('--net-log', $dir) }

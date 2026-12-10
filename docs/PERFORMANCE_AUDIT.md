@@ -1325,3 +1325,156 @@ Findings:
    matches the measured 35.72 MiB/s. `max_burst = 4` does not bound a deep
    drain (the socket re-arms within one event batch; §15.13 source facts),
    consistent with >8-packet bursts seen in the stands.
+
+### 16.8 Directed probes: setup-window forensics + association-redraw (2026-12-10)
+
+Two probes to close §16.4's open seed question. Both changed the picture.
+
+#### 16.8.1 Probe 1 — setup-window forensics [MEASURED; seed-gap hypothesis weakened]
+
+`analyze_setup.py` (new; reuses the analyze_etw parser) printed the full
+per-packet setup timeline of both captures from the existing dumps
+(`*-setup.json` / `setup.out` next to the traces):
+
+- The wire timelines are **indistinguishable** between slow and fast: same
+  STUN/DTLS pattern (96/64 B exchanges, 1200 B DTLS flight receiver-first,
+  1199 B + 517/518 B, 456/457 B flights), then the same **~2001 ms control
+  stall** (2001.2 ms slow vs 2001.5 ms fast) with 58 small packets trickling
+  inside (STUN-class, ~35 ms cadence), bulk starting at +2004.9/+2005.5 ms.
+- **Zero DATA-class packets inside the stall in both captures** — nothing was
+  sent into the receiver-unresponsive window; nothing wire-visible was lost.
+- Zero sender packets precede the receiver's first reply in both.
+- Slow-bulk DATA send/recv counts are equal (14436 = 14436; fast 14393 =
+  14393): no retransmission surplus anywhere ⇒ **no SACK-reported gap ever
+  happened in the slow draw**, and no ≥200 ms (let alone 400 ms RTO) gap
+  exists between DATA-class sends after the setup stall ⇒ **no T3-RTX fired
+  mid-bulk** either.
+
+Verdict: the §16.4 "an early-life wire gap seeds the collapse" story has **no
+wire support**. Whatever pins the slow regime is set inside the stacks (kernel
+ETW cannot see DTLS-encrypted SCTP contents or in-process states), or there is
+no collapse at all: the slow draw's bursts ≤ 4 per cycle are exactly the
+`SendBufferedPackets` per-call `max_burst = 4` cap
+(transmission_control_block.cc:247), so slow may simply be "≤4 packets per
+send event, few send events per cycle", while fast's 19-33-packet bursts imply
+5-8+ send events per SACK cycle — an event-cadence difference, not necessarily
+a cwnd difference. New source facts: retransmission_queue.cc:360-366 — **T3-RTX
+(RTO expiry) sets cwnd = 1×MTU, ssthresh = max(cwnd/2, 4 MTU)** (the T3 path
+does drop to 1 MTU in this revision; §16.4's "half, floor 4 MTU" describes
+only the SACK-gap path at :174-175); :72 initial cwnd = cwnd_mtus_initial ×
+MTU = 11910 B; :78 ssthresh = peer rwnd.
+
+#### 16.8.2 Probe 2 — association-redraw experiment [MEASURED; two hypotheses refuted]
+
+New measurement-only tooling: `bench.html` gained `resetPeer` (offer/answer now
+close the previous association → a fresh RTCPeerConnection = fresh ICE+DTLS+SCTP
+association) and `bench.probe` (small bulk transfer with sendLoop backpressure
+semantics, per-attempt metrics); `run_redraw.py` drives K attempts within one
+pair of pages; `run_etw.ps1 -RedrawAttempts` wraps it in a kernel trace.
+
+Per-session series (4 MiB probes, ~40-70 s sessions, same host minutes):
+
+| session | attempts | result |
+|---|---|---|
+| Edge→Opera | 12 | **flat 9.3-10.4 MiB/s** (σ≈0.35), bpWaits 6/6 — redraw never flips |
+| Opera→Edge | 12 | 11.7 → **14.4-14.9** from attempt 3, stable — receiver-Edge cap ~15 |
+| Opera→Opera | 10 | attempt 1 = **60.06 MiB/s**, attempts 2-10 pinned **1.2-1.5** |
+| Opera→Opera (7 min later) | 8 | **slow from attempt 1** (1.5-2.3) |
+| native stand, pritunl, same minutes | 1 | **55.1 MiB/s** (16 MiB / 290 ms) — path clean |
+
+bpWaitMs shows the JS pump is **drain-limited in every regime** (waits ≈ whole
+attempt in slow regimes): the limiter is the network-service SCTP drain, not
+the renderer.
+
+Findings:
+
+1. **Per-association random draw: REFUTED.** Within a session the regime is
+   set at launch (or by the first associations) and redraws never move it:
+   Edge pinned at ~10.4 for 12/12 associations, Opera pinned at ~1.5 for 9/10
+   (one run) and 8/8 (the next), Opera→Edge at ~14.9 for 10/12. §15.9's
+   "per-association draw" was actually cross-session variation re-read as
+   association randomness.
+2. **Redraw mitigation: REFUTED** — recreating the transport cannot recover a
+   slow session; only a process restart draws a new state.
+3. **The fast state is real path speed** (60 MiB/s in-browser ≈ the stand's
+   55-80 through the same pritunl tunnel; stand re-run same minutes: 55.1).
+   Slow states are browser-internal configurations/states, drawn at
+   process-launch time from a mix that shifts on a minutes scale (§15.9's
+   "windows" localized to launch time, not to association setup).
+4. Per-build caps in the same minutes: Edge sender ~10.4 (own limit), Edge
+   receiver ~15 (caps an Opera sender that can do 60), Opera receiver ≥ 60.
+5. Ports are fresh per attempt (adjacent ephemeral pairs), binding stays
+   pritunl0; no port-reuse artifact.
+
+Open after probe 2: what inside the network service differs between a fast
+launch and a slow launch — the kernel-ETW trace across a redraw session (fast
+attempt 1 + slow attempts 2+ in one trace) is the sharpest available contrast
+and is captured next.
+
+#### 16.8.3 ETW across the redraw session — anatomy of the deep-slow state [MEASURED]
+
+`etw-redraw-oo`: kernel trace around an 8-attempt Opera→Opera redraw session
+(the fast window had closed; all attempts slow — bench 1.17-2.07 MiB/s).
+Per-attempt cluster analysis (`analyze_clusters.py`, splits attempts by fresh
+5-tuples — a redraw session uses new ports per association):
+
+| attempt | packets | rate | dead airs ≥100 ms | inside a burst window |
+|---|---|---|---|---|
+| 1..8 | 3053-3610 each | 1.17-2.07 MiB/s | 6-8 each, **403-423 ms each** | SACK cadence p50 **29 μs**, depth p50 1 max 13-22, receiver DATA→SACK p50 25-46 μs |
+
+The wire anatomy of the deep-slow state is **burst-drain + RTO dead-air**, not
+a continuous ping-pong:
+
+1. Each attempt spends ~95 % of its time in 6-8 dead airs of **403-423 ms ≈
+   `rto_min` = 400 ms** (options.rto_min), wire fully silent both ways.
+2. Inside a burst window the association runs at **fast-regime speed**
+   (~24-30 k packets/s; receiver acks in 25-46 μs = same cadence class as the
+   35.72 MiB/s capture) — the stacks are *capable* of fast; they just stop.
+3. Kernel-level loss: DATA sends 26227 = DATA recv 26227 — lossless; the stop
+   is a stack-level freeze, not the tunnel.
+4. **Sender-thread forensics (deadair_context.py)**: the sender's socket
+   thread parks for the whole window on `WrQueue` (thread-pool waitable) with
+   a single switch-in, and is readied by a worker thread 0.2-0.7 ms before the
+   bulk resumes — the signature of **dcSCTP's T3-RTX timer firing**: park one
+   RTO, OnRto (`retransmission_queue.cc:360-366`: cwnd = 1×MTU), retransmit,
+   resume. Recovery is near-instant because slow-start doubles every RTT
+   (~29 μs here): cwnd 1 MTU → 400+ packets within ~1 ms — hence burst
+   windows of ~440 packets (≈ the 512 KiB bufferedamountlow batch) separated
+   by one RTO each.
+5. Rate law: ~440 packets / ~415 ms ≈ **1.2 MiB/s** ✓ matches the bench.
+6. Sender-side small packets: 130 B class ×**7349** per session (fast capture:
+   exactly 1) — gap-block SACK candidates from the per-RTO fast-recovery
+   churn; content invisible through DTLS.
+
+Stand cross-check (`--recv-stall-ms`, receiver message-delivery stall = the
+a_rwnd drain model): 4.41 → 1.08 → 0.53 MiB/s at 0/5/20 ms — a lagging
+receiver consumption path alone collapses the rate (the advertised-window
+gate), though the stand does not enter discrete RTO parks (its stall is
+continuous, not a freeze). So both halves of the cycle are understood: a
+receiver/window gate stops the drain, and the browser's discrete ~400 ms
+thread-pool RTO park turns it into a 1.2 MiB/s duty cycle.
+
+**Reframing (supersedes the single-mechanism story):** "the slow draw" is a
+family of session-sticky states with at least two distinct wire anatomies —
+
+- **A. pacing pin** — continuous 1-3-packet ping-pong at ~0.2 ms cycles, no
+  dead airs (Edge sender: 7.93 yesterday, 10.4 today; Opera→Edge 14.9
+  presumably the same class);
+- **B. RTO burst-idle cycles** — fast-speed burst windows separated by ~410 ms
+  T3-RTX parks (Opera↔Opera warm sessions today at 1.2-2.1 MiB/s).
+
+Both are drawn at session level and never redraw per association (§16.8.2);
+both have instant receiver acks (receiver exonerated from *dispatch* lag in
+every capture); both lose nothing on the wire. What remains un-attributed is
+which side stops first in anatomy B — the sender's send path freezing vs the
+receiver's ack/window gate closing (a_rwnd exhaustion as its delivery path
+lags is the leading candidate and reproduces the rate, but the discrete 400 ms
+park is sender-side by construction: dcSCTP only arms t3-rtx on unacked
+outstanding data, i.e. the sender believed data was in flight and unacked).
+Discriminator probe (next): load the *receiver* page artificially during a
+redraw session and watch the dead-air rate respond; or correlate receiver
+network-service thread state across the same windows from this trace.
+
+Constraints check: still measurement-only — bench.html, run_redraw.py,
+analyze_setup.py, analyze_clusters.py, run_etw.ps1 -RedrawAttempts, the stand's
+--recv-stall-ms; no production code touched.
