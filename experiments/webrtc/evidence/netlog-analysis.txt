@@ -1,0 +1,574 @@
+== nl-edge-r1-A.json
+  socket 97: bound=None remote=0.0.0.0:57305 span=8513 ms
+    send: n= 15205 bytes=   16.73 MiB rate=   2.09 MiB/s | gaps p50   0.00 p90   1.00 p99    1.00 max  1040.00 ms
+      bulk window:    16.66 MiB in   4.57 s =    3.65 MiB/s (14438 packets, gaps p50 0.00 p90 1.00 p99 1.00 max 1040.0 ms)
+      100ms bins MiB: [0.0, 0.67, 0.62, 0.54, 0.48, 0.58, 0.68, 0.64, 0.68, 0.68, 0.66, 0.65, 0.66, 0.66, 0.58, 0.67, 0.65, 0.66, 0.66, 0.66, 0.7, 0.62, 0.72, 0.68, 0.72, 0.68, 0.45]
+    recv: n=  8156 bytes=    0.46 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   1.00 p99    1.00 max  1135.00 ms
+  socket 127: bound=None remote=52.98.243.18:443 span=6514 ms
+    send: n=    19 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50   2.00 p90 201.00 p99 5709.00 max  5709.00 ms
+      bulk window:     0.01 MiB in   0.35 s =    0.02 MiB/s (5 packets, gaps p50 0.00 p90 201.00 p99 201.00 max 201.0 ms)
+      100ms bins MiB: [0.0, 0.0, 0.0]
+    recv: n=    16 bytes=    0.02 MiB rate=   0.02 MiB/s | gaps p50   1.00 p90 173.00 p99  212.00 max   212.00 ms
+      bulk window:     0.02 MiB in   0.61 s =    0.02 MiB/s (13 packets, gaps p50 1.00 p90 173.00 p99 212.00 max 212.0 ms)
+      100ms bins MiB: [0.0, 0.0, 0.0, 0.0, 0.01]
+  socket 62: bound=None remote=139.45.206.137:443 span=9494 ms
+    send: n=    32 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50  26.00 p90 119.00 p99 6321.00 max  6321.00 ms
+      bulk window:     0.00 MiB in   0.35 s =    0.01 MiB/s (4 packets, gaps p50 4.00 p90 66.00 p99 95.00 max 95.0 ms)
+      100ms bins MiB: [0.0, 0.0]
+    recv: n=    39 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50   1.00 p90 106.00 p99 1795.00 max  1795.00 ms
+      bulk window:     0.01 MiB in   3.04 s =    0.00 MiB/s (11 packets, gaps p50 0.00 p90 106.00 p99 1795.00 max 1795.0 ms)
+      100ms bins MiB: [0.01, 0.0, 0.0, 0.0, 0.0]
+  socket 21: bound=None remote=[2603:1020:201:10::10f]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 99: bound=None remote=[::]:57306 span=0 ms
+    send: no events
+    recv: no events
+  socket 124: bound=None remote=[2603:1020:201:10::10f]:443 span=0 ms
+    send: no events
+    recv: no events
+== nl-edge-r1-B.json
+  socket 99: bound=None remote=0.0.0.0:52143 span=8220 ms
+    send: n=  8157 bytes=    0.46 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   1.00 p99    1.00 max  1135.00 ms
+    recv: n= 15205 bytes=   16.73 MiB rate=   2.09 MiB/s | gaps p50   0.00 p90   1.00 p99    1.00 max  1040.00 ms
+      bulk window:    16.66 MiB in   4.57 s =    3.65 MiB/s (14438 packets, gaps p50 0.00 p90 1.00 p99 1.00 max 1040.0 ms)
+      100ms bins MiB: [0.0, 0.67, 0.62, 0.54, 0.48, 0.58, 0.68, 0.64, 0.68, 0.68, 0.66, 0.65, 0.66, 0.66, 0.58, 0.67, 0.65, 0.66, 0.66, 0.66, 0.7, 0.62, 0.72, 0.67, 0.72, 0.68, 0.45]
+  socket 129: bound=None remote=52.98.243.18:443 span=6250 ms
+    send: n=    20 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50   1.00 p90 205.00 p99 5598.00 max  5598.00 ms
+      bulk window:     0.00 MiB in   0.15 s =    0.03 MiB/s (4 packets, gaps p50 1.00 p90 75.00 p99 75.00 max 75.0 ms)
+      100ms bins MiB: [0.0, 0.0]
+    recv: n=    19 bytes=    0.01 MiB rate=   0.03 MiB/s | gaps p50   0.00 p90  97.00 p99  230.00 max   230.00 ms
+      bulk window:     0.01 MiB in   0.46 s =    0.03 MiB/s (13 packets, gaps p50 0.00 p90 76.00 p99 230.00 max 230.0 ms)
+      100ms bins MiB: [0.01, 0.0, 0.0, 0.0]
+  socket 36: bound=None remote=139.45.206.137:443 span=9378 ms
+    send: n=    33 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50  28.00 p90 129.00 p99 6081.00 max  6081.00 ms
+      bulk window:     0.00 MiB in   0.36 s =    0.01 MiB/s (4 packets, gaps p50 0.00 p90 71.00 p99 129.00 max 129.0 ms)
+      100ms bins MiB: [0.0, 0.0]
+    recv: n=    40 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50   0.00 p90 105.00 p99 1815.00 max  1815.00 ms
+      bulk window:     0.01 MiB in   3.17 s =    0.00 MiB/s (11 packets, gaps p50 0.00 p90 105.00 p99 1815.00 max 1815.0 ms)
+      100ms bins MiB: [0.01, 0.0, 0.0, 0.0, 0.0]
+  socket 21: bound=None remote=[2603:1020:201:10::10f]:443 span=1 ms
+    send: no events
+    recv: no events
+  socket 101: bound=None remote=[::]:52144 span=0 ms
+    send: no events
+    recv: no events
+  socket 126: bound=None remote=[2603:1020:201:10::10f]:443 span=0 ms
+    send: no events
+    recv: no events
+== nl-edge-r2-A.json
+  socket 97: bound=None remote=0.0.0.0:52143 span=8570 ms
+    send: n= 15056 bytes=   16.73 MiB rate=   2.09 MiB/s | gaps p50   0.00 p90   1.00 p99    1.00 max  1033.00 ms
+      bulk window:    16.66 MiB in   4.76 s =    3.50 MiB/s (14449 packets, gaps p50 0.00 p90 1.00 p99 1.00 max 1033.0 ms)
+      100ms bins MiB: [0.0, 0.57, 0.62, 0.58, 0.49, 0.52, 0.63, 0.65, 0.64, 0.59, 0.62, 0.59, 0.6, 0.61, 0.61, 0.6, 0.64, 0.63, 0.62, 0.6, 0.61, 0.61, 0.62, 0.62, 0.63, 0.6, 0.6, 0.58, 0.37]
+    recv: n=  7961 bytes=    0.44 MiB rate=   0.05 MiB/s | gaps p50   0.00 p90   1.00 p99    1.00 max  1126.00 ms
+  socket 127: bound=None remote=52.98.231.242:443 span=6567 ms
+    send: n=    20 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50   0.00 p90 270.00 p99 5918.00 max  5918.00 ms
+      bulk window:     0.00 MiB in   0.14 s =    0.03 MiB/s (4 packets, gaps p50 1.00 p90 69.00 p99 69.00 max 69.0 ms)
+      100ms bins MiB: [0.0, 0.0]
+    recv: n=    19 bytes=    0.01 MiB rate=   0.02 MiB/s | gaps p50   0.00 p90  70.00 p99  306.00 max   306.00 ms
+      bulk window:     0.01 MiB in   0.51 s =    0.03 MiB/s (13 packets, gaps p50 0.00 p90 70.00 p99 306.00 max 306.0 ms)
+      100ms bins MiB: [0.01, 0.0, 0.0, 0.0]
+  socket 67: bound=None remote=139.45.207.250:443 span=9656 ms
+    send: n=    34 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50  28.00 p90  83.00 p99 6363.00 max  6363.00 ms
+      bulk window:     0.01 MiB in   0.31 s =    0.02 MiB/s (5 packets, gaps p50 1.00 p90 72.00 p99 73.00 max 73.0 ms)
+      100ms bins MiB: [0.0, 0.0]
+    recv: n=    39 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50   1.00 p90  81.00 p99 1786.00 max  1786.00 ms
+      bulk window:     0.01 MiB in   3.18 s =    0.00 MiB/s (11 packets, gaps p50 0.00 p90 81.00 p99 1786.00 max 1786.0 ms)
+      100ms bins MiB: [0.01, 0.0, 0.0, 0.0, 0.0]
+  socket 21: bound=None remote=[2603:1020:201:10::10f]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 99: bound=None remote=[::]:52144 span=0 ms
+    send: no events
+    recv: no events
+  socket 124: bound=None remote=[2603:1020:201:10::10f]:443 span=0 ms
+    send: no events
+    recv: no events
+== nl-edge-r2-B.json
+  socket 99: bound=None remote=0.0.0.0:57043 span=8217 ms
+    send: n=  7962 bytes=    0.44 MiB rate=   0.05 MiB/s | gaps p50   0.00 p90   1.00 p99    1.00 max  1126.00 ms
+    recv: n= 15056 bytes=   16.73 MiB rate=   2.09 MiB/s | gaps p50   0.00 p90   1.00 p99    1.00 max  1033.00 ms
+      bulk window:    16.66 MiB in   4.76 s =    3.50 MiB/s (14449 packets, gaps p50 0.00 p90 1.00 p99 1.00 max 1033.0 ms)
+      100ms bins MiB: [0.0, 0.57, 0.62, 0.58, 0.49, 0.52, 0.63, 0.65, 0.64, 0.59, 0.62, 0.59, 0.6, 0.61, 0.61, 0.6, 0.64, 0.63, 0.62, 0.6, 0.62, 0.61, 0.62, 0.62, 0.63, 0.6, 0.6, 0.58, 0.37]
+  socket 129: bound=None remote=52.98.231.242:443 span=6342 ms
+    send: n=    20 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50   0.00 p90 160.00 p99 5788.00 max  5788.00 ms
+      bulk window:     0.00 MiB in   0.14 s =    0.03 MiB/s (4 packets, gaps p50 0.00 p90 70.00 p99 70.00 max 70.0 ms)
+      100ms bins MiB: [0.0, 0.0]
+    recv: n=    18 bytes=    0.01 MiB rate=   0.03 MiB/s | gaps p50   0.00 p90  71.00 p99  185.00 max   185.00 ms
+      bulk window:     0.01 MiB in   0.39 s =    0.04 MiB/s (13 packets, gaps p50 0.00 p90 71.00 p99 185.00 max 185.0 ms)
+      100ms bins MiB: [0.01, 0.0, 0.0, 0.01]
+  socket 38: bound=None remote=139.45.207.250:443 span=9505 ms
+    send: n=    33 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50  28.00 p90 132.00 p99 6168.00 max  6168.00 ms
+      bulk window:     0.00 MiB in   0.35 s =    0.01 MiB/s (4 packets, gaps p50 1.00 p90 68.00 p99 132.00 max 132.0 ms)
+      100ms bins MiB: [0.0, 0.0]
+    recv: n=    39 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50   0.00 p90  75.00 p99 1887.00 max  1887.00 ms
+      bulk window:     0.01 MiB in   3.22 s =    0.00 MiB/s (11 packets, gaps p50 0.00 p90 75.00 p99 1887.00 max 1887.0 ms)
+      100ms bins MiB: [0.01, 0.0, 0.0, 0.0, 0.0]
+  socket 21: bound=None remote=[2603:1020:201:10::10f]:443 span=1 ms
+    send: no events
+    recv: no events
+  socket 101: bound=None remote=[::]:57044 span=0 ms
+    send: no events
+    recv: no events
+  socket 126: bound=None remote=[2603:1020:201:10::10f]:443 span=0 ms
+    send: no events
+    recv: no events
+== nl-opera-mdns-r1-A.json
+  socket 86: bound=None remote=0.0.0.0:52699 span=9773 ms
+    send: n= 15334 bytes=   16.74 MiB rate=   1.84 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1036.00 ms
+      bulk window:    16.66 MiB in   6.01 s =    2.77 MiB/s (14506 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1036.0 ms)
+      100ms bins MiB: [0.0, 0.09, 2.42, 0.02, 0.02, 0.01, 0.08, 0.04, 0.08, 0.08, 0.0, 0.0, 1.76, 2.5, 2.49, 2.16, 2.32, 2.31, 0.28]
+    recv: n=  8339 bytes=    0.48 MiB rate=   0.05 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1130.00 ms
+  socket 92: bound=None remote=0.0.0.0:5353 span=9381 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.06 MiB/s | gaps p50   2.00 p90   2.00 p99    2.00 max     2.00 ms
+    recv: n=    16 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 286.00 p90 1013.00 p99 5042.00 max  5042.00 ms
+  socket 93: bound=None remote=[::]:5353 span=9381 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: n=    16 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 286.00 p90 1013.00 p99 5042.00 max  5042.00 ms
+  socket 96: bound=None remote=0.0.0.0:5353 span=9381 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: n=    16 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 285.00 p90 1012.00 p99 5042.00 max  5042.00 ms
+  socket 89: bound=None remote=0.0.0.0:5353 span=1 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: no events
+  socket 90: bound=None remote=[::]:5353 span=1 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: no events
+== nl-opera-mdns-r1-B.json
+  socket 87: bound=None remote=0.0.0.0:55385 span=9519 ms
+    send: n=  8340 bytes=    0.48 MiB rate=   0.05 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1130.00 ms
+    recv: n= 15334 bytes=   16.74 MiB rate=   1.84 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1036.00 ms
+      bulk window:    16.66 MiB in   6.01 s =    2.77 MiB/s (14506 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1036.0 ms)
+      100ms bins MiB: [0.0, 0.09, 2.42, 0.02, 0.02, 0.01, 0.08, 0.04, 0.08, 0.08, 0.0, 0.0, 1.76, 2.5, 2.49, 2.16, 2.32, 2.31, 0.28]
+  socket 77: bound=None remote=0.0.0.0:5353 span=9570 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: n=    21 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 183.00 p90 1013.00 p99 5040.00 max  5040.00 ms
+  socket 78: bound=None remote=[::]:5353 span=9570 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: n=    21 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 182.00 p90 1013.00 p99 5040.00 max  5040.00 ms
+  socket 81: bound=None remote=0.0.0.0:5353 span=9570 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: n=    21 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 182.00 p90 1013.00 p99 5040.00 max  5040.00 ms
+  socket 74: bound=None remote=0.0.0.0:5353 span=2 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.06 MiB/s | gaps p50   2.00 p90   2.00 p99    2.00 max     2.00 ms
+    recv: no events
+  socket 75: bound=None remote=[::]:5353 span=2 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.06 MiB/s | gaps p50   2.00 p90   2.00 p99    2.00 max     2.00 ms
+    recv: no events
+== nl-opera-mdns-r2-A.json
+  socket 77: bound=None remote=0.0.0.0:57365 span=9690 ms
+    send: n= 15292 bytes=   16.74 MiB rate=   1.86 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1044.00 ms
+      bulk window:    16.64 MiB in   5.32 s =    3.13 MiB/s (14450 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1044.0 ms)
+      100ms bins MiB: [0.0, 0.04, 2.25, 0.02, 0.03, 0.1, 0.08, 0.05, 0.04, 0.01, 3.26, 4.92, 5.05, 0.77]
+    recv: n=  8265 bytes=    0.48 MiB rate=   0.05 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1139.00 ms
+  socket 83: bound=None remote=0.0.0.0:5353 span=9119 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: n=    15 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 328.00 p90 997.00 p99 4785.00 max  4785.00 ms
+  socket 84: bound=None remote=[::]:5353 span=9119 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.06 MiB/s | gaps p50   2.00 p90   2.00 p99    2.00 max     2.00 ms
+    recv: n=    15 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 327.00 p90 997.00 p99 4785.00 max  4785.00 ms
+  socket 87: bound=None remote=0.0.0.0:5353 span=9119 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: n=    15 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 327.00 p90 997.00 p99 4785.00 max  4785.00 ms
+  socket 80: bound=None remote=0.0.0.0:5353 span=2 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: no events
+  socket 81: bound=None remote=[::]:5353 span=2 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: no events
+== nl-opera-mdns-r2-B.json
+  socket 87: bound=None remote=0.0.0.0:61068 span=9216 ms
+    send: n=  8266 bytes=    0.48 MiB rate=   0.05 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1139.00 ms
+    recv: n= 15292 bytes=   16.74 MiB rate=   1.86 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1044.00 ms
+      bulk window:    16.64 MiB in   5.32 s =    3.13 MiB/s (14450 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1044.0 ms)
+      100ms bins MiB: [0.0, 0.04, 2.25, 0.02, 0.03, 0.1, 0.08, 0.05, 0.04, 0.01, 3.26, 4.92, 5.05, 0.77]
+  socket 77: bound=None remote=0.0.0.0:5353 span=9278 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.06 MiB/s | gaps p50   2.00 p90   2.00 p99    2.00 max     2.00 ms
+    recv: n=    20 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 244.00 p90 997.00 p99 4784.00 max  4784.00 ms
+  socket 78: bound=None remote=[::]:5353 span=9278 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: n=    20 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 243.00 p90 997.00 p99 4784.00 max  4784.00 ms
+  socket 81: bound=None remote=0.0.0.0:5353 span=9278 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: n=    20 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 243.00 p90 997.00 p99 4785.00 max  4785.00 ms
+  socket 74: bound=None remote=0.0.0.0:5353 span=2 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: no events
+  socket 75: bound=None remote=[::]:5353 span=2 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: no events
+== nl-opera-r1-A.json
+  socket 75: bound=None remote=0.0.0.0:57253 span=8890 ms
+    send: n= 15363 bytes=   16.74 MiB rate=   2.04 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1033.00 ms
+      bulk window:    16.63 MiB in   4.12 s =    4.03 MiB/s (14469 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1033.0 ms)
+      100ms bins MiB: [0.0, 2.35, 0.02, 0.06, 0.05, 1.37, 4.2, 4.03, 3.64, 0.9]
+    recv: n=  8286 bytes=    0.47 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1127.00 ms
+  socket 20: bound=None remote=[2001:4860:4860::8888]:443 span=1 ms
+    send: no events
+    recv: no events
+  socket 70: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 77: bound=None remote=[::]:57254 span=0 ms
+    send: no events
+    recv: no events
+  socket 84: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 113: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+== nl-opera-r1-B.json
+  socket 77: bound=None remote=0.0.0.0:54802 span=8220 ms
+    send: n=  8286 bytes=    0.47 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1127.00 ms
+    recv: n= 15363 bytes=   16.74 MiB rate=   2.04 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1033.00 ms
+      bulk window:    16.63 MiB in   4.12 s =    4.03 MiB/s (14469 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1033.0 ms)
+      100ms bins MiB: [0.0, 2.35, 0.02, 0.06, 0.05, 1.37, 4.2, 4.04, 3.64, 0.9]
+  socket 20: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 72: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 79: bound=None remote=[::]:54803 span=0 ms
+    send: no events
+    recv: no events
+  socket 86: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 110: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+== nl-opera-r2-A.json
+  socket 75: bound=None remote=0.0.0.0:53092 span=8859 ms
+    send: n= 15306 bytes=   16.74 MiB rate=   2.09 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1032.00 ms
+      bulk window:    16.62 MiB in   5.03 s =    3.30 MiB/s (14439 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1032.0 ms)
+      100ms bins MiB: [0.0, 2.07, 0.16, 0.07, 0.07, 0.04, 0.05, 0.04, 0.01, 1.45, 4.04, 3.77, 3.65, 1.19]
+    recv: n=  8256 bytes=    0.47 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1110.00 ms
+  socket 20: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 70: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 77: bound=None remote=[::]:53093 span=0 ms
+    send: no events
+    recv: no events
+  socket 84: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+== nl-opera-r2-B.json
+  socket 77: bound=None remote=0.0.0.0:62394 span=8227 ms
+    send: n=  8257 bytes=    0.47 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1110.00 ms
+    recv: n= 15306 bytes=   16.74 MiB rate=   2.09 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1032.00 ms
+      bulk window:    16.62 MiB in   5.03 s =    3.30 MiB/s (14439 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1032.0 ms)
+      100ms bins MiB: [0.0, 2.07, 0.16, 0.07, 0.07, 0.04, 0.05, 0.04, 0.01, 1.45, 4.04, 3.77, 3.65, 1.19]
+  socket 20: bound=None remote=[2001:4860:4860::8888]:443 span=1 ms
+    send: no events
+    recv: no events
+  socket 72: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 79: bound=None remote=[::]:62395 span=0 ms
+    send: no events
+    recv: no events
+  socket 86: bound=None remote=[2001:4860:4860::8888]:443 span=1 ms
+    send: no events
+    recv: no events
+== nl-smoke-r1-A.json
+  socket 77: bound=None remote=0.0.0.0:53900 span=7635 ms
+    send: n=  7928 bytes=    8.39 MiB rate=   1.20 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1034.00 ms
+      bulk window:     8.31 MiB in   3.97 s =    2.09 MiB/s (7215 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1034.0 ms)
+      100ms bins MiB: [0.0, 2.24, 0.02, 0.13, 0.13, 0.18, 2.41, 3.18]
+    recv: n=  4569 bytes=    0.30 MiB rate=   0.04 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1127.00 ms
+  socket 14: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 79: bound=None remote=[::]:53901 span=0 ms
+    send: no events
+    recv: no events
+  socket 86: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+== nl-smoke-r1-B.json
+  socket 78: bound=None remote=0.0.0.0:56555 span=7210 ms
+    send: n=  4570 bytes=    0.30 MiB rate=   0.04 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1127.00 ms
+    recv: n=  7928 bytes=    8.39 MiB rate=   1.20 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1034.00 ms
+      bulk window:     8.31 MiB in   3.97 s =    2.09 MiB/s (7215 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1034.0 ms)
+      100ms bins MiB: [0.0, 2.24, 0.02, 0.13, 0.13, 0.18, 2.41, 3.18]
+  socket 14: bound=None remote=[2001:4860:4860::8888]:443 span=1 ms
+    send: no events
+    recv: no events
+  socket 80: bound=None remote=[::]:56556 span=0 ms
+    send: no events
+    recv: no events
+  socket 87: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+== nl-edge-r1-A.json
+  socket 97: bound=None remote=0.0.0.0:56304 span=8521 ms
+    send: n= 15155 bytes=   16.73 MiB rate=   2.09 MiB/s | gaps p50   0.00 p90   1.00 p99    1.00 max  1030.00 ms
+      bulk window:    16.66 MiB in   5.20 s =    3.20 MiB/s (14452 packets, gaps p50 0.00 p90 1.00 p99 1.00 max 1030.0 ms)
+      100ms bins MiB: [0.0, 0.51, 0.51, 0.52, 0.43, 0.4, 0.5, 0.5, 0.54, 0.54, 0.55, 0.54, 0.55, 0.55, 0.55, 0.56, 0.55, 0.55, 0.56, 0.53, 0.5, 0.5, 0.53, 0.5, 0.52, 0.54, 0.54, 0.54, 0.52, 0.45, 0.52, 0.53, 0.5, 0.02]
+    recv: n=  8121 bytes=    0.46 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   1.00 p99    1.00 max  1106.00 ms
+  socket 127: bound=None remote=40.99.204.146:443 span=6602 ms
+    send: n=    20 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50   2.00 p90 211.00 p99 5957.00 max  5957.00 ms
+      bulk window:     0.00 MiB in   0.14 s =    0.03 MiB/s (4 packets, gaps p50 1.00 p90 72.00 p99 72.00 max 72.0 ms)
+      100ms bins MiB: [0.0, 0.0]
+    recv: n=    18 bytes=    0.01 MiB rate=   0.03 MiB/s | gaps p50   0.00 p90  93.00 p99  249.00 max   249.00 ms
+      bulk window:     0.01 MiB in   0.46 s =    0.03 MiB/s (12 packets, gaps p50 0.00 p90 73.00 p99 249.00 max 249.0 ms)
+      100ms bins MiB: [0.01, 0.0, 0.0, 0.0]
+  socket 62: bound=None remote=139.45.206.179:443 span=9704 ms
+    send: n=    34 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50  29.00 p90 101.00 p99 6357.00 max  6357.00 ms
+      bulk window:     0.00 MiB in   0.32 s =    0.01 MiB/s (4 packets, gaps p50 3.00 p90 60.00 p99 68.00 max 68.0 ms)
+      100ms bins MiB: [0.0, 0.0]
+    recv: n=    41 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50   1.00 p90  96.00 p99 1801.00 max  1801.00 ms
+      bulk window:     0.01 MiB in   3.16 s =    0.00 MiB/s (11 packets, gaps p50 0.00 p90 96.00 p99 1801.00 max 1801.0 ms)
+      100ms bins MiB: [0.01, 0.0, 0.0, 0.0, 0.0]
+  socket 21: bound=None remote=[2603:1020:201:10::10f]:443 span=1 ms
+    send: no events
+    recv: no events
+  socket 99: bound=None remote=[::]:56305 span=0 ms
+    send: no events
+    recv: no events
+  socket 124: bound=None remote=[2603:1020:201:10::10f]:443 span=0 ms
+    send: no events
+    recv: no events
+== nl-edge-r1-B.json
+  socket 99: bound=None remote=0.0.0.0:58922 span=8217 ms
+    send: n=  8122 bytes=    0.46 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   1.00 p99    1.00 max  1106.00 ms
+    recv: n= 15155 bytes=   16.73 MiB rate=   2.09 MiB/s | gaps p50   0.00 p90   1.00 p99    1.00 max  1030.00 ms
+      bulk window:    16.66 MiB in   5.20 s =    3.20 MiB/s (14452 packets, gaps p50 0.00 p90 1.00 p99 1.00 max 1030.0 ms)
+      100ms bins MiB: [0.0, 0.51, 0.51, 0.52, 0.43, 0.4, 0.5, 0.5, 0.54, 0.54, 0.55, 0.54, 0.55, 0.55, 0.55, 0.56, 0.55, 0.55, 0.56, 0.53, 0.5, 0.5, 0.53, 0.5, 0.52, 0.54, 0.54, 0.54, 0.52, 0.45, 0.52, 0.53, 0.5, 0.02]
+  socket 129: bound=None remote=40.99.204.146:443 span=6407 ms
+    send: n=    20 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50   1.00 p90 145.00 p99 5803.00 max  5803.00 ms
+      bulk window:     0.00 MiB in   0.18 s =    0.03 MiB/s (4 packets, gaps p50 1.00 p90 97.00 p99 97.00 max 97.0 ms)
+      100ms bins MiB: [0.0, 0.0]
+    recv: n=    19 bytes=    0.01 MiB rate=   0.03 MiB/s | gaps p50   0.00 p90  97.00 p99  171.00 max   171.00 ms
+      bulk window:     0.01 MiB in   0.41 s =    0.03 MiB/s (13 packets, gaps p50 0.00 p90 97.00 p99 171.00 max 171.0 ms)
+      100ms bins MiB: [0.01, 0.0, 0.0, 0.0]
+  socket 36: bound=None remote=139.45.206.179:443 span=9533 ms
+    send: n=    36 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50  28.00 p90 122.00 p99 6080.00 max  6080.00 ms
+      bulk window:     0.00 MiB in   0.35 s =    0.01 MiB/s (4 packets, gaps p50 1.00 p90 70.00 p99 122.00 max 122.0 ms)
+      100ms bins MiB: [0.0, 0.0]
+    recv: n=    44 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50   1.00 p90 114.00 p99 1870.00 max  1870.00 ms
+      bulk window:     0.01 MiB in   3.31 s =    0.00 MiB/s (11 packets, gaps p50 1.00 p90 114.00 p99 1870.00 max 1870.0 ms)
+      100ms bins MiB: [0.01, 0.0, 0.0, 0.0, 0.0]
+  socket 21: bound=None remote=[2603:1020:201:10::10f]:443 span=1 ms
+    send: no events
+    recv: no events
+  socket 101: bound=None remote=[::]:58923 span=0 ms
+    send: no events
+    recv: no events
+  socket 126: bound=None remote=[2603:1020:201:10::10f]:443 span=0 ms
+    send: no events
+    recv: no events
+== nl-edge-r2-A.json
+  socket 100: bound=None remote=0.0.0.0:51329 span=8547 ms
+    send: n= 15143 bytes=   16.73 MiB rate=   2.09 MiB/s | gaps p50   0.00 p90   1.00 p99    1.00 max  1030.00 ms
+      bulk window:    16.66 MiB in   4.69 s =    3.55 MiB/s (14452 packets, gaps p50 0.00 p90 1.00 p99 1.00 max 1030.0 ms)
+      100ms bins MiB: [0.0, 0.68, 0.54, 0.57, 0.44, 0.56, 0.65, 0.65, 0.63, 0.62, 0.65, 0.67, 0.59, 0.62, 0.57, 0.66, 0.63, 0.61, 0.61, 0.68, 0.64, 0.63, 0.65, 0.63, 0.61, 0.65, 0.65, 0.56]
+    recv: n=  8151 bytes=    0.46 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   1.00 p99    1.00 max  1123.00 ms
+  socket 130: bound=None remote=40.99.204.226:443 span=6454 ms
+    send: n=    24 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50   1.00 p90  93.00 p99 5864.00 max  5864.00 ms
+      bulk window:     0.00 MiB in   0.14 s =    0.03 MiB/s (4 packets, gaps p50 0.00 p90 73.00 p99 73.00 max 73.0 ms)
+      100ms bins MiB: [0.0, 0.0]
+    recv: n=    21 bytes=    0.01 MiB rate=   0.03 MiB/s | gaps p50   0.00 p90  93.00 p99  193.00 max   193.00 ms
+      bulk window:     0.01 MiB in   0.40 s =    0.03 MiB/s (13 packets, gaps p50 0.00 p90 73.00 p99 193.00 max 193.0 ms)
+      100ms bins MiB: [0.01, 0.0, 0.0, 0.0]
+  socket 62: bound=None remote=139.45.207.178:443 span=9563 ms
+    send: n=    34 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50  31.00 p90 125.00 p99 6190.00 max  6190.00 ms
+      bulk window:     0.01 MiB in   0.27 s =    0.02 MiB/s (5 packets, gaps p50 1.00 p90 47.00 p99 67.00 max 67.0 ms)
+      100ms bins MiB: [0.0, 0.0]
+    recv: n=    40 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50   1.00 p90  86.00 p99 1931.00 max  1931.00 ms
+      bulk window:     0.01 MiB in   3.15 s =    0.00 MiB/s (11 packets, gaps p50 1.00 p90 82.00 p99 1931.00 max 1931.0 ms)
+      100ms bins MiB: [0.01, 0.0, 0.0, 0.0, 0.0]
+  socket 21: bound=None remote=[2603:1020:201:10::10f]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 102: bound=None remote=[::]:51330 span=0 ms
+    send: no events
+    recv: no events
+  socket 127: bound=None remote=[2603:1020:201:10::10f]:443 span=0 ms
+    send: no events
+    recv: no events
+== nl-edge-r2-B.json
+  socket 99: bound=None remote=0.0.0.0:56785 span=8224 ms
+    send: n=  8152 bytes=    0.46 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   1.00 p99    1.00 max  1123.00 ms
+    recv: n= 15143 bytes=   16.73 MiB rate=   2.09 MiB/s | gaps p50   0.00 p90   1.00 p99    1.00 max  1031.00 ms
+      bulk window:    16.66 MiB in   4.69 s =    3.55 MiB/s (14452 packets, gaps p50 0.00 p90 1.00 p99 1.00 max 1031.0 ms)
+      100ms bins MiB: [0.0, 0.68, 0.54, 0.57, 0.44, 0.55, 0.65, 0.65, 0.63, 0.62, 0.65, 0.67, 0.59, 0.62, 0.57, 0.66, 0.63, 0.61, 0.61, 0.68, 0.64, 0.63, 0.65, 0.63, 0.61, 0.65, 0.65, 0.56]
+  socket 129: bound=None remote=40.99.204.226:443 span=6265 ms
+    send: n=    23 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50   1.00 p90  72.00 p99 5543.00 max  5543.00 ms
+      bulk window:     0.00 MiB in   0.15 s =    0.03 MiB/s (4 packets, gaps p50 0.00 p90 72.00 p99 72.00 max 72.0 ms)
+      100ms bins MiB: [0.0, 0.0]
+    recv: n=    19 bytes=    0.01 MiB rate=   0.02 MiB/s | gaps p50   1.00 p90  72.00 p99  373.00 max   373.00 ms
+      bulk window:     0.01 MiB in   0.59 s =    0.02 MiB/s (13 packets, gaps p50 1.00 p90 72.00 p99 373.00 max 373.0 ms)
+      100ms bins MiB: [0.01, 0.0, 0.0, 0.01]
+  socket 36: bound=None remote=139.45.207.178:443 span=9420 ms
+    send: n=    35 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50  15.00 p90 127.00 p99 6081.00 max  6081.00 ms
+      bulk window:     0.00 MiB in   0.35 s =    0.01 MiB/s (4 packets, gaps p50 0.00 p90 66.00 p99 127.00 max 127.0 ms)
+      100ms bins MiB: [0.0, 0.0]
+    recv: n=    40 bytes=    0.01 MiB rate=   0.00 MiB/s | gaps p50   0.00 p90  96.00 p99 1872.00 max  1872.00 ms
+      bulk window:     0.01 MiB in   3.22 s =    0.00 MiB/s (11 packets, gaps p50 0.00 p90 96.00 p99 1872.00 max 1872.0 ms)
+      100ms bins MiB: [0.01, 0.0, 0.0, 0.0, 0.0]
+  socket 21: bound=None remote=[2603:1020:201:10::10f]:443 span=1 ms
+    send: no events
+    recv: no events
+  socket 101: bound=None remote=[::]:56786 span=0 ms
+    send: no events
+    recv: no events
+  socket 126: bound=None remote=[2603:1020:201:10::10f]:443 span=0 ms
+    send: no events
+    recv: no events
+== nl-opera-mdns-r1-A.json
+  socket 75: bound=None remote=0.0.0.0:49418 span=8705 ms
+    send: n= 15200 bytes=   16.74 MiB rate=   2.09 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1070.00 ms
+      bulk window:    16.65 MiB in   4.62 s =    3.60 MiB/s (14460 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1070.0 ms)
+      100ms bins MiB: [0.0, 0.08, 2.15, 0.03, 0.14, 0.03, 0.08, 0.15, 3.17, 3.32, 3.43, 3.43, 0.64]
+    recv: n=  8201 bytes=    0.47 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1134.00 ms
+  socket 81: bound=None remote=0.0.0.0:5353 span=8134 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.06 MiB/s | gaps p50   2.00 p90   2.00 p99    2.00 max     2.00 ms
+    recv: n=    23 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50  94.00 p90 994.00 p99 2475.00 max  2475.00 ms
+  socket 82: bound=None remote=[::]:5353 span=8135 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.06 MiB/s | gaps p50   2.00 p90   2.00 p99    2.00 max     2.00 ms
+    recv: n=    22 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50  94.00 p90 994.00 p99 2476.00 max  2476.00 ms
+  socket 85: bound=None remote=0.0.0.0:5353 span=8135 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: n=    15 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 312.00 p90 994.00 p99 3831.00 max  3831.00 ms
+  socket 78: bound=None remote=0.0.0.0:5353 span=2 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: no events
+  socket 79: bound=None remote=[::]:5353 span=2 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: no events
+== nl-opera-mdns-r1-B.json
+  socket 104: bound=None remote=0.0.0.0:64680 span=8216 ms
+    send: n=  8202 bytes=    0.47 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1134.00 ms
+    recv: n= 15200 bytes=   16.74 MiB rate=   2.09 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1070.00 ms
+      bulk window:    16.65 MiB in   4.62 s =    3.60 MiB/s (14460 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1070.0 ms)
+      100ms bins MiB: [0.0, 0.08, 2.15, 0.03, 0.14, 0.03, 0.08, 0.15, 3.17, 3.32, 3.43, 3.43, 0.64]
+  socket 94: bound=None remote=0.0.0.0:5353 span=8299 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: n=    28 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50  10.00 p90 994.00 p99 2476.00 max  2476.00 ms
+  socket 95: bound=None remote=[::]:5353 span=8299 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: n=    27 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50  14.00 p90 995.00 p99 2476.00 max  2476.00 ms
+  socket 98: bound=None remote=0.0.0.0:5353 span=8299 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.06 MiB/s | gaps p50   2.00 p90   2.00 p99    2.00 max     2.00 ms
+    recv: n=    20 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 156.00 p90 994.00 p99 3830.00 max  3830.00 ms
+  socket 91: bound=None remote=0.0.0.0:5353 span=2 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.06 MiB/s | gaps p50   2.00 p90   2.00 p99    2.00 max     2.00 ms
+    recv: no events
+  socket 92: bound=None remote=[::]:5353 span=2 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.06 MiB/s | gaps p50   2.00 p90   2.00 p99    2.00 max     2.00 ms
+    recv: no events
+== nl-opera-mdns-r2-A.json
+  socket 94: bound=None remote=0.0.0.0:60538 span=8591 ms
+    send: n= 15350 bytes=   16.74 MiB rate=   2.09 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1028.00 ms
+      bulk window:    16.66 MiB in   4.44 s =    3.75 MiB/s (14478 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1028.0 ms)
+      100ms bins MiB: [0.0, 0.01, 2.3, 0.02, 0.03, 0.11, 0.07, 0.94, 5.51, 5.4, 2.27]
+    recv: n=  8293 bytes=    0.48 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1121.00 ms
+  socket 100: bound=None remote=0.0.0.0:5353 span=8131 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: n=    15 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 422.00 p90 996.00 p99 3716.00 max  3716.00 ms
+  socket 101: bound=None remote=[::]:5353 span=8131 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: n=    15 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 421.00 p90 996.00 p99 3716.00 max  3716.00 ms
+  socket 104: bound=None remote=0.0.0.0:5353 span=8131 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: n=    15 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 421.00 p90 996.00 p99 3716.00 max  3716.00 ms
+  socket 97: bound=None remote=0.0.0.0:5353 span=2 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: no events
+  socket 98: bound=None remote=[::]:5353 span=2 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: no events
+== nl-opera-mdns-r2-B.json
+  socket 106: bound=None remote=0.0.0.0:56580 span=8215 ms
+    send: n=  8294 bytes=    0.48 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1121.00 ms
+    recv: n= 15350 bytes=   16.74 MiB rate=   2.09 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1028.00 ms
+      bulk window:    16.66 MiB in   4.44 s =    3.75 MiB/s (14478 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1028.0 ms)
+      100ms bins MiB: [0.0, 0.01, 2.3, 0.02, 0.03, 0.11, 0.07, 0.94, 5.51, 5.4, 2.27]
+  socket 96: bound=None remote=0.0.0.0:5353 span=8383 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.06 MiB/s | gaps p50   2.00 p90   2.00 p99    2.00 max     2.00 ms
+    recv: n=    20 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 245.00 p90 996.00 p99 3716.00 max  3716.00 ms
+  socket 97: bound=None remote=[::]:5353 span=8383 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: n=    20 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 244.00 p90 997.00 p99 3716.00 max  3716.00 ms
+  socket 100: bound=None remote=0.0.0.0:5353 span=8383 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: n=    20 bytes=    0.00 MiB rate=   0.00 MiB/s | gaps p50 244.00 p90 996.00 p99 3716.00 max  3716.00 ms
+  socket 93: bound=None remote=0.0.0.0:5353 span=1 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: no events
+  socket 94: bound=None remote=[::]:5353 span=1 ms
+    send: n=     2 bytes=    0.00 MiB rate=   0.11 MiB/s | gaps p50   1.00 p90   1.00 p99    1.00 max     1.00 ms
+    recv: no events
+== nl-opera-r1-A.json
+  socket 94: bound=None remote=0.0.0.0:56500 span=9639 ms
+    send: n= 15656 bytes=   16.76 MiB rate=   1.86 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1049.00 ms
+      bulk window:    16.60 MiB in   5.74 s =    2.89 MiB/s (14433 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1049.0 ms)
+      100ms bins MiB: [0.0, 2.53, 0.04, 0.11, 0.05, 0.04, 0.07, 0.1, 0.04, 2.26, 4.81, 4.66, 1.88]
+    recv: n=  8526 bytes=    0.50 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1126.00 ms
+  socket 20: bound=None remote=[2001:4860:4860::8888]:443 span=1 ms
+    send: no events
+    recv: no events
+  socket 68: bound=None remote=[2001:4860:4860::8888]:443 span=1 ms
+    send: no events
+    recv: no events
+  socket 96: bound=None remote=[::]:56501 span=0 ms
+    send: no events
+    recv: no events
+== nl-opera-r1-B.json
+  socket 94: bound=None remote=0.0.0.0:63140 span=9008 ms
+    send: n=  8526 bytes=    0.50 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1126.00 ms
+    recv: n= 15656 bytes=   16.76 MiB rate=   1.86 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1049.00 ms
+      bulk window:    16.60 MiB in   5.74 s =    2.89 MiB/s (14433 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1049.0 ms)
+      100ms bins MiB: [0.0, 2.53, 0.0, 0.04, 0.11, 0.05, 0.04, 0.07, 0.1, 0.04, 2.31, 4.82, 4.65, 1.83]
+  socket 20: bound=None remote=[2001:4860:4860::8888]:443 span=1 ms
+    send: no events
+    recv: no events
+  socket 83: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 96: bound=None remote=[::]:63141 span=0 ms
+    send: no events
+    recv: no events
+  socket 103: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+== nl-opera-r2-A.json
+  socket 94: bound=None remote=0.0.0.0:56139 span=9806 ms
+    send: n= 17154 bytes=   16.83 MiB rate=   1.87 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1045.00 ms
+      bulk window:    16.64 MiB in   5.39 s =    3.09 MiB/s (14500 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1045.0 ms)
+      100ms bins MiB: [0.0, 2.22, 0.04, 0.02, 0.03, 0.08, 0.09, 0.06, 0.41, 0.53, 0.49, 0.55, 2.1, 3.49, 3.4, 3.13]
+    recv: n= 11043 bytes=    0.74 MiB rate=   0.08 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1125.00 ms
+  socket 20: bound=None remote=[2001:4860:4860::8888]:443 span=1 ms
+    send: no events
+    recv: no events
+  socket 68: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 96: bound=None remote=[::]:56140 span=0 ms
+    send: no events
+    recv: no events
+== nl-opera-r2-B.json
+  socket 97: bound=None remote=0.0.0.0:50262 span=9225 ms
+    send: n= 11044 bytes=    0.74 MiB rate=   0.08 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1125.00 ms
+    recv: n= 17154 bytes=   16.83 MiB rate=   1.87 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1045.00 ms
+      bulk window:    16.64 MiB in   5.39 s =    3.09 MiB/s (14500 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1045.0 ms)
+      100ms bins MiB: [0.0, 2.22, 0.04, 0.02, 0.03, 0.08, 0.09, 0.06, 0.41, 0.53, 0.49, 0.55, 2.1, 3.49, 3.4, 3.13]
+  socket 20: bound=None remote=[2001:4860:4860::8888]:443 span=1 ms
+    send: no events
+    recv: no events
+  socket 88: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 99: bound=None remote=[::]:50263 span=0 ms
+    send: no events
+    recv: no events
+  socket 106: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events

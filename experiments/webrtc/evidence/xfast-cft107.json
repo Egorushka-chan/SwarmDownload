@@ -1,0 +1,1650 @@
+{
+ "schema": "dc-matrix/2",
+ "tag": "xfast-cft107",
+ "generatedUtc": "2026-12-09T15:49:00+00:00",
+ "config": {
+  "mibPerDirection": 16.0,
+  "frameBytes": 65536,
+  "highWaterBytes": 1048576,
+  "throttleFlags": [
+   "--no-first-run",
+   "--disable-background-timer-throttling",
+   "--disable-renderer-backgrounding",
+   "--disable-backgrounding-occluded-windows",
+   "--disable-features=msEdgeFirstRunExperience,WebRtcHideLocalIpsWithMdns"
+  ],
+  "states": {
+   "A": "foreground",
+   "B": "background"
+  },
+  "directions": {
+   "A": [
+    "B"
+   ]
+  },
+  "ctlMode": "separate",
+  "ctlPings": "both",
+  "iface": {
+   "A": "",
+   "B": ""
+  },
+  "realIps": true,
+  "statsIntervalSeconds": 5.0
+ },
+ "systemStart": {
+  "availableMiB": 41916.8,
+  "usedPercent": 35.1,
+  "swapUsedMiB": 196.0
+ },
+ "llmProcessesStart": [],
+ "runs": [
+  {
+   "versions": {
+    "A": {
+     "executable": "experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe",
+     "product": "Chrome/158.0.8127.107",
+     "revision": "@03768130ff041b65ae5b9ec12e4f1902756ffb44",
+     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+    },
+    "B": {
+     "executable": "experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe",
+     "product": "Chrome/158.0.8127.107",
+     "revision": "@03768130ff041b65ae5b9ec12e4f1902756ffb44",
+     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+    }
+   },
+   "processes": {
+    "A": [
+     {
+      "pid": 7444,
+      "name": "chrome.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 31.9,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-A --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=7 --launch-time-ticks=23217017486 --metrics-shmem-handle=3616,i,12087612886275507173,17887678134984522498,1572864 --field-trial-handle=1964,i,10437149823123248421,14665616508800704272,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=WebRtcHideLocalIpsWithMdns,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1980,i,9154607336835860191,16371612805557497445,4 --trace-process-track-uuid=3190708992871164437 --mojo-platform-channel-handle=3624 /prefetch:1"
+     },
+     {
+      "pid": 28192,
+      "name": "chrome.exe",
+      "isParent": true,
+      "type": "browser",
+      "rssMiB": 142.7,
+      "cmdline": "experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --no-f"
+     },
+     {
+      "pid": 35768,
+      "name": "chrome.exe",
+      "isParent": false,
+      "type": "utility",
+      "rssMiB": 19.6,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --type=utility --utility-sub-type=storage.mojom.StorageService --lang=ru --service-sandbox-type=service --no-sandbox --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-A --no-pre-read-main-dll --metrics-shmem-handle=2360,i,16136678503722047180,6724069017330311658,524288 --field-trial-handle=1964,i,10437149823123248421,14665616508800704272,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=WebRtcHideLocalIpsWithMdns,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1980,i,9154607336835860191,16371612805557497445,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2372 /prefetch:13"
+     },
+     {
+      "pid": 40016,
+      "name": "chrome.exe",
+      "isParent": false,
+      "type": "crashpad-handler",
+      "rssMiB": 10.3,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --type=crashpad-handler --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-A /prefetch:4 --monitor-self --monitor-self-argument=--type=crashpad-handler --monitor-self-argument=--user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-A --monitor-self-argument=/prefetch:4 --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=256,65568 --database=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-A\\Crashpad --annotation=plat=Win64 --annotation=prod=Google Chrome for Testing --annotation=ver=158.0.8127.107 --initial-client-data=0x138,0x13c,0x140,0xa8,0x144,0x7ffeb38cc540,0x7ffeb38cc550,0x7ffeb38cc560"
+     },
+     {
+      "pid": 43712,
+      "name": "chrome.exe",
+      "isParent": false,
+      "type": "utility",
+      "rssMiB": 35.3,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=ru --service-sandbox-type=none --no-sandbox --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-A --no-pre-read-main-dll --metrics-shmem-handle=2196,i,10496481428137323937,6316270189125200775,524288 --field-trial-handle=1964,i,10437149823123248421,14665616508800704272,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=WebRtcHideLocalIpsWithMdns,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1980,i,9154607336835860191,16371612805557497445,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2240 /prefetch:11"
+     },
+     {
+      "pid": 44908,
+      "name": "chrome.exe",
+      "isParent": false,
+      "type": "gpu-process",
+      "rssMiB": 121.8,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --type=gpu-process --gpu-recent-crash-count=0 --no-sandbox --disable-breakpad --enable-unsafe-swiftshader --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-A --no-pre-read-main-dll --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --metrics-shmem-handle=1888,i,10801942847728230356,14093084299731970194,262144 --field-trial-handle=1964,i,10437149823123248421,14665616508800704272,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=WebRtcHideLocalIpsWithMdns,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1980,i,9154607336835860191,16371612805557497445,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=1956 /prefetch:2"
+     },
+     {
+      "pid": 47808,
+      "name": "chrome.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 87.2,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --type=renderer --top-chrome-webui --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-A --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --launch-time-ticks=23216998535 --metrics-shmem-handle=3412,i,10758528899183984446,18107344612154854629,1572864 --field-trial-handle=1964,i,10437149823123248421,14665616508800704272,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=WebRtcHideLocalIpsWithMdns,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1980,i,9154607336835860191,16371612805557497445,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=3288 /prefetch:1"
+     },
+     {
+      "pid": 48064,
+      "name": "chrome.exe",
+      "isParent": false,
+      "type": "crashpad-handler",
+      "rssMiB": 9.3,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --type=crashpad-handler --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-A /prefetch:4 --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-A\\Crashpad --annotation=plat=Win64 --annotation=prod=Google Chrome for Testing --annotation=ver=158.0.8127.107 --initial-client-data=0x1f4,0x1f8,0x1fc,0x174,0x200,0x7ff68220d2a0,0x7ff68220d2b0,0x7ff68220d2c0"
+     },
+     {
+      "pid": 48660,
+      "name": "chrome.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 71.8,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-A --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --launch-time-ticks=23217021407 --metrics-shmem-handle=3644,i,714018682564250909,7257736482111149772,1572864 --field-trial-handle=1964,i,10437149823123248421,14665616508800704272,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=WebRtcHideLocalIpsWithMdns,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1980,i,9154607336835860191,16371612805557497445,4 --trace-process-track-uuid=3190708991934122588 --mojo-platform-channel-handle=3692 /prefetch:1"
+     }
+    ],
+    "B": [
+     {
+      "pid": 19704,
+      "name": "chrome.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 32.1,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-B --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=7 --launch-time-ticks=23217333134 --metrics-shmem-handle=3592,i,12243798445889350438,10234669283235978492,1572864 --field-trial-handle=1912,i,14320808419272036604,11203596112222907835,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=WebRtcHideLocalIpsWithMdns,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1920,i,10456763691036462208,12680038792987587591,4 --trace-process-track-uuid=3190708992871164437 --mojo-platform-channel-handle=3628 /prefetch:1"
+     },
+     {
+      "pid": 24072,
+      "name": "chrome.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 88.2,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --type=renderer --top-chrome-webui --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-B --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --launch-time-ticks=23217312221 --metrics-shmem-handle=3408,i,9419475276475310777,16823910904368522931,1572864 --field-trial-handle=1912,i,14320808419272036604,11203596112222907835,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=WebRtcHideLocalIpsWithMdns,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1920,i,10456763691036462208,12680038792987587591,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=3424 /prefetch:1"
+     },
+     {
+      "pid": 35976,
+      "name": "chrome.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 87.1,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-B --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --launch-time-ticks=23217338214 --metrics-shmem-handle=3648,i,8021484673503394994,4517633745160253450,1572864 --field-trial-handle=1912,i,14320808419272036604,11203596112222907835,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=WebRtcHideLocalIpsWithMdns,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1920,i,10456763691036462208,12680038792987587591,4 --trace-process-track-uuid=3190708991934122588 --mojo-platform-channel-handle=3708 /prefetch:1"
+     },
+     {
+      "pid": 36140,
+      "name": "chrome.exe",
+      "isParent": false,
+      "type": "utility",
+      "rssMiB": 35.2,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=ru --service-sandbox-type=none --no-sandbox --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-B --no-pre-read-main-dll --metrics-shmem-handle=2180,i,18183353378879432436,1738120740022140964,524288 --field-trial-handle=1912,i,14320808419272036604,11203596112222907835,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=WebRtcHideLocalIpsWithMdns,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1920,i,10456763691036462208,12680038792987587591,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2156 /prefetch:11"
+     },
+     {
+      "pid": 38268,
+      "name": "chrome.exe",
+      "isParent": false,
+      "type": "crashpad-handler",
+      "rssMiB": 9.6,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --type=crashpad-handler --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-B /prefetch:4 --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=232,65568 --database=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-B\\Crashpad --annotation=plat=Win64 --annotation=prod=Google Chrome for Testing --annotation=ver=158.0.8127.107 --initial-client-data=0x12c,0x130,0x134,0x108,0x138,0x7ffeb38cc540,0x7ffeb38cc550,0x7ffeb38cc560"
+     },
+     {
+      "pid": 39224,
+      "name": "chrome.exe",
+      "isParent": false,
+      "type": "utility",
+      "rssMiB": 19.6,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --type=utility --utility-sub-type=storage.mojom.StorageService --lang=ru --service-sandbox-type=service --no-sandbox --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-B --no-pre-read-main-dll --metrics-shmem-handle=2332,i,16181527916032821609,4250071509016143230,524288 --field-trial-handle=1912,i,14320808419272036604,11203596112222907835,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=WebRtcHideLocalIpsWithMdns,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1920,i,10456763691036462208,12680038792987587591,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2352 /prefetch:13"
+     },
+     {
+      "pid": 47736,
+      "name": "chrome.exe",
+      "isParent": false,
+      "type": "gpu-process",
+      "rssMiB": 110.4,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --type=gpu-process --gpu-recent-crash-count=0 --no-sandbox --disable-breakpad --enable-unsafe-swiftshader --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\xfast-cft107\\run-1\\profile-B --no-pre-read-main-dll --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --metrics-shmem-handle=1876,i,17936865605782672512,12374995591118321456,262144 --field-trial-handle=1912,i,14320808419272036604,11203596112222907835,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=WebRtcHideLocalIpsWithMdns,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1920,i,10456763691036462208,12680038792987587591,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=1904 /prefetch:2"
+     },
+     {
+      "pid": 48568,
+      "name": "chrome.exe",
+      "isParent": true,
+      "type": "browser",
+      "rssMiB": 143.0,
+      "cmdline": "experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --no-f"
+     }
+    ]
+   },
+   "browserCommandLines": {
+    "A": "experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --no-f",
+    "B": "experiments\\webrtc\\.local\\cft\\158.0.8127.107\\chrome-win64\\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --no-f"
+   },
+   "memoryEnd": {
+    "availableMiB": 41334.3,
+    "usedPercent": 36.0,
+    "swapUsedMiB": 195.7
+   },
+   "progressSeries": [
+    {
+     "t": 1796831344.667,
+     "conns": {
+      "A": {
+       "self": "A",
+       "conns": {
+        "B": {
+         "sent": 1114112,
+         "recv": 0,
+         "done": false
+        }
+       }
+      },
+      "B": {
+       "self": "B",
+       "conns": {
+        "A": {
+         "sent": 0,
+         "recv": 0,
+         "done": true
+        }
+       }
+      }
+     }
+    },
+    {
+     "t": 1796831345.685,
+     "conns": {
+      "A": {
+       "self": "A",
+       "conns": {
+        "B": {
+         "sent": 7208960,
+         "recv": 0,
+         "done": false
+        }
+       }
+      },
+      "B": {
+       "self": "B",
+       "conns": {
+        "A": {
+         "sent": 0,
+         "recv": 6553600,
+         "done": true
+        }
+       }
+      }
+     }
+    },
+    {
+     "t": 1796831346.687,
+     "conns": {
+      "A": {
+       "self": "A",
+       "conns": {
+        "B": {
+         "sent": 13893632,
+         "recv": 0,
+         "done": false
+        }
+       }
+      },
+      "B": {
+       "self": "B",
+       "conns": {
+        "A": {
+         "sent": 0,
+         "recv": 13107200,
+         "done": true
+        }
+       }
+      }
+     }
+    },
+    {
+     "t": 1796831347.689,
+     "conns": {
+      "A": {
+       "self": "A",
+       "conns": {
+        "B": {
+         "sent": 16777216,
+         "recv": 0,
+         "done": true
+        }
+       }
+      },
+      "B": {
+       "self": "B",
+       "conns": {
+        "A": {
+         "sent": 0,
+         "recv": 16777216,
+         "done": true
+        }
+       }
+      }
+     }
+    }
+   ],
+   "statsSeries": [
+    {
+     "t": 1796831344.667,
+     "stats": {
+      "A": {
+       "B": {
+        "types": {
+         "certificate": 2,
+         "candidate-pair": 1,
+         "data-channel": 2,
+         "local-candidate": 4,
+         "remote-candidate": 1,
+         "peer-connection": 1,
+         "transport": 1
+        },
+        "sctp": null,
+        "transports": [
+         {
+          "dtlsState": "connected"
+         }
+        ],
+        "pairs": [
+         {
+          "state": "succeeded",
+          "nominated": true,
+          "currentRoundTripTime": 0
+         }
+        ],
+        "channels": [
+         {
+          "label": "bench",
+          "state": "open",
+          "messagesSent": 17,
+          "messagesReceived": 0,
+          "bytesSent": 1114112,
+          "bytesReceived": 0
+         },
+         {
+          "label": "ctl",
+          "state": "open",
+          "messagesSent": 0,
+          "messagesReceived": 0,
+          "bytesSent": 0,
+          "bytesReceived": 0
+         }
+        ]
+       }
+      },
+      "B": {
+       "A": {
+        "types": {
+         "certificate": 2,
+         "candidate-pair": 1,
+         "data-channel": 2,
+         "local-candidate": 2,
+         "remote-candidate": 1,
+         "peer-connection": 1,
+         "transport": 1
+        },
+        "sctp": null,
+        "transports": [
+         {
+          "dtlsState": "connected"
+         }
+        ],
+        "pairs": [
+         {
+          "state": "succeeded",
+          "nominated": true,
+          "currentRoundTripTime": 0
+         }
+        ],
+        "channels": [
+         {
+          "label": "bench",
+          "state": "open",
+          "messagesSent": 0,
+          "messagesReceived": 1,
+          "bytesSent": 0,
+          "bytesReceived": 65536
+         },
+         {
+          "label": "ctl",
+          "state": "open",
+          "messagesSent": 0,
+          "messagesReceived": 0,
+          "bytesSent": 0,
+          "bytesReceived": 0
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "timedOut": false,
+   "dumps": {
+    "A": {
+     "self": "A",
+     "frameBytes": 65536,
+     "highWater": 1048576,
+     "totalBytes": 16777216,
+     "started": 3536.7999999970198,
+     "now": 9566.39999999851,
+     "visibility": [],
+     "lag": {
+      "count": 120,
+      "p50": -2.300000000745058,
+      "p90": 12,
+      "p99": 13.200000002980232,
+      "max": 13.300000000745058,
+      "samples": [
+       1,
+       3.800000000745058,
+       2.600000001490116,
+       -0.10000000149011612,
+       -3.599999997764826,
+       -0.8000000007450581,
+       -2.5,
+       12.599999997764826,
+       -10.099999997764826,
+       5.199999999254942,
+       -2.600000001490116,
+       -1.7999999970197678,
+       -2.7000000029802322,
+       -0.09999999776482582,
+       12.199999999254942,
+       -7.199999999254942,
+       2.099999997764826,
+       -2.699999999254942,
+       -3.800000000745058,
+       -1.3999999985098839,
+       1.6000000014901161,
+       0.5,
+       5,
+       -2.7000000029802322,
+       -1.8999999985098839,
+       -2.199999999254942,
+       11.300000000745058,
+       -10.800000000745058,
+       2,
+       -0.9000000022351742,
+       6,
+       -1.699999999254942,
+       -5.099999997764826,
+       1.5999999977648258,
+       -2.399999998509884,
+       4.899999998509884,
+       5.199999999254942,
+       -10.199999999254942,
+       4.100000001490116,
+       -2.699999999254942,
+       1.3999999985098839,
+       8.399999998509884,
+       -9.899999998509884,
+       4.399999998509884,
+       -3.2999999970197678,
+       5.099999997764826,
+       -2.899999998509884,
+       -4.699999999254942,
+       5.299999997019768,
+       -3.899999998509884,
+       5.600000001490116,
+       2.899999998509884,
+       -3.600000001490116,
+       -2.2999999970197678,
+       -3.7000000029802322,
+       12.700000002980232,
+       -3.400000002235174,
+       -2.199999999254942,
+       -3.199999999254942,
+       -3.5,
+       12,
+       -3.400000002235174,
+       -2.599999997764826,
+       -3.900000002235174,
+       13.200000002980232,
+       -3.300000000745058,
+       -2.600000001490116,
+       -2.300000000745058,
+       -3,
+       -2,
+       11.100000001490116,
+       -3.399999998509884,
+       -3.400000002235174,
+       -2.800000000745058,
+       -3.199999999254942,
+       12.400000002235174,
+       -3.100000001490116,
+       -1.3999999985098839,
+       -3.300000000745058,
+       -2.900000002235174,
+       -2.2999999970197678,
+       13.199999999254942,
+       -3.300000000745058,
+       -3.300000000745058,
+       -3.599999997764826,
+       -3.5,
+       12.699999999254942,
+       -2.699999999254942,
+       -2.900000002235174,
+       -1.800000000745058,
+       -2,
+       11.800000000745058,
+       -1.800000000745058,
+       -2,
+       -2.899999998509884,
+       -3.300000000745058,
+       -4.399999998509884,
+       12.899999998509884,
+       -2.800000000745058,
+       -2.199999999254942,
+       -3.199999999254942,
+       -3,
+       13.300000000745058,
+       -2.300000000745058,
+       -2.300000000745058,
+       -1.800000000745058,
+       -2.2999999970197678,
+       -1.800000000745058,
+       -2.699999999254942,
+       12.699999999254942,
+       -3.5,
+       -2.300000000745058,
+       -4.600000001490116,
+       -3.2999999970197678,
+       10.899999998509884,
+       -2.699999999254942,
+       -2.800000000745058,
+       -2.899999998509884,
+       -2.800000000745058,
+       12.399999998509884
+      ]
+     },
+     "longtasks": {
+      "count": 0,
+      "totalMs": 0,
+      "maxMs": null,
+      "samples": []
+     },
+     "conns": {
+      "B": {
+       "openAt": 1537.7999999970198,
+       "closeAt": 0,
+       "sctpMaxMessageSize": 262144,
+       "frameUsed": 65536,
+       "route": [
+        {
+         "localCandidateType": "host",
+         "remoteCandidateType": "host",
+         "localIp": "10.10.67.251",
+         "localPort": 55958,
+         "localNetworkType": "unknown",
+         "remoteIp": "10.10.67.251",
+         "remotePort": 63652,
+         "protocol": null,
+         "relayProtocol": null,
+         "currentRoundTripTime": 0,
+         "availableOutgoingBitrate": null
+        }
+       ],
+       "gatheredLocal": [
+        {
+         "address": "::",
+         "port": 55959,
+         "candidateType": "host",
+         "networkType": "unknown"
+        },
+        {
+         "address": "10.10.67.251",
+         "port": 55958,
+         "candidateType": "host",
+         "networkType": "unknown"
+        },
+        {
+         "address": "::",
+         "port": 9,
+         "candidateType": "host",
+         "networkType": "unknown"
+        },
+        {
+         "address": "0.0.0.0",
+         "port": 9,
+         "candidateType": "host",
+         "networkType": "unknown"
+        }
+       ],
+       "ctl": {
+        "pingsSent": 24,
+        "pongsGot": 24,
+        "pingsGot": 24,
+        "rttP50": 0.5,
+        "rttP90": 147.5,
+        "rttP99": 149.10000000149012,
+        "rttMax": 149.10000000149012,
+        "rttSamples": [
+         121.39999999850988,
+         132.60000000149012,
+         128.39999999850988,
+         129.69999999925494,
+         148.30000000074506,
+         149.10000000149012,
+         130.09999999776483,
+         134.79999999701977,
+         147.5,
+         83,
+         0.4000000022351742,
+         0.3999999985098839,
+         0.5,
+         0.20000000298023224,
+         0.4000000022351742,
+         0.4000000022351742,
+         0.5999999977648258,
+         0.30000000074505806,
+         0.3999999985098839,
+         0.4000000022351742,
+         0.5,
+         0.3999999985098839,
+         0.5,
+         0.4000000022351742
+        ]
+       },
+       "send": {
+        "bytes": 16777216,
+        "frames": 256,
+        "durationMs": 2465.400000002235,
+        "rateMibPerSecond": 6.489819096286808,
+        "bpWaitMs": 2463.799999989569,
+        "bpWaits": 26,
+        "bpMaxMs": 113.10000000149012,
+        "bpDrainBytes": 15924312,
+        "bpDrainRateMibPerSecond": 6.1638961607696,
+        "done": true,
+        "bufferedSeries": [
+         [
+          3641.599999997765,
+          1066976
+         ],
+         [
+          3744.099999997765,
+          1058668
+         ],
+         [
+          3839.7999999970198,
+          1096736
+         ],
+         [
+          3949.7999999970198,
+          1099328
+         ],
+         [
+          4044.89999999851,
+          611964
+         ],
+         [
+          4140.5,
+          535608
+         ],
+         [
+          4237.699999999255,
+          1085584
+         ],
+         [
+          4342.699999999255,
+          973120
+         ],
+         [
+          4442.099999997765,
+          962536
+         ],
+         [
+          4536.89999999851,
+          840684
+         ],
+         [
+          4639.099999997765,
+          787820
+         ],
+         [
+          4741.29999999702,
+          769056
+         ],
+         [
+          4837.199999999255,
+          758400
+         ],
+         [
+          4937.699999999255,
+          737256
+         ],
+         [
+          5038.79999999702,
+          779332
+         ],
+         [
+          5143.099999997765,
+          564476
+         ],
+         [
+          5239.599999997765,
+          738040
+         ],
+         [
+          5342.099999997765,
+          965080
+         ],
+         [
+          5437.199999999255,
+          951052
+         ],
+         [
+          5538.5,
+          951404
+         ],
+         [
+          5648.29999999702,
+          849188
+         ],
+         [
+          5742.79999999702,
+          988064
+         ],
+         [
+          5844.599999997765,
+          853292
+         ],
+         [
+          5937,
+          983960
+         ],
+         [
+          6038.39999999851,
+          644264
+         ],
+         [
+          6146.89999999851,
+          0
+         ],
+         [
+          6241,
+          0
+         ],
+         [
+          6350,
+          0
+         ],
+         [
+          6444.39999999851,
+          0
+         ],
+         [
+          6537.699999999255,
+          0
+         ],
+         [
+          6646.29999999702,
+          0
+         ],
+         [
+          6739.79999999702,
+          0
+         ],
+         [
+          6849.699999999255,
+          0
+         ],
+         [
+          6944.79999999702,
+          0
+         ],
+         [
+          7039.79999999702,
+          0
+         ],
+         [
+          7147.5,
+          0
+         ],
+         [
+          7241.29999999702,
+          0
+         ],
+         [
+          7350.5,
+          0
+         ],
+         [
+          7446,
+          0
+         ],
+         [
+          7539.79999999702,
+          0
+         ],
+         [
+          7650.699999999255,
+          0
+         ],
+         [
+          7744.099999997765,
+          0
+         ],
+         [
+          7837,
+          0
+         ],
+         [
+          7947,
+          0
+         ],
+         [
+          8042.39999999851,
+          0
+         ],
+         [
+          8152.099999997765,
+          0
+         ],
+         [
+          8248.29999999702,
+          0
+         ],
+         [
+          8342.099999997765,
+          0
+         ],
+         [
+          8450.699999999255,
+          0
+         ],
+         [
+          8545.599999997765,
+          0
+         ],
+         [
+          8639.39999999851,
+          0
+         ],
+         [
+          8750.39999999851,
+          0
+         ],
+         [
+          8846.29999999702,
+          0
+         ],
+         [
+          8942.199999999255,
+          0
+         ],
+         [
+          9052.199999999255,
+          0
+         ],
+         [
+          9146.39999999851,
+          0
+         ],
+         [
+          9238.5,
+          0
+         ],
+         [
+          9346.699999999255,
+          0
+         ],
+         [
+          9441.099999997765,
+          0
+         ],
+         [
+          9550.599999997765,
+          0
+         ]
+        ]
+       },
+       "recv": {
+        "bytes": 0,
+        "frames": 0,
+        "first": 0,
+        "last": 0,
+        "durationMs": 0,
+        "rateMibPerSecond": null,
+        "gapP50": null,
+        "gapP90": null,
+        "gapP99": null,
+        "gapMax": null,
+        "gaps": []
+       }
+      }
+     }
+    },
+    "B": {
+     "self": "B",
+     "frameBytes": 65536,
+     "highWater": 1048576,
+     "totalBytes": 16777216,
+     "started": 3216.900000002235,
+     "now": 9250.400000002235,
+     "visibility": [],
+     "lag": {
+      "count": 120,
+      "p50": -2.2999999970197678,
+      "p90": 11.699999999254942,
+      "p99": 13.200000002980232,
+      "max": 13.300000000745058,
+      "samples": [
+       3.800000000745058,
+       3.699999999254942,
+       -7,
+       6,
+       -6.300000000745058,
+       0.8999999985098839,
+       11.100000001490116,
+       -0.10000000149011612,
+       -8.099999997764826,
+       -0.5,
+       0.19999999925494194,
+       -1.8999999985098839,
+       7.099999997764826,
+       -3.099999997764826,
+       -3.400000002235174,
+       0,
+       -1.800000000745058,
+       2.800000000745058,
+       -3,
+       3.100000001490116,
+       5.199999999254942,
+       -7.300000000745058,
+       4,
+       -2.800000000745058,
+       -1.7999999970197678,
+       7,
+       -4.5,
+       4.199999999254942,
+       -5.5,
+       8.199999999254942,
+       -9.899999998509884,
+       0.3999999985098839,
+       3.699999999254942,
+       -3.399999998509884,
+       5,
+       -1.800000000745058,
+       -1.6000000014901161,
+       2.7000000029802322,
+       -2.800000000745058,
+       2,
+       3.399999998509884,
+       -1,
+       -3.099999997764826,
+       -3.400000002235174,
+       0.4000000022351742,
+       5.699999999254942,
+       -1.5,
+       -2.400000002235174,
+       0.6000000014901161,
+       0.8000000007450581,
+       -1.800000000745058,
+       5.899999998509884,
+       -3.399999998509884,
+       -2.399999998509884,
+       11.799999997019768,
+       -2.899999998509884,
+       -3.300000000745058,
+       -2.099999997764826,
+       -3.400000002235174,
+       12.100000001490116,
+       -3.5,
+       -3.400000002235174,
+       -2.599999997764826,
+       -3.900000002235174,
+       13.200000002980232,
+       -3.300000000745058,
+       -2.699999999254942,
+       -2.2000000029802322,
+       -3,
+       -2.099999997764826,
+       11.300000000745058,
+       -3.5,
+       -3.400000002235174,
+       -2.800000000745058,
+       12.800000000745058,
+       -3.599999997764826,
+       -3,
+       -1.5,
+       -3.400000002235174,
+       -2.800000000745058,
+       13.200000002980232,
+       -2.300000000745058,
+       -3.300000000745058,
+       -3.199999999254942,
+       -3.699999999254942,
+       11.699999999254942,
+       -2.600000001490116,
+       -2.599999997764826,
+       -2.900000002235174,
+       -1.800000000745058,
+       -2,
+       11.800000000745058,
+       -1.800000000745058,
+       -2,
+       -2.899999998509884,
+       -3.300000000745058,
+       11.699999999254942,
+       -3.199999999254942,
+       -2.800000000745058,
+       -2.2999999970197678,
+       -3.2000000029802322,
+       -2.899999998509884,
+       13.300000000745058,
+       -2.300000000745058,
+       -2.300000000745058,
+       -1.800000000745058,
+       -2.2999999970197678,
+       -1.800000000745058,
+       -2.699999999254942,
+       12.799999997019768,
+       -3.599999997764826,
+       -2.300000000745058,
+       -4.600000001490116,
+       11.800000000745058,
+       -4.099999997764826,
+       -2.800000000745058,
+       -2.900000002235174,
+       -2.7999999970197678,
+       12.799999997019768,
+       -3.199999999254942
+      ]
+     },
+     "longtasks": {
+      "count": 0,
+      "totalMs": 0,
+      "maxMs": null,
+      "samples": []
+     },
+     "conns": {
+      "A": {
+       "openAt": 1216.2000000029802,
+       "closeAt": 0,
+       "sctpMaxMessageSize": 262144,
+       "frameUsed": 0,
+       "route": [
+        {
+         "localCandidateType": "host",
+         "remoteCandidateType": "host",
+         "localIp": "10.10.67.251",
+         "localPort": 63652,
+         "localNetworkType": "unknown",
+         "remoteIp": "10.10.67.251",
+         "remotePort": 55958,
+         "protocol": null,
+         "relayProtocol": null,
+         "currentRoundTripTime": 0,
+         "availableOutgoingBitrate": null
+        }
+       ],
+       "gatheredLocal": [
+        {
+         "address": "10.10.67.251",
+         "port": 63652,
+         "candidateType": "host",
+         "networkType": "unknown"
+        },
+        {
+         "address": "::",
+         "port": 63653,
+         "candidateType": "host",
+         "networkType": "unknown"
+        }
+       ],
+       "ctl": {
+        "pingsSent": 24,
+        "pongsGot": 24,
+        "pingsGot": 24,
+        "rttP50": 0.4000000022351742,
+        "rttP90": 146,
+        "rttP99": 151.79999999701977,
+        "rttMax": 151.79999999701977,
+        "rttSamples": [
+         139.80000000074506,
+         136,
+         136.30000000074506,
+         133.59999999776483,
+         146,
+         145.10000000149012,
+         131.09999999776483,
+         149.30000000074506,
+         151.79999999701977,
+         79.5,
+         0.30000000074505806,
+         0.3999999985098839,
+         0.3999999985098839,
+         0.30000000074505806,
+         0.4000000022351742,
+         0.4000000022351742,
+         0.5,
+         0.4000000022351742,
+         0.3999999985098839,
+         0.3999999985098839,
+         0.4000000022351742,
+         0.30000000074505806,
+         0.3999999985098839,
+         0.4000000022351742
+        ]
+       },
+       "send": {
+        "bytes": 0,
+        "frames": 0,
+        "durationMs": 0,
+        "rateMibPerSecond": null,
+        "bpWaitMs": 0,
+        "bpWaits": 0,
+        "bpMaxMs": 0,
+        "bpDrainBytes": 0,
+        "bpDrainRateMibPerSecond": null,
+        "done": true,
+        "bufferedSeries": [
+         [
+          3324.5,
+          0
+         ],
+         [
+          3423.400000002235,
+          0
+         ],
+         [
+          3518,
+          0
+         ],
+         [
+          3629,
+          0
+         ],
+         [
+          3720.400000002235,
+          0
+         ],
+         [
+          3818.7000000029802,
+          0
+         ],
+         [
+          3922.7000000029802,
+          0
+         ],
+         [
+          4019.300000000745,
+          0
+         ],
+         [
+          4120.300000000745,
+          0
+         ],
+         [
+          4220.5,
+          0
+         ],
+         [
+          4318.300000000745,
+          0
+         ],
+         [
+          4419.5,
+          0
+         ],
+         [
+          4524.800000000745,
+          0
+         ],
+         [
+          4624.400000002235,
+          0
+         ],
+         [
+          4727.10000000149,
+          0
+         ],
+         [
+          4817.60000000149,
+          0
+         ],
+         [
+          4917.900000002235,
+          0
+         ],
+         [
+          5021.10000000149,
+          0
+         ],
+         [
+          5122.20000000298,
+          0
+         ],
+         [
+          5221.400000002235,
+          0
+         ],
+         [
+          5323.800000000745,
+          0
+         ],
+         [
+          5417.300000000745,
+          0
+         ],
+         [
+          5523.400000002235,
+          0
+         ],
+         [
+          5619.5,
+          0
+         ],
+         [
+          5720.900000002235,
+          0
+         ],
+         [
+          5825,
+          0
+         ],
+         [
+          5919.20000000298,
+          0
+         ],
+         [
+          6028.10000000149,
+          0
+         ],
+         [
+          6122.70000000298,
+          0
+         ],
+         [
+          6231.400000002235,
+          0
+         ],
+         [
+          6324.5,
+          0
+         ],
+         [
+          6418,
+          0
+         ],
+         [
+          6527.900000002235,
+          0
+         ],
+         [
+          6623,
+          0
+         ],
+         [
+          6718,
+          0
+         ],
+         [
+          6825.70000000298,
+          0
+         ],
+         [
+          6919.5,
+          0
+         ],
+         [
+          7028.70000000298,
+          0
+         ],
+         [
+          7124.20000000298,
+          0
+         ],
+         [
+          7218,
+          0
+         ],
+         [
+          7328.900000002235,
+          0
+         ],
+         [
+          7422.400000002235,
+          0
+         ],
+         [
+          7530.5,
+          0
+         ],
+         [
+          7625.20000000298,
+          0
+         ],
+         [
+          7720.5,
+          0
+         ],
+         [
+          7830.300000000745,
+          0
+         ],
+         [
+          7926.5,
+          0
+         ],
+         [
+          8020.300000000745,
+          0
+         ],
+         [
+          8128.800000000745,
+          0
+         ],
+         [
+          8223.70000000298,
+          0
+         ],
+         [
+          8317.60000000149,
+          0
+         ],
+         [
+          8428.60000000149,
+          0
+         ],
+         [
+          8524.5,
+          0
+         ],
+         [
+          8620.400000002235,
+          0
+         ],
+         [
+          8730.5,
+          0
+         ],
+         [
+          8824.60000000149,
+          0
+         ],
+         [
+          8931.800000000745,
+          0
+         ],
+         [
+          9024.900000002235,
+          0
+         ],
+         [
+          9119.20000000298,
+          0
+         ],
+         [
+          9228.800000000745,
+          0
+         ]
+        ]
+       },
+       "recv": {
+        "bytes": 16777216,
+        "frames": 256,
+        "first": 3226.400000002235,
+        "last": 5800.400000002235,
+        "durationMs": 2574,
+        "rateMibPerSecond": 6.216006216006216,
+        "gapP50": 10,
+        "gapP90": 11.699999999254942,
+        "gapP99": 16.899999998509884,
+        "gapMax": 103.30000000074506,
+        "gaps": [
+         10.899999998509884,
+         11,
+         10.600000001490116,
+         11.699999999254942,
+         11.199999999254942,
+         11.100000001490116,
+         10.699999999254942,
+         10.899999998509884,
+         9.900000002235174,
+         10.099999997764826,
+         10.300000000745058,
+         11.199999999254942,
+         11.400000002235174,
+         11.399999998509884,
+         11.900000002235174,
+         12.099999997764826,
+         10.699999999254942,
+         11.300000000745058,
+         11.5,
+         9,
+         10.199999999254942,
+         11.600000001490116,
+         10.199999999254942,
+         103.30000000074506,
+         12.5,
+         0.19999999925494194,
+         0,
+         0,
+         0.10000000149011612,
+         0,
+         8.399999998509884,
+         36.80000000074506,
+         16.899999998509884,
+         15.400000002235174,
+         0,
+         0,
+         0,
+         0,
+         0.09999999776482582,
+         2.7000000029802322,
+         8.299999997019768,
+         8.5,
+         10.800000000745058,
+         11.300000000745058,
+         7.800000000745058,
+         7.099999997764826,
+         7.200000002980232,
+         7.199999999254942,
+         7.399999998509884,
+         11.600000001490116,
+         11.800000000745058,
+         11.699999999254942,
+         10.399999998509884,
+         8,
+         10.800000000745058,
+         10.5,
+         11.399999998509884,
+         11.700000002980232,
+         9.199999999254942,
+         7.899999998509884,
+         11.5,
+         9.300000000745058,
+         9,
+         8.100000001490116,
+         9.599999997764826,
+         10.900000002235174,
+         10,
+         9.899999998509884,
+         9.100000001490116,
+         8.199999999254942,
+         9.399999998509884,
+         11.199999999254942,
+         10.300000000745058,
+         9,
+         9.199999999254942,
+         10.300000000745058,
+         10,
+         10.300000000745058,
+         9.5,
+         8.5,
+         9.899999998509884,
+         8.900000002235174,
+         9.399999998509884,
+         10,
+         9.800000000745058,
+         10,
+         8.800000000745058,
+         10.599999997764826,
+         10.300000000745058,
+         9.199999999254942,
+         8.5,
+         8.900000002235174,
+         10.599999997764826,
+         11.300000000745058,
+         10,
+         8.5,
+         8.100000001490116,
+         8.099999997764826,
+         8.5,
+         9,
+         9,
+         9.800000000745058,
+         10.800000000745058,
+         10.199999999254942,
+         10.199999999254942,
+         10.400000002235174,
+         11.899999998509884,
+         9.900000002235174,
+         8.099999997764826,
+         8,
+         9.699999999254942,
+         11.600000001490116,
+         11.699999999254942,
+         11.600000001490116,
+         11.899999998509884,
+         11.800000000745058,
+         11.600000001490116,
+         11.799999997019768,
+         11.700000002980232,
+         9.799999997019768,
+         7.800000000745058,
+         8.5,
+         11.699999999254942,
+         11.600000001490116,
+         8.800000000745058,
+         8.899999998509884,
+         9.900000002235174,
+         11.199999999254942,
+         11.5,
+         11.5,
+         11.300000000745058,
+         11.899999998509884,
+         10.899999998509884,
+         11.300000000745058,
+         9.400000002235174,
+         11,
+         8.599999997764826,
+         8.199999999254942,
+         8.200000002980232,
+         10.699999999254942,
+         8.5,
+         8.099999997764826,
+         8.900000002235174,
+         9.599999997764826,
+         8.800000000745058,
+         11.100000001490116,
+         11.699999999254942,
+         10.300000000745058,
+         8.5,
+         10.099999997764826,
+         11.200000002980232,
+         8.399999998509884,
+         8.100000001490116,
+         10.299999997019768,
+         11.700000002980232,
+         11.899999998509884,
+         11.699999999254942,
+         12,
+         11.5,
+         9.400000002235174,
+         10,
+         9.899999998509884,
+         10.5,
+         8.899999998509884,
+         9.900000002235174,
+         9.300000000745058,
+         8.199999999254942,
+         9.199999999254942,
+         8,
+         8.300000000745058,
+         8,
+         10.5,
+         7.899999998509884,
+         8.199999999254942,
+         8,
+         8.100000001490116,
+         7.899999998509884,
+         8.100000001490116,
+         8.199999999254942,
+         8.199999999254942,
+         8.5,
+         11.800000000745058,
+         11.699999999254942,
+         11.300000000745058,
+         11.699999999254942,
+         11.5,
+         11.600000001490116,
+         11.600000001490116,
+         11.599999997764826,
+         11.5,
+         9.800000000745058,
+         9.399999998509884,
+         9.200000002980232,
+         9.5,
+         11.399999998509884,
+         11.199999999254942,
+         10.600000001490116,
+         7.899999998509884,
+         8.199999999254942,
+         11.100000001490116,
+         8.899999998509884,
+         9.300000000745058,
+         8,
+         11.300000000745058,
+         10.300000000745058,
+         8.199999999254942,
+         10,
+         9.199999999254942,
+         11.900000002235174,
+         11.699999999254942,
+         11.699999999254942,
+         11.600000001490116,
+         11.699999999254942,
+         11.599999997764826,
+         11.700000002980232,
+         11.599999997764826,
+         9.300000000745058,
+         9.100000001490116,
+         9.799999997019768,
+         10.400000002235174,
+         10.699999999254942,
+         9.300000000745058,
+         12,
+         11.699999999254942,
+         11.899999998509884,
+         11.800000000745058,
+         9,
+         10.600000001490116,
+         10.099999997764826,
+         9.700000002980232,
+         9.199999999254942,
+         8.899999998509884,
+         8.600000001490116,
+         8.599999997764826,
+         11.400000002235174,
+         10.099999997764826,
+         10.5,
+         8.300000000745058,
+         10.400000002235174,
+         11.699999999254942,
+         9.699999999254942,
+         11,
+         10.100000001490116,
+         11.299999997019768,
+         8.900000002235174,
+         9.5,
+         8.099999997764826,
+         7.800000000745058,
+         8.100000001490116,
+         8,
+         8,
+         8.199999999254942,
+         8.100000001490116,
+         11.5,
+         11.699999999254942
+        ]
+       }
+      }
+     }
+    }
+   },
+   "netLogFiles": {}
+  }
+ ],
+ "systemEnd": {
+  "availableMiB": 41906.0,
+  "usedPercent": 35.2,
+  "swapUsedMiB": 195.7
+ },
+ "llmProcessesEnd": []
+}

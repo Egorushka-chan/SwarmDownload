@@ -1,0 +1,5108 @@
+{
+ "schema": "dc-matrix/2",
+ "tag": "opera-copy",
+ "generatedUtc": "2026-12-09T14:45:37+00:00",
+ "config": {
+  "mibPerDirection": 64.0,
+  "frameBytes": 65536,
+  "highWaterBytes": 1048576,
+  "throttleFlags": [
+   "--no-first-run",
+   "--disable-background-timer-throttling",
+   "--disable-renderer-backgrounding",
+   "--disable-backgrounding-occluded-windows",
+   "--disable-features=msEdgeFirstRunExperience"
+  ],
+  "states": {
+   "A": "foreground",
+   "B": "background"
+  },
+  "directions": {
+   "A": [
+    "B"
+   ]
+  },
+  "ctlMode": "separate",
+  "ctlPings": "both",
+  "iface": {
+   "A": "",
+   "B": ""
+  },
+  "realIps": false,
+  "statsIntervalSeconds": 5.0
+ },
+ "systemStart": {
+  "availableMiB": 37038.8,
+  "usedPercent": 42.7,
+  "swapUsedMiB": 188.7
+ },
+ "llmProcessesStart": [],
+ "runs": [
+  {
+   "versions": {
+    "A": {
+     "executable": "experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe",
+     "product": "Chrome/158.0.8127.37",
+     "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    "B": {
+     "executable": "experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe",
+     "product": "Chrome/158.0.8127.37",
+     "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    }
+   },
+   "processes": {
+    "A": [
+     {
+      "pid": 3160,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "utility",
+      "rssMiB": 34.6,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=ru --service-sandbox-type=none --no-sandbox --enable-quic --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-A --no-pre-read-main-dll --metrics-shmem-handle=2124,i,2720897741474445330,1452666736077877831,524288 --field-trial-handle=1944,i,6633409013298355162,6979714635603165405,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1924,i,13526400079447824706,13764967582650326020,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2184 /prefetch:11"
+     },
+     {
+      "pid": 16164,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 31.8,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-A --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=9 --launch-time-ticks=19417512736 --metrics-shmem-handle=4956,i,5183356329702137813,1595387851919762388,1572864 --field-trial-handle=1944,i,6633409013298355162,6979714635603165405,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=192"
+     },
+     {
+      "pid": 17428,
+      "name": "opera_crashreporter.exe",
+      "isParent": false,
+      "type": "crashpad-handler",
+      "rssMiB": 10.5,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera_crashreporter.exe --type=crashpad-handler --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-A /prefetch:4 --monitor-self-annotation=ptype=crashpad-handler --database=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-A\\Crash Reports --crash-count-file=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-A\\crash_count.txt --url=https://crashstats-collector-2.opera.com/ --annotation=channel=Stable --annotation=plat=Win64 --annotation=prod=OperaDesktopNeon --annotation=ver=141.0.6089.60 --initial-client-data=0x158,0x15c,0x160,0x154,0x164,0x7ffe89c69258,0x7ffe89c69268,0x7ffe89c69278"
+     },
+     {
+      "pid": 17848,
+      "name": "opera.exe",
+      "isParent": true,
+      "type": "browser",
+      "rssMiB": 359.5,
+      "cmdline": "experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --no-first-run"
+     },
+     {
+      "pid": 38700,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "utility",
+      "rssMiB": 18.3,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=utility --utility-sub-type=storage.mojom.StorageService --lang=ru --service-sandbox-type=service --no-sandbox --enable-quic --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-A --no-pre-read-main-dll --metrics-shmem-handle=2376,i,10353446305589067123,14344035094907354368,524288 --field-trial-handle=1944,i,6633409013298355162,6979714635603165405,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1924,i,13526400079447824706,13764967582650326020,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2384 /prefetch:13"
+     },
+     {
+      "pid": 40832,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 158.9,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-A --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --launch-time-ticks=19415352501 --metrics-shmem-handle=3616,i,3564074720118072973,3661511697526064360,1572864 --field-trial-handle=1944,i,6633409013298355162,6979714635603165405,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=192"
+     },
+     {
+      "pid": 40900,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "gpu-process",
+      "rssMiB": 122.1,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=gpu-process --gpu-recent-crash-count=0 --no-sandbox --disable-breakpad --enable-unsafe-swiftshader --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-A --no-pre-read-main-dll --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --metrics-shmem-handle=1784,i,10619615268225855988,4298284988948495548,262144 --field-trial-handle=1944,i,6633409013298355162,6979714635603165405,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1924,i,13526400079447824706,13764967582650326020,4 --trace-process-track-uuid=3190708"
+     },
+     {
+      "pid": 43716,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 180.3,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-A --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=8 --launch-time-ticks=19415397237 --metrics-shmem-handle=3940,i,743433972789843703,17536999735626697491,1572864 --field-trial-handle=1944,i,6633409013298355162,6979714635603165405,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=192"
+     },
+     {
+      "pid": 47728,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 175.6,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-A --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=7 --launch-time-ticks=19415390090 --metrics-shmem-handle=3996,i,7702246549966057506,9935635393860915163,1572864 --field-trial-handle=1944,i,6633409013298355162,6979714635603165405,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=192"
+     }
+    ],
+    "B": [
+     {
+      "pid": 10624,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "utility",
+      "rssMiB": 18.3,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=utility --utility-sub-type=storage.mojom.StorageService --lang=ru --service-sandbox-type=service --no-sandbox --enable-quic --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-B --no-pre-read-main-dll --metrics-shmem-handle=2376,i,4600926881074452468,11913206846675968081,524288 --field-trial-handle=1956,i,12788598430009752467,3195250525345765360,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1960,i,17158458770598729880,11862577988446481353,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2396 /prefetch:13"
+     },
+     {
+      "pid": 13496,
+      "name": "opera.exe",
+      "isParent": true,
+      "type": "browser",
+      "rssMiB": 357.0,
+      "cmdline": "experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --no-first-run"
+     },
+     {
+      "pid": 31096,
+      "name": "opera_crashreporter.exe",
+      "isParent": false,
+      "type": "crashpad-handler",
+      "rssMiB": 10.5,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera_crashreporter.exe --type=crashpad-handler --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-B /prefetch:4 --monitor-self-annotation=ptype=crashpad-handler --database=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-B\\Crash Reports --crash-count-file=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-B\\crash_count.txt --url=https://crashstats-collector-2.opera.com/ --annotation=channel=Stable --annotation=plat=Win64 --annotation=prod=OperaDesktopNeon --annotation=ver=141.0.6089.60 --initial-client-data=0x118,0x160,0x164,0x114,0x168,0x7ffe89c69258,0x7ffe89c69268,0x7ffe89c69278"
+     },
+     {
+      "pid": 32704,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "gpu-process",
+      "rssMiB": 113.2,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=gpu-process --gpu-recent-crash-count=0 --no-sandbox --disable-breakpad --enable-unsafe-swiftshader --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-B --no-pre-read-main-dll --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --metrics-shmem-handle=1776,i,8359526385948333896,8461609074875683891,262144 --field-trial-handle=1956,i,12788598430009752467,3195250525345765360,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1960,i,17158458770598729880,11862577988446481353,4 --trace-process-track-uuid=3190708"
+     },
+     {
+      "pid": 44188,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 31.8,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-B --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=9 --launch-time-ticks=19417864636 --metrics-shmem-handle=4728,i,4597010581559096108,12596191464847834049,1572864 --field-trial-handle=1956,i,12788598430009752467,3195250525345765360,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1"
+     },
+     {
+      "pid": 45284,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 180.0,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-B --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=8 --launch-time-ticks=19415776838 --metrics-shmem-handle=4060,i,11151036381514090100,5672892113759963557,1572864 --field-trial-handle=1956,i,12788598430009752467,3195250525345765360,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1"
+     },
+     {
+      "pid": 48200,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 177.7,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-B --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=7 --launch-time-ticks=19415769027 --metrics-shmem-handle=3976,i,7319922153741022909,2775585961037278295,1572864 --field-trial-handle=1956,i,12788598430009752467,3195250525345765360,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=19"
+     },
+     {
+      "pid": 48412,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 158.7,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-B --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --launch-time-ticks=19415727676 --metrics-shmem-handle=3668,i,7350717871309902273,7262034347179826366,1572864 --field-trial-handle=1956,i,12788598430009752467,3195250525345765360,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=19"
+     },
+     {
+      "pid": 49144,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "utility",
+      "rssMiB": 34.4,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=ru --service-sandbox-type=none --no-sandbox --enable-quic --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-1\\profile-B --no-pre-read-main-dll --metrics-shmem-handle=2136,i,8143044696872886842,4882833378079672375,524288 --field-trial-handle=1956,i,12788598430009752467,3195250525345765360,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1960,i,17158458770598729880,11862577988446481353,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2200 /prefetch:11"
+     }
+    ]
+   },
+   "browserCommandLines": {
+    "A": "experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --no-first-run",
+    "B": "experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --no-first-run"
+   },
+   "memoryEnd": {
+    "availableMiB": 36619.0,
+    "usedPercent": 43.3,
+    "swapUsedMiB": 188.7
+   },
+   "progressSeries": [
+    {
+     "t": 1796827543.235,
+     "conns": {
+      "A": {
+       "self": "A",
+       "conns": {
+        "B": {
+         "sent": 1114112,
+         "recv": 0,
+         "done": false
+        }
+       }
+      },
+      "B": {
+       "self": "B",
+       "conns": {
+        "A": {
+         "sent": 0,
+         "recv": 196608,
+         "done": true
+        }
+       }
+      }
+     }
+    },
+    {
+     "t": 1796827544.25,
+     "conns": {
+      "A": {
+       "self": "A",
+       "conns": {
+        "B": {
+         "sent": 3538944,
+         "recv": 0,
+         "done": false
+        }
+       }
+      },
+      "B": {
+       "self": "B",
+       "conns": {
+        "A": {
+         "sent": 0,
+         "recv": 1900544,
+         "done": true
+        }
+       }
+      }
+     }
+    },
+    {
+     "t": 1796827545.253,
+     "conns": {
+      "A": {
+       "self": "A",
+       "conns": {
+        "B": {
+         "sent": 3538944,
+         "recv": 0,
+         "done": false
+        }
+       }
+      },
+      "B": {
+       "self": "B",
+       "conns": {
+        "A": {
+         "sent": 0,
+         "recv": 2424832,
+         "done": true
+        }
+       }
+      }
+     }
+    },
+    {
+     "t": 1796827546.256,
+     "conns": {
+      "A": {
+       "self": "A",
+       "conns": {
+        "B": {
+         "sent": 26607616,
+         "recv": 0,
+         "done": false
+        }
+       }
+      },
+      "B": {
+       "self": "B",
+       "conns": {
+        "A": {
+         "sent": 0,
+         "recv": 26017792,
+         "done": true
+        }
+       }
+      }
+     }
+    },
+    {
+     "t": 1796827547.259,
+     "conns": {
+      "A": {
+       "self": "A",
+       "conns": {
+        "B": {
+         "sent": 67108864,
+         "recv": 0,
+         "done": true
+        }
+       }
+      },
+      "B": {
+       "self": "B",
+       "conns": {
+        "A": {
+         "sent": 0,
+         "recv": 67108864,
+         "done": true
+        }
+       }
+      }
+     }
+    }
+   ],
+   "statsSeries": [
+    {
+     "t": 1796827543.235,
+     "stats": {
+      "A": {
+       "B": {
+        "types": {
+         "certificate": 2,
+         "candidate-pair": 1,
+         "data-channel": 2,
+         "local-candidate": 4,
+         "remote-candidate": 1,
+         "peer-connection": 1,
+         "transport": 1
+        },
+        "sctp": null,
+        "transports": [
+         {
+          "dtlsState": "connected"
+         }
+        ],
+        "pairs": [
+         {
+          "state": "succeeded",
+          "nominated": true,
+          "currentRoundTripTime": 0
+         }
+        ],
+        "channels": [
+         {
+          "label": "bench",
+          "state": "open",
+          "messagesSent": 17,
+          "messagesReceived": 0,
+          "bytesSent": 1114112,
+          "bytesReceived": 0
+         },
+         {
+          "label": "ctl",
+          "state": "open",
+          "messagesSent": 0,
+          "messagesReceived": 0,
+          "bytesSent": 0,
+          "bytesReceived": 0
+         }
+        ]
+       }
+      },
+      "B": {
+       "A": {
+        "types": {
+         "certificate": 2,
+         "candidate-pair": 1,
+         "data-channel": 2,
+         "local-candidate": 2,
+         "remote-candidate": 1,
+         "peer-connection": 1,
+         "transport": 1
+        },
+        "sctp": null,
+        "transports": [
+         {
+          "dtlsState": "connected"
+         }
+        ],
+        "pairs": [
+         {
+          "state": "succeeded",
+          "nominated": true,
+          "currentRoundTripTime": 0
+         }
+        ],
+        "channels": [
+         {
+          "label": "bench",
+          "state": "open",
+          "messagesSent": 0,
+          "messagesReceived": 8,
+          "bytesSent": 0,
+          "bytesReceived": 524288
+         },
+         {
+          "label": "ctl",
+          "state": "open",
+          "messagesSent": 0,
+          "messagesReceived": 0,
+          "bytesSent": 0,
+          "bytesReceived": 0
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "timedOut": false,
+   "dumps": {
+    "A": {
+     "self": "A",
+     "frameBytes": 65536,
+     "highWater": 1048576,
+     "totalBytes": 67108864,
+     "started": 3733.5,
+     "now": 10768,
+     "visibility": [],
+     "lag": {
+      "count": 140,
+      "p50": -2.2999999970197678,
+      "p90": 12.800000000745058,
+      "p99": 14.299999997019768,
+      "max": 31.199999999254942,
+      "samples": [
+       0.3999999985098839,
+       2.900000002235174,
+       -2.900000002235174,
+       31.199999999254942,
+       -20.599999997764826,
+       -1.699999999254942,
+       -3.800000000745058,
+       -1.9000000022351742,
+       -2.399999998509884,
+       13.399999998509884,
+       -2.2999999970197678,
+       -4.100000001490116,
+       -2.300000000745058,
+       -1.300000000745058,
+       -2.399999998509884,
+       13.600000001490116,
+       -3.300000000745058,
+       -2.400000002235174,
+       -2.899999998509884,
+       -1.3999999985098839,
+       -2.900000002235174,
+       12.300000000745058,
+       -3.100000001490116,
+       -3.7999999970197678,
+       -3.100000001490116,
+       -4,
+       13.100000001490116,
+       -3,
+       -3.800000000745058,
+       -2.800000000745058,
+       -1.699999999254942,
+       13.199999999254942,
+       -4.100000001490116,
+       -2.699999999254942,
+       -2.199999999254942,
+       -4.199999999254942,
+       13.399999998509884,
+       -1.800000000745058,
+       -3.2999999970197678,
+       -2.900000002235174,
+       -3.800000000745058,
+       -2.5,
+       12.900000002235174,
+       -2.900000002235174,
+       -6.899999998509884,
+       -1.1000000014901161,
+       -3.699999999254942,
+       5.300000000745058,
+       -3.699999999254942,
+       4.399999998509884,
+       -3,
+       -2.5,
+       1.4000000022351742,
+       -0.20000000298023224,
+       -0.5,
+       -1.0999999977648258,
+       0.09999999776482582,
+       1.4000000022351742,
+       0.30000000074505806,
+       -0.8000000007450581,
+       -0.19999999925494194,
+       -0.9000000022351742,
+       1,
+       -0.8000000007450581,
+       1.5,
+       -0.5,
+       -1.0999999977648258,
+       0.09999999776482582,
+       -0.29999999701976776,
+       1.699999999254942,
+       -1.800000000745058,
+       1,
+       -1,
+       0.8000000007450581,
+       -0.30000000074505806,
+       -0.10000000149011612,
+       0.6000000014901161,
+       -0.8000000007450581,
+       14.199999999254942,
+       -2.2999999970197678,
+       -3.300000000745058,
+       -1.699999999254942,
+       -2.900000002235174,
+       10.900000002235174,
+       -4.200000002980232,
+       -2.199999999254942,
+       -2.399999998509884,
+       -1.9000000022351742,
+       -3.5,
+       13.300000000745058,
+       -3,
+       -3.599999997764826,
+       -2.7000000029802322,
+       -2.899999998509884,
+       -1.3999999985098839,
+       14.299999997019768,
+       -3.7999999970197678,
+       -2.900000002235174,
+       -2.399999998509884,
+       -2.900000002235174,
+       13.100000001490116,
+       -1.800000000745058,
+       -3,
+       -2.899999998509884,
+       -3.300000000745058,
+       -1.1000000014901161,
+       11.200000002980232,
+       -2.900000002235174,
+       -3,
+       -2.899999998509884,
+       -3.400000002235174,
+       -2.399999998509884,
+       13.300000000745058,
+       -3.400000002235174,
+       -2.2999999970197678,
+       -3.2000000029802322,
+       -1.8999999985098839,
+       11.800000000745058,
+       -2.900000002235174,
+       -2.899999998509884,
+       -3,
+       -2.199999999254942,
+       12.300000000745058,
+       -3.300000000745058,
+       -3.400000002235174,
+       -1.199999999254942,
+       -2.899999998509884,
+       -1.699999999254942,
+       11.199999999254942,
+       -2.800000000745058,
+       -2.699999999254942,
+       -2.800000000745058,
+       -3.399999998509884,
+       -2.400000002235174,
+       12.900000002235174,
+       -4.300000000745058,
+       -2.100000001490116,
+       -3,
+       -3.800000000745058,
+       12.800000000745058
+      ]
+     },
+     "longtasks": {
+      "count": 0,
+      "totalMs": 0,
+      "maxMs": null,
+      "samples": []
+     },
+     "conns": {
+      "B": {
+       "openAt": 1737.699999999255,
+       "closeAt": 0,
+       "sctpMaxMessageSize": 262144,
+       "frameUsed": 65536,
+       "route": [
+        {
+         "localCandidateType": "host",
+         "remoteCandidateType": "host",
+         "localIp": "",
+         "localPort": 56950,
+         "localNetworkType": "unknown",
+         "remoteIp": "",
+         "remotePort": 54759,
+         "protocol": null,
+         "relayProtocol": null,
+         "currentRoundTripTime": 0,
+         "availableOutgoingBitrate": null
+        }
+       ],
+       "gatheredLocal": [
+        {
+         "address": "",
+         "port": 56951,
+         "candidateType": "host",
+         "networkType": "unknown"
+        },
+        {
+         "address": "",
+         "port": 9,
+         "candidateType": "host",
+         "networkType": "unknown"
+        },
+        {
+         "address": "",
+         "port": 9,
+         "candidateType": "host",
+         "networkType": "unknown"
+        },
+        {
+         "address": "",
+         "port": 56950,
+         "candidateType": "host",
+         "networkType": "unknown"
+        }
+       ],
+       "ctl": {
+        "pingsSent": 28,
+        "pongsGot": 28,
+        "pingsGot": 28,
+        "rttP50": 7.399999998509884,
+        "rttP90": 1433.0999999977648,
+        "rttP99": 1924.2000000029802,
+        "rttMax": 1924.2000000029802,
+        "rttSamples": [
+         1924.2000000029802,
+         1670.7000000029802,
+         1433.0999999977648,
+         1179.5,
+         930.1999999992549,
+         680.6999999992549,
+         428.19999999925494,
+         177.19999999925494,
+         10.600000001490116,
+         14.100000001490116,
+         4.900000002235174,
+         7.399999998509884,
+         7.900000002235174,
+         9,
+         9.300000000745058,
+         0.3999999985098839,
+         0.5,
+         0.30000000074505806,
+         0.3999999985098839,
+         0.3999999985098839,
+         0.3999999985098839,
+         0.3999999985098839,
+         0.3999999985098839,
+         0.29999999701976776,
+         0.8000000007450581,
+         0.30000000074505806,
+         0.3999999985098839,
+         0.30000000074505806
+        ]
+       },
+       "send": {
+        "bytes": 67108864,
+        "frames": 1024,
+        "durationMs": 3880.89999999851,
+        "rateMibPerSecond": 16.491020124204326,
+        "bpWaitMs": 3877.199999999255,
+        "bpWaits": 106,
+        "bpMaxMs": 2162.60000000149,
+        "bpDrainBytes": 66193780,
+        "bpDrainRateMibPerSecond": 16.281674376317405,
+        "done": true,
+        "bufferedSeries": [
+         [
+          3836.800000000745,
+          890404
+         ],
+         [
+          3965.199999999255,
+          890404
+         ],
+         [
+          4042.800000000745,
+          890404
+         ],
+         [
+          4137.099999997765,
+          890404
+         ],
+         [
+          4248.099999997765,
+          890404
+         ],
+         [
+          4341.699999999255,
+          890404
+         ],
+         [
+          4438.099999997765,
+          890404
+         ],
+         [
+          4549.300000000745,
+          890404
+         ],
+         [
+          4643.599999997765,
+          890404
+         ],
+         [
+          4739.39999999851,
+          890404
+         ],
+         [
+          4848.699999999255,
+          890404
+         ],
+         [
+          4941.800000000745,
+          890404
+         ],
+         [
+          5034.699999999255,
+          890404
+         ],
+         [
+          5144.800000000745,
+          890404
+         ],
+         [
+          5238.300000000745,
+          890404
+         ],
+         [
+          5349.800000000745,
+          890404
+         ],
+         [
+          5442.89999999851,
+          890404
+         ],
+         [
+          5536.5,
+          890404
+         ],
+         [
+          5648.099999997765,
+          890404
+         ],
+         [
+          5742,
+          890404
+         ],
+         [
+          5835.599999997765,
+          890404
+         ],
+         [
+          5945.599999997765,
+          683704
+         ],
+         [
+          6037.599999997765,
+          553580
+         ],
+         [
+          6139.199999999255,
+          1078752
+         ],
+         [
+          6239.89999999851,
+          1051416
+         ],
+         [
+          6334.39999999851,
+          674336
+         ],
+         [
+          6435.599999997765,
+          856908
+         ],
+         [
+          6534,
+          549380
+         ],
+         [
+          6635.5,
+          839680
+         ],
+         [
+          6735,
+          572032
+         ],
+         [
+          6833.89999999851,
+          1053804
+         ],
+         [
+          6934.099999997765,
+          640280
+         ],
+         [
+          7035.099999997765,
+          796672
+         ],
+         [
+          7134.099999997765,
+          639500
+         ],
+         [
+          7235.5,
+          891800
+         ],
+         [
+          7334.699999999255,
+          580432
+         ],
+         [
+          7434.5,
+          892352
+         ],
+         [
+          7534.099999997765,
+          580704
+         ],
+         [
+          7633.89999999851,
+          0
+         ],
+         [
+          7745.800000000745,
+          0
+         ],
+         [
+          7840.800000000745,
+          0
+         ],
+         [
+          7948.800000000745,
+          0
+         ],
+         [
+          8042.39999999851,
+          0
+         ],
+         [
+          8138.099999997765,
+          0
+         ],
+         [
+          8247.89999999851,
+          0
+         ],
+         [
+          8341.300000000745,
+          0
+         ],
+         [
+          8435.800000000745,
+          0
+         ],
+         [
+          8548.599999997765,
+          0
+         ],
+         [
+          8641.89999999851,
+          0
+         ],
+         [
+          8736.699999999255,
+          0
+         ],
+         [
+          8847.89999999851,
+          0
+         ],
+         [
+          8942,
+          0
+         ],
+         [
+          9037.599999997765,
+          0
+         ],
+         [
+          9145.89999999851,
+          0
+         ],
+         [
+          9240,
+          0
+         ],
+         [
+          9334.199999999255,
+          0
+         ],
+         [
+          9444.099999997765,
+          0
+         ],
+         [
+          9538.599999997765,
+          0
+         ],
+         [
+          9648.5,
+          0
+         ],
+         [
+          9742.800000000745,
+          0
+         ],
+         [
+          9837.5,
+          0
+         ],
+         [
+          9946.5,
+          0
+         ],
+         [
+          10041.89999999851,
+          0
+         ],
+         [
+          10137.300000000745,
+          0
+         ],
+         [
+          10245.699999999255,
+          0
+         ],
+         [
+          10340.199999999255,
+          0
+         ],
+         [
+          10434.39999999851,
+          0
+         ],
+         [
+          10543,
+          0
+         ],
+         [
+          10637.89999999851,
+          0
+         ],
+         [
+          10746.89999999851,
+          0
+         ]
+        ]
+       },
+       "recv": {
+        "bytes": 0,
+        "frames": 0,
+        "first": 0,
+        "last": 0,
+        "durationMs": 0,
+        "rateMibPerSecond": null,
+        "gapP50": null,
+        "gapP90": null,
+        "gapP99": null,
+        "gapMax": null,
+        "gaps": []
+       }
+      }
+     }
+    },
+    "B": {
+     "self": "B",
+     "frameBytes": 65536,
+     "highWater": 1048576,
+     "totalBytes": 67108864,
+     "started": 3361.800000000745,
+     "now": 10399.099999997765,
+     "visibility": [],
+     "lag": {
+      "count": 139,
+      "p50": -1.9000000022351742,
+      "p90": 12.600000001490116,
+      "p99": 14.100000001490116,
+      "max": 60.600000001490116,
+      "samples": [
+       3.100000001490116,
+       11.399999998509884,
+       -14.099999997764826,
+       9.699999999254942,
+       -3,
+       -1.6000000014901161,
+       -3.899999998509884,
+       13.599999997764826,
+       -13.899999998509884,
+       9.300000000745058,
+       -2.300000000745058,
+       -3.899999998509884,
+       -2.400000002235174,
+       60.600000001490116,
+       -0.6999999992549419,
+       -3.400000002235174,
+       -2.300000000745058,
+       -2.899999998509884,
+       -1.300000000745058,
+       12.600000001490116,
+       -12.800000000745058,
+       6.399999998509884,
+       -3.7999999970197678,
+       -3.2000000029802322,
+       11.600000001490116,
+       -2.600000001490116,
+       -2.7999999970197678,
+       -3.900000002235174,
+       -2.699999999254942,
+       13.800000000745058,
+       -14.300000000745058,
+       7.899999998509884,
+       -2.599999997764826,
+       -2.300000000745058,
+       11.800000000745058,
+       -14.699999999254942,
+       10.299999997019768,
+       -3.2999999970197678,
+       -2.800000000745058,
+       -3.900000002235174,
+       12.800000000745058,
+       -2.5,
+       -2.800000000745058,
+       -4.599999997764826,
+       11.599999997764826,
+       -14.299999997019768,
+       7.599999997764826,
+       -3,
+       -2.899999998509884,
+       12,
+       -14.300000000745058,
+       0.6000000014901161,
+       0.19999999925494194,
+       0.09999999776482582,
+       -0.8999999985098839,
+       1,
+       -0.10000000149011612,
+       -0.6999999992549419,
+       0,
+       -0.19999999925494194,
+       0.8000000007450581,
+       -0.9000000022351742,
+       0.7000000029802322,
+       0.09999999776482582,
+       -0.5,
+       -0.3999999985098839,
+       0,
+       0.6999999992549419,
+       -0.5,
+       1,
+       -1.199999999254942,
+       1,
+       0.30000000074505806,
+       -0.9000000022351742,
+       0.19999999925494194,
+       -0.3999999985098839,
+       14,
+       -13.600000001490116,
+       7.700000002980232,
+       -3.300000000745058,
+       -1.699999999254942,
+       -2.800000000745058,
+       10.699999999254942,
+       -4,
+       -2.300000000745058,
+       -2.399999998509884,
+       -1.9000000022351742,
+       12.200000002980232,
+       -2.5,
+       -2.900000002235174,
+       -3.5,
+       -2.899999998509884,
+       13.199999999254942,
+       -13.899999998509884,
+       10.799999997019768,
+       -3.899999998509884,
+       -2.800000000745058,
+       -2.399999998509884,
+       12.800000000745058,
+       -14.700000002980232,
+       10.300000000745058,
+       -2.899999998509884,
+       -2.900000002235174,
+       -3.399999998509884,
+       13.899999998509884,
+       -14.399999998509884,
+       7.699999999254942,
+       -3,
+       -2.899999998509884,
+       12.699999999254942,
+       -14.399999998509884,
+       9.199999999254942,
+       -3.400000002235174,
+       -2.2999999970197678,
+       -3.2000000029802322,
+       14.100000001490116,
+       -14.300000000745058,
+       7.199999999254942,
+       -2.899999998509884,
+       -2.899999998509884,
+       13.199999999254942,
+       -14.800000000745058,
+       8.399999998509884,
+       -3.5,
+       -1.2999999970197678,
+       -2.800000000745058,
+       13.800000000745058,
+       -14.800000000745058,
+       7.599999997764826,
+       -2.699999999254942,
+       -2.699999999254942,
+       12.600000001490116,
+       -14.400000002235174,
+       8.900000002235174,
+       -4.300000000745058,
+       -2.100000001490116,
+       12.100000001490116,
+       -13.800000000745058,
+       7.600000001490116
+      ]
+     },
+     "longtasks": {
+      "count": 0,
+      "totalMs": 0,
+      "maxMs": null,
+      "samples": []
+     },
+     "conns": {
+      "A": {
+       "openAt": 1362.5,
+       "closeAt": 0,
+       "sctpMaxMessageSize": 262144,
+       "frameUsed": 0,
+       "route": [
+        {
+         "localCandidateType": "host",
+         "remoteCandidateType": "host",
+         "localIp": "",
+         "localPort": 54759,
+         "localNetworkType": "unknown",
+         "remoteIp": "",
+         "remotePort": 56950,
+         "protocol": null,
+         "relayProtocol": null,
+         "currentRoundTripTime": 0,
+         "availableOutgoingBitrate": null
+        }
+       ],
+       "gatheredLocal": [
+        {
+         "address": "",
+         "port": 54760,
+         "candidateType": "host",
+         "networkType": "unknown"
+        },
+        {
+         "address": "",
+         "port": 54759,
+         "candidateType": "host",
+         "networkType": "unknown"
+        }
+       ],
+       "ctl": {
+        "pingsSent": 28,
+        "pongsGot": 28,
+        "pingsGot": 28,
+        "rttP50": 7.300000000745058,
+        "rttP90": 1418.5,
+        "rttP99": 1924,
+        "rttMax": 1924,
+        "rttSamples": [
+         1924,
+         1670.5999999977648,
+         1418.5,
+         1179.199999999255,
+         930.1000000014901,
+         680.5,
+         428,
+         176.69999999925494,
+         8.199999999254942,
+         13.899999998509884,
+         5.900000002235174,
+         7.300000000745058,
+         7.5,
+         8.599999997764826,
+         9.5,
+         0.3999999985098839,
+         0.3999999985098839,
+         0.3999999985098839,
+         0.29999999701976776,
+         0.29999999701976776,
+         0.3999999985098839,
+         0.3999999985098839,
+         0.3999999985098839,
+         0.3999999985098839,
+         1.1000000014901161,
+         0.5,
+         0.3999999985098839,
+         0.3999999985098839
+        ]
+       },
+       "send": {
+        "bytes": 0,
+        "frames": 0,
+        "durationMs": 0,
+        "rateMibPerSecond": null,
+        "bpWaitMs": 0,
+        "bpWaits": 0,
+        "bpMaxMs": 0,
+        "bpDrainBytes": 0,
+        "bpDrainRateMibPerSecond": null,
+        "done": true,
+        "bufferedSeries": [
+         [
+          3476.39999999851,
+          0
+         ],
+         [
+          3572,
+          0
+         ],
+         [
+          3667.39999999851,
+          0
+         ],
+         [
+          3777.199999999255,
+          0
+         ],
+         [
+          3872.599999997765,
+          0
+         ],
+         [
+          3966.300000000745,
+          0
+         ],
+         [
+          4124.5,
+          0
+         ],
+         [
+          4173.800000000745,
+          0
+         ],
+         [
+          4268.099999997765,
+          0
+         ],
+         [
+          4363.89999999851,
+          0
+         ],
+         [
+          4463.699999999255,
+          0
+         ],
+         [
+          4566.300000000745,
+          0
+         ],
+         [
+          4674.699999999255,
+          0
+         ],
+         [
+          4769.300000000745,
+          0
+         ],
+         [
+          4862.699999999255,
+          0
+         ],
+         [
+          4962.199999999255,
+          0
+         ],
+         [
+          5067.5,
+          0
+         ],
+         [
+          5177,
+          0
+         ],
+         [
+          5272.599999997765,
+          0
+         ],
+         [
+          5366.5,
+          0
+         ],
+         [
+          5475.39999999851,
+          0
+         ],
+         [
+          5570.099999997765,
+          0
+         ],
+         [
+          5677.099999997765,
+          0
+         ],
+         [
+          5770.39999999851,
+          0
+         ],
+         [
+          5864.5,
+          0
+         ],
+         [
+          5962.199999999255,
+          0
+         ],
+         [
+          6063,
+          0
+         ],
+         [
+          6162.199999999255,
+          0
+         ],
+         [
+          6263.099999997765,
+          0
+         ],
+         [
+          6362.39999999851,
+          0
+         ],
+         [
+          6463,
+          0
+         ],
+         [
+          6562.800000000745,
+          0
+         ],
+         [
+          6662.5,
+          0
+         ],
+         [
+          6762,
+          0
+         ],
+         [
+          6862.300000000745,
+          0
+         ],
+         [
+          6963.199999999255,
+          0
+         ],
+         [
+          7063.300000000745,
+          0
+         ],
+         [
+          7162.599999997765,
+          0
+         ],
+         [
+          7276.199999999255,
+          0
+         ],
+         [
+          7370.300000000745,
+          0
+         ],
+         [
+          7465.300000000745,
+          0
+         ],
+         [
+          7573.199999999255,
+          0
+         ],
+         [
+          7666.89999999851,
+          0
+         ],
+         [
+          7762.699999999255,
+          0
+         ],
+         [
+          7872.300000000745,
+          0
+         ],
+         [
+          7965.89999999851,
+          0
+         ],
+         [
+          8076.199999999255,
+          0
+         ],
+         [
+          8173.099999997765,
+          0
+         ],
+         [
+          8266.39999999851,
+          0
+         ],
+         [
+          8376.800000000745,
+          0
+         ],
+         [
+          8472.39999999851,
+          0
+         ],
+         [
+          8566.599999997765,
+          0
+         ],
+         [
+          8677.099999997765,
+          0
+         ],
+         [
+          8770.39999999851,
+          0
+         ],
+         [
+          8864.5,
+          0
+         ],
+         [
+          8962.800000000745,
+          0
+         ],
+         [
+          9068.599999997765,
+          0
+         ],
+         [
+          9163.099999997765,
+          0
+         ],
+         [
+          9262.89999999851,
+          0
+         ],
+         [
+          9367.300000000745,
+          0
+         ],
+         [
+          9477.5,
+          0
+         ],
+         [
+          9571.099999997765,
+          0
+         ],
+         [
+          9666.300000000745,
+          0
+         ],
+         [
+          9777.300000000745,
+          0
+         ],
+         [
+          9870.199999999255,
+          0
+         ],
+         [
+          9964.699999999255,
+          0
+         ],
+         [
+          10062.89999999851,
+          0
+         ],
+         [
+          10167.5,
+          0
+         ],
+         [
+          10277.5,
+          0
+         ],
+         [
+          10371.300000000745,
+          0
+         ]
+        ]
+       },
+       "recv": {
+        "bytes": 67108864,
+        "frames": 1024,
+        "first": 3361.099999997765,
+        "last": 7258.599999997765,
+        "durationMs": 3897.5,
+        "rateMibPerSecond": 16.42078255291854,
+        "gapP50": 1.3999999985098839,
+        "gapP90": 1.6000000014901161,
+        "gapP99": 3.600000001490116,
+        "gapMax": 438.30000000074506,
+        "gaps": [
+         1.800000000745058,
+         2,
+         2.100000001490116,
+         1.8999999985098839,
+         1.6000000014901161,
+         2,
+         3,
+         1.3999999985098839,
+         1.800000000745058,
+         2.199999999254942,
+         1.9000000022351742,
+         1.3999999985098839,
+         2,
+         2,
+         1.5,
+         1.800000000745058,
+         1.699999999254942,
+         1.800000000745058,
+         1.3999999985098839,
+         2,
+         1.5,
+         1.9000000022351742,
+         1.7999999970197678,
+         438.30000000074506,
+         2.600000001490116,
+         409.69999999925494,
+         3.600000001490116,
+         2,
+         417,
+         2.7999999970197678,
+         3.600000001490116,
+         4.399999998509884,
+         415,
+         1.9000000022351742,
+         4.199999999254942,
+         3.100000001490116,
+         414.5,
+         2.5,
+         414.69999999925494,
+         2.399999998509884,
+         0,
+         0.10000000149011612,
+         0,
+         0,
+         0,
+         0,
+         0.09999999776482582,
+         0,
+         0,
+         0.10000000149011612,
+         0,
+         0,
+         0,
+         0.10000000149011612,
+         0,
+         0.09999999776482582,
+         0,
+         0,
+         0,
+         0,
+         0.10000000149011612,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0.09999999776482582,
+         0,
+         0,
+         0,
+         0.10000000149011612,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0.10000000149011612,
+         0,
+         0,
+         0.5,
+         2.199999999254942,
+         1.5,
+         1.5,
+         1.5999999977648258,
+         1.5,
+         1.2000000029802322,
+         1.3999999985098839,
+         1.3999999985098839,
+         1.300000000745058,
+         1.300000000745058,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.199999999254942,
+         1.5,
+         1.199999999254942,
+         1.300000000745058,
+         1.3999999985098839,
+         1.5,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.2999999970197678,
+         1.4000000022351742,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.2999999970197678,
+         1.5,
+         1.5,
+         1.5,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.300000000745058,
+         1.5,
+         1.300000000745058,
+         1.300000000745058,
+         1.5999999977648258,
+         1.4000000022351742,
+         1.5999999977648258,
+         1.5,
+         1.4000000022351742,
+         1.199999999254942,
+         1.5,
+         1.5,
+         1.300000000745058,
+         1.2999999970197678,
+         1.300000000745058,
+         1.5,
+         1.4000000022351742,
+         1.2999999970197678,
+         1.4000000022351742,
+         1.0999999977648258,
+         1.1000000014901161,
+         1.300000000745058,
+         1.300000000745058,
+         1.5,
+         1.3999999985098839,
+         1.300000000745058,
+         1.3999999985098839,
+         1.300000000745058,
+         1.3999999985098839,
+         1.2000000029802322,
+         1.5999999977648258,
+         1.1000000014901161,
+         1.5,
+         1.3999999985098839,
+         1.199999999254942,
+         1.4000000022351742,
+         1.300000000745058,
+         1.2999999970197678,
+         1.5,
+         1.4000000022351742,
+         1.300000000745058,
+         1.3999999985098839,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.300000000745058,
+         1.5,
+         1.0999999977648258,
+         1.6000000014901161,
+         1.6000000014901161,
+         1.199999999254942,
+         1.5,
+         1.3999999985098839,
+         1.5,
+         1.5,
+         1.4000000022351742,
+         1.5,
+         1.5999999977648258,
+         1.199999999254942,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.199999999254942,
+         1.1000000014901161,
+         1.300000000745058,
+         1.5,
+         1.0999999977648258,
+         1.300000000745058,
+         1.199999999254942,
+         1.300000000745058,
+         1.1000000014901161,
+         1.3999999985098839,
+         1.300000000745058,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.199999999254942,
+         1.300000000745058,
+         1.300000000745058,
+         1.3999999985098839,
+         1.2000000029802322,
+         1.2999999970197678,
+         1.5,
+         1.5,
+         1.5,
+         1.6000000014901161,
+         1.5,
+         1.300000000745058,
+         1.199999999254942,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.1000000014901161,
+         1.199999999254942,
+         1.199999999254942,
+         1.4000000022351742,
+         1.7999999970197678,
+         1.5,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.5,
+         1.4000000022351742,
+         1.5,
+         1.300000000745058,
+         1.3999999985098839,
+         1.300000000745058,
+         1.300000000745058,
+         1.5,
+         1.2999999970197678,
+         1.4000000022351742,
+         1.199999999254942,
+         1.5,
+         1.300000000745058,
+         1.300000000745058,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.2999999970197678,
+         1.6000000014901161,
+         1.5,
+         1.5,
+         1.300000000745058,
+         1.300000000745058,
+         1.3999999985098839,
+         1.3999999985098839,
+         1.300000000745058,
+         1.300000000745058,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.5,
+         1.5,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.5,
+         1.5,
+         1.5,
+         1.5,
+         1.4000000022351742,
+         1.699999999254942,
+         1.3999999985098839,
+         1.5,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.5,
+         1.3999999985098839,
+         1.300000000745058,
+         1.3999999985098839,
+         1.2000000029802322,
+         1.3999999985098839,
+         1.199999999254942,
+         1.5,
+         1.300000000745058,
+         1.199999999254942,
+         1.300000000745058,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         1.2000000029802322,
+         1.3999999985098839,
+         1.300000000745058,
+         1.3999999985098839,
+         1.300000000745058,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.199999999254942,
+         1.300000000745058,
+         1.5,
+         1.1000000014901161,
+         1.3999999985098839,
+         1.3999999985098839,
+         1.300000000745058,
+         1.6000000014901161,
+         1.5999999977648258,
+         1.2000000029802322,
+         1.3999999985098839,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         1.5,
+         1.6000000014901161,
+         1.5,
+         1.300000000745058,
+         1.5999999977648258,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.5,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.5,
+         1.5,
+         1.300000000745058,
+         1.300000000745058,
+         1.3999999985098839,
+         1.300000000745058,
+         1.300000000745058,
+         1.5,
+         1.3999999985098839,
+         1.300000000745058,
+         1.300000000745058,
+         1.300000000745058,
+         1.300000000745058,
+         1.5999999977648258,
+         1.199999999254942,
+         1.300000000745058,
+         1.300000000745058,
+         1.3999999985098839,
+         1.300000000745058,
+         1.199999999254942,
+         1.4000000022351742,
+         1.300000000745058,
+         1.2999999970197678,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.199999999254942,
+         1.5,
+         1.5,
+         1.4000000022351742,
+         1.5,
+         1.5999999977648258,
+         1.4000000022351742,
+         1.199999999254942,
+         1.1000000014901161,
+         1.5999999977648258,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.5,
+         1.3999999985098839,
+         1.5,
+         1.6000000014901161,
+         1.5,
+         1.5,
+         1.5999999977648258,
+         1.6000000014901161,
+         1.300000000745058,
+         1.5999999977648258,
+         1.5,
+         1.2000000029802322,
+         1.199999999254942,
+         1.5,
+         1.300000000745058,
+         1.3999999985098839,
+         1.5,
+         1.6000000014901161,
+         1.199999999254942,
+         1.300000000745058,
+         1.3999999985098839,
+         1.3999999985098839,
+         1.5,
+         1.4000000022351742,
+         1.5,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.2999999970197678,
+         1.300000000745058,
+         1.199999999254942,
+         1.4000000022351742,
+         1.5999999977648258,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.5,
+         1.4000000022351742,
+         1.5,
+         1.2999999970197678,
+         1.6000000014901161,
+         1.5,
+         1.5,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         1.300000000745058,
+         1.300000000745058,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.5,
+         1.300000000745058,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.199999999254942,
+         1.199999999254942,
+         1.1000000014901161,
+         1,
+         1.3999999985098839,
+         1.300000000745058,
+         1.5999999977648258,
+         1.4000000022351742,
+         1.300000000745058,
+         1.5,
+         1.0999999977648258,
+         1.6000000014901161,
+         1.300000000745058,
+         1.2999999970197678,
+         1.4000000022351742,
+         1.5999999977648258,
+         1.300000000745058,
+         1.5,
+         1.6000000014901161,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         1.699999999254942,
+         1.4000000022351742,
+         1.5,
+         1.3999999985098839,
+         1.300000000745058,
+         1,
+         1.300000000745058,
+         1.5,
+         1.199999999254942,
+         1.5,
+         1.5,
+         1.6000000014901161,
+         1.0999999977648258,
+         1.5,
+         1.4000000022351742,
+         1.2999999970197678,
+         1.5,
+         1.5,
+         1.4000000022351742,
+         1.5,
+         1.5,
+         1.5999999977648258,
+         1.5,
+         1.4000000022351742,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.5999999977648258,
+         1.4000000022351742,
+         1.199999999254942,
+         1.5,
+         1.699999999254942,
+         1.199999999254942,
+         1.300000000745058,
+         1.6000000014901161,
+         1.199999999254942,
+         1.3999999985098839,
+         1.1000000014901161,
+         1.3999999985098839,
+         1.300000000745058,
+         1.199999999254942,
+         1.199999999254942,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.1000000014901161,
+         1.5999999977648258,
+         1.2000000029802322,
+         1.199999999254942,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         2,
+         3.100000001490116,
+         0.09999999776482582,
+         0.10000000149011612,
+         1.300000000745058,
+         1.300000000745058,
+         1.699999999254942,
+         1.300000000745058,
+         1.2999999970197678,
+         1.4000000022351742,
+         1.5,
+         1.199999999254942,
+         1.300000000745058,
+         1.5,
+         1.5,
+         1.5999999977648258,
+         1.2000000029802322,
+         1.2999999970197678,
+         1.2000000029802322,
+         1.5,
+         1.5,
+         1.699999999254942,
+         1.199999999254942,
+         1.3999999985098839,
+         1.2000000029802322,
+         1.2999999970197678,
+         1.5,
+         1.7000000029802322,
+         1.5,
+         1.3999999985098839,
+         1.199999999254942,
+         1.5,
+         1.300000000745058,
+         1.5,
+         1.300000000745058,
+         1.300000000745058,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.5999999977648258,
+         1.300000000745058,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.5,
+         1.4000000022351742,
+         1.2999999970197678,
+         1.1000000014901161,
+         1.300000000745058,
+         1.0999999977648258,
+         1.4000000022351742,
+         1.5999999977648258,
+         1.5,
+         1.300000000745058,
+         1.5,
+         1.4000000022351742,
+         1.2999999970197678,
+         1.4000000022351742,
+         1.5,
+         1.3999999985098839,
+         1.199999999254942,
+         1.4000000022351742,
+         1.5,
+         1.300000000745058,
+         1.3999999985098839,
+         1.300000000745058,
+         1.5,
+         1.199999999254942,
+         1.6000000014901161,
+         1.5,
+         1.5,
+         1.5,
+         1.5999999977648258,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.5,
+         1.300000000745058,
+         1.5,
+         1.300000000745058,
+         1.5,
+         1.2999999970197678,
+         1.300000000745058,
+         1.4000000022351742,
+         1.5999999977648258,
+         1,
+         1.300000000745058,
+         1.1000000014901161,
+         1.0999999977648258,
+         1.300000000745058,
+         1.3999999985098839,
+         1.300000000745058,
+         1.199999999254942,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.300000000745058,
+         1.1000000014901161,
+         1.3999999985098839,
+         1.5,
+         1.5,
+         1.300000000745058,
+         1.300000000745058,
+         1.5999999977648258,
+         1.300000000745058,
+         1.199999999254942,
+         1.199999999254942,
+         1.5,
+         1.4000000022351742,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.5,
+         1.3999999985098839,
+         1.3999999985098839,
+         1.2000000029802322,
+         1.3999999985098839,
+         1.300000000745058,
+         1.199999999254942,
+         1.199999999254942,
+         1.5,
+         1.1000000014901161,
+         1.3999999985098839,
+         1.199999999254942,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.300000000745058,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.300000000745058,
+         1.2999999970197678,
+         1.6000000014901161,
+         1.300000000745058,
+         1.5999999977648258,
+         1.2000000029802322,
+         1.3999999985098839,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         1.300000000745058,
+         1.4000000022351742,
+         1.5,
+         1.3999999985098839,
+         1.5,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.5,
+         1.199999999254942,
+         1.5,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.5,
+         1.300000000745058,
+         1.5999999977648258,
+         1.300000000745058,
+         1.199999999254942,
+         1.300000000745058,
+         1.6000000014901161,
+         1.5,
+         1.3999999985098839,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         1.5,
+         1.4000000022351742,
+         1.5,
+         1.5,
+         1.699999999254942,
+         1.5,
+         1.300000000745058,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.2999999970197678,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.5,
+         1.5,
+         1.300000000745058,
+         1.4000000022351742,
+         1.5,
+         1.3999999985098839,
+         1.5,
+         1.3999999985098839,
+         1.2000000029802322,
+         1.3999999985098839,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.199999999254942,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.5,
+         1.5999999977648258,
+         1.300000000745058,
+         1.4000000022351742,
+         1.2999999970197678,
+         1.4000000022351742,
+         1.5,
+         1.3999999985098839,
+         1.5,
+         1.300000000745058,
+         1.3999999985098839,
+         1.5,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.199999999254942,
+         1.5,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.199999999254942,
+         1.5,
+         1.4000000022351742,
+         1.5,
+         1.3999999985098839,
+         1.5,
+         1.5,
+         1.4000000022351742,
+         1.5,
+         1.699999999254942,
+         1.300000000745058,
+         1.2999999970197678,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.300000000745058,
+         1.3999999985098839,
+         1.2000000029802322,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.5,
+         1.5,
+         1.199999999254942,
+         1.3999999985098839,
+         1.300000000745058,
+         1.300000000745058,
+         1.0999999977648258,
+         1.2000000029802322,
+         1.3999999985098839,
+         1.300000000745058,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         1.5,
+         1.5,
+         1.5,
+         1.5,
+         1.5,
+         1.5,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.199999999254942,
+         1.5,
+         1.300000000745058,
+         1.6000000014901161,
+         1.5,
+         1.199999999254942,
+         1.199999999254942,
+         1.4000000022351742,
+         1.5,
+         1.5,
+         1.699999999254942,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.2999999970197678,
+         1.300000000745058,
+         1.5,
+         1.5,
+         1.199999999254942,
+         1.4000000022351742,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         1.199999999254942,
+         1.300000000745058,
+         1.4000000022351742,
+         1.199999999254942,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.300000000745058,
+         1.300000000745058,
+         1.3999999985098839,
+         1.300000000745058,
+         1.5999999977648258,
+         1.4000000022351742,
+         1.5,
+         1.300000000745058,
+         1.3999999985098839,
+         1.1000000014901161,
+         1.5,
+         1.3999999985098839,
+         1.199999999254942,
+         1.300000000745058,
+         1.3999999985098839,
+         1.300000000745058,
+         1.300000000745058,
+         1.199999999254942,
+         1.1000000014901161,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.5,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.5,
+         1.3999999985098839,
+         1.5,
+         1.4000000022351742,
+         1.300000000745058,
+         1.3999999985098839,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.699999999254942,
+         1.300000000745058,
+         1.5999999977648258,
+         1.300000000745058,
+         1.300000000745058,
+         1.3999999985098839,
+         1.300000000745058,
+         1.199999999254942,
+         1.2000000029802322,
+         1.2999999970197678,
+         1.5,
+         1.5,
+         1.4000000022351742,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         1.5,
+         1.5,
+         1.5,
+         1.5,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.5,
+         1.3999999985098839,
+         1.5,
+         1.300000000745058,
+         1.0999999977648258,
+         1.4000000022351742,
+         1.5999999977648258,
+         1.1000000014901161,
+         1.199999999254942,
+         1.300000000745058,
+         1.199999999254942,
+         1.300000000745058,
+         1.199999999254942,
+         1.5,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.5,
+         1.199999999254942,
+         1.5,
+         1.4000000022351742,
+         1.199999999254942,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.2999999970197678,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.300000000745058,
+         1.300000000745058,
+         1.5999999977648258,
+         1.7000000029802322,
+         1.5,
+         1.199999999254942,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.5999999977648258,
+         1.300000000745058,
+         1.300000000745058,
+         1.0999999977648258,
+         1.300000000745058,
+         1.300000000745058,
+         1.3999999985098839,
+         1.2000000029802322,
+         1.2999999970197678,
+         1.5,
+         1.300000000745058,
+         1.5,
+         1.4000000022351742,
+         1.5,
+         1.5999999977648258,
+         1.5,
+         1.300000000745058,
+         1.5,
+         1.199999999254942,
+         1.5,
+         1.199999999254942,
+         1.300000000745058,
+         1.199999999254942,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.199999999254942,
+         1.5,
+         1.699999999254942,
+         1.4000000022351742,
+         1.699999999254942,
+         1.3999999985098839,
+         1.5,
+         1.4000000022351742,
+         1.5,
+         1.5,
+         1.5999999977648258,
+         1.5,
+         1.5,
+         1.4000000022351742,
+         1.5,
+         1.5999999977648258,
+         1.300000000745058,
+         1.199999999254942,
+         1.6000000014901161,
+         1.0999999977648258,
+         1.6000000014901161,
+         1.300000000745058,
+         1,
+         1.3999999985098839,
+         1.300000000745058,
+         1.1000000014901161,
+         1.3999999985098839,
+         1.300000000745058,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.5,
+         1.1000000014901161,
+         1.300000000745058,
+         1.3999999985098839,
+         1.3999999985098839,
+         1.300000000745058,
+         1.199999999254942,
+         1.4000000022351742,
+         1.300000000745058,
+         1.2999999970197678,
+         1.5,
+         1,
+         1.800000000745058,
+         1.300000000745058,
+         1.6000000014901161,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         1.300000000745058,
+         1.5,
+         1.5,
+         1.5999999977648258,
+         0.9000000022351742,
+         0.8999999985098839,
+         1.199999999254942,
+         1.4000000022351742,
+         1.5999999977648258,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.300000000745058,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.3999999985098839,
+         1.5,
+         1.5,
+         0.5,
+         1.300000000745058,
+         1.300000000745058,
+         1.5,
+         1.199999999254942,
+         1.4000000022351742,
+         1.199999999254942,
+         1.5999999977648258,
+         1.5,
+         1,
+         1.300000000745058,
+         1.300000000745058,
+         1.199999999254942,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.2999999970197678,
+         1.2000000029802322,
+         1.7999999970197678,
+         1,
+         1.4000000022351742,
+         1.3999999985098839,
+         1.5,
+         1.4000000022351742,
+         1.5,
+         1.5999999977648258,
+         1.300000000745058,
+         1.5,
+         1.199999999254942,
+         1.300000000745058,
+         1.5,
+         1.3999999985098839,
+         1.2000000029802322,
+         1.2999999970197678,
+         1.4000000022351742,
+         1.300000000745058,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.2999999970197678,
+         1.7000000029802322,
+         1.3999999985098839,
+         1.5,
+         1.3999999985098839,
+         1.300000000745058,
+         1.300000000745058,
+         1.5,
+         1.1000000014901161,
+         1.199999999254942,
+         1.5,
+         1.0999999977648258,
+         1.4000000022351742,
+         1.300000000745058,
+         1.5,
+         1.5,
+         1.3999999985098839,
+         1.6000000014901161,
+         1,
+         1.3999999985098839,
+         1.300000000745058,
+         1.199999999254942,
+         1.300000000745058,
+         1.3999999985098839,
+         1.4000000022351742,
+         1.2999999970197678,
+         1.300000000745058,
+         1.4000000022351742,
+         1.5,
+         1.2999999970197678,
+         1.2000000029802322,
+         1.3999999985098839,
+         4.600000001490116,
+         0.09999999776482582,
+         0,
+         0.8000000007450581,
+         1.5,
+         1.3999999985098839
+        ]
+       }
+      }
+     }
+    }
+   },
+   "netLogFiles": {}
+  },
+  {
+   "versions": {
+    "A": {
+     "executable": "experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe",
+     "product": "Chrome/158.0.8127.37",
+     "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    "B": {
+     "executable": "experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe",
+     "product": "Chrome/158.0.8127.37",
+     "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    }
+   },
+   "processes": {
+    "A": [
+     {
+      "pid": 5900,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "utility",
+      "rssMiB": 18.2,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=utility --utility-sub-type=storage.mojom.StorageService --lang=ru --service-sandbox-type=service --no-sandbox --enable-quic --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-A --no-pre-read-main-dll --metrics-shmem-handle=2380,i,4285005694344180516,4916458853526741569,524288 --field-trial-handle=1852,i,11418377076474807073,2583230187115720172,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1856,i,10713542856030400615,13657252654260039460,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2392 /prefetch:13"
+     },
+     {
+      "pid": 25812,
+      "name": "opera.exe",
+      "isParent": true,
+      "type": "browser",
+      "rssMiB": 357.8,
+      "cmdline": "experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --no-first-run"
+     },
+     {
+      "pid": 26356,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "utility",
+      "rssMiB": 34.6,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=ru --service-sandbox-type=none --no-sandbox --enable-quic --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-A --no-pre-read-main-dll --metrics-shmem-handle=2144,i,14356711311043692351,5918139855491331349,524288 --field-trial-handle=1852,i,11418377076474807073,2583230187115720172,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1856,i,10713542856030400615,13657252654260039460,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2172 /prefetch:11"
+     },
+     {
+      "pid": 33480,
+      "name": "opera_crashreporter.exe",
+      "isParent": false,
+      "type": "crashpad-handler",
+      "rssMiB": 10.5,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera_crashreporter.exe --type=crashpad-handler --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-A /prefetch:4 --monitor-self-annotation=ptype=crashpad-handler --database=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-A\\Crash Reports --crash-count-file=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-A\\crash_count.txt --url=https://crashstats-collector-2.opera.com/ --annotation=channel=Stable --annotation=plat=Win64 --annotation=prod=OperaDesktopNeon --annotation=ver=141.0.6089.60 --initial-client-data=0x110,0x158,0x15c,0x10c,0x160,0x7ffe89c69258,0x7ffe89c69268,0x7ffe89c69278"
+     },
+     {
+      "pid": 35400,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "gpu-process",
+      "rssMiB": 117.8,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=gpu-process --gpu-recent-crash-count=0 --no-sandbox --disable-breakpad --enable-unsafe-swiftshader --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-A --no-pre-read-main-dll --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --metrics-shmem-handle=1800,i,7561109912710129174,12106668678988565224,262144 --field-trial-handle=1852,i,11418377076474807073,2583230187115720172,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1856,i,10713542856030400615,13657252654260039460,4 --trace-process-track-uuid=319070"
+     },
+     {
+      "pid": 37044,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 34.4,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-A --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=9 --launch-time-ticks=19430014246 --metrics-shmem-handle=4172,i,14442966860723744921,13126853246038826060,1572864 --field-trial-handle=1852,i,11418377076474807073,2583230187115720172,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle="
+     },
+     {
+      "pid": 40864,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 179.8,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-A --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=8 --launch-time-ticks=19427927324 --metrics-shmem-handle=4068,i,8032496334902473238,13821522253863993160,1572864 --field-trial-handle=1852,i,11418377076474807073,2583230187115720172,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1"
+     },
+     {
+      "pid": 42096,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 175.6,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-A --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=7 --launch-time-ticks=19427920812 --metrics-shmem-handle=3964,i,3119525312581990242,13177508954227701726,1572864 --field-trial-handle=1852,i,11418377076474807073,2583230187115720172,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1"
+     },
+     {
+      "pid": 48948,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 158.9,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-A --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --launch-time-ticks=19427880768 --metrics-shmem-handle=3648,i,17284581099403042423,12564166618526742505,1572864 --field-trial-handle=1852,i,11418377076474807073,2583230187115720172,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle="
+     }
+    ],
+    "B": [
+     {
+      "pid": 16396,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "gpu-process",
+      "rssMiB": 113.7,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=gpu-process --gpu-recent-crash-count=0 --no-sandbox --disable-breakpad --enable-unsafe-swiftshader --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-B --no-pre-read-main-dll --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --metrics-shmem-handle=1776,i,13601253527447489885,9402326867286147134,262144 --field-trial-handle=1972,i,5956060048521873051,8673154088244149576,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1968,i,17479084703707159760,4187645559838033463,4 --trace-process-track-uuid=31907089"
+     },
+     {
+      "pid": 28000,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "utility",
+      "rssMiB": 18.2,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=utility --utility-sub-type=storage.mojom.StorageService --lang=ru --service-sandbox-type=service --no-sandbox --enable-quic --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-B --no-pre-read-main-dll --metrics-shmem-handle=2408,i,11322575224005954607,10004649484785568655,524288 --field-trial-handle=1972,i,5956060048521873051,8673154088244149576,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1968,i,17479084703707159760,4187645559838033463,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2424 /prefetch:13"
+     },
+     {
+      "pid": 35596,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "utility",
+      "rssMiB": 34.5,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=ru --service-sandbox-type=none --no-sandbox --enable-quic --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-B --no-pre-read-main-dll --metrics-shmem-handle=2116,i,5393975488907953321,3547317125172688706,524288 --field-trial-handle=1972,i,5956060048521873051,8673154088244149576,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=1968,i,17479084703707159760,4187645559838033463,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2256 /prefetch:11"
+     },
+     {
+      "pid": 35720,
+      "name": "opera_crashreporter.exe",
+      "isParent": false,
+      "type": "crashpad-handler",
+      "rssMiB": 10.5,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera_crashreporter.exe --type=crashpad-handler --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-B /prefetch:4 --monitor-self-annotation=ptype=crashpad-handler --database=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-B\\Crash Reports --crash-count-file=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-B\\crash_count.txt --url=https://crashstats-collector-2.opera.com/ --annotation=channel=Stable --annotation=plat=Win64 --annotation=prod=OperaDesktopNeon --annotation=ver=141.0.6089.60 --initial-client-data=0x14c,0x150,0x154,0x148,0x158,0x7ffe89c69258,0x7ffe89c69268,0x7ffe89c69278"
+     },
+     {
+      "pid": 38780,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 31.7,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-B --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=9 --launch-time-ticks=19430377064 --metrics-shmem-handle=1760,i,9761766687506572153,5289569261087799369,1572864 --field-trial-handle=1972,i,5956060048521873051,8673154088244149576,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=196"
+     },
+     {
+      "pid": 41032,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 161.7,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-B --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --launch-time-ticks=19428248572 --metrics-shmem-handle=3440,i,9496433310169963943,6340389986924469836,1572864 --field-trial-handle=1972,i,5956060048521873051,8673154088244149576,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=196"
+     },
+     {
+      "pid": 46700,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 177.9,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-B --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=7 --launch-time-ticks=19428292806 --metrics-shmem-handle=4032,i,6594873305885602265,17152692393358553292,1572864 --field-trial-handle=1972,i,5956060048521873051,8673154088244149576,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=19"
+     },
+     {
+      "pid": 48312,
+      "name": "opera.exe",
+      "isParent": false,
+      "type": "renderer",
+      "rssMiB": 179.7,
+      "cmdline": "S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --type=renderer --user-data-dir=S:\\repos\\SwarmDownload\\experiments\\webrtc\\.local\\opera-copy\\run-2\\profile-B --no-pre-read-main-dll --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --video-capture-use-gpu-memory-buffer --lang=ru --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=8 --launch-time-ticks=19428299627 --metrics-shmem-handle=4116,i,4921448485357916842,16311989703019168988,1572864 --field-trial-handle=1972,i,5956060048521873051,8673154088244149576,262144 --enable-features=AIDecisionModelAPI,AIDecisionModelAPIForWorkers,AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers,AIPromptAPI,AIPromptAPIForWorkers,AIPromptAPIParams,AIPromptAPIToolUse,AIProofreadingAPI,AIRewriterAPI,AIRewriterAPIForWorkers,AISummarizationAPI,AISummarizationAPIForWorkers,AIWriterAPI,AIWriterAPIForWorkers,AutoPictureInPictureVideoHeuristics,CDPScreenshotNewSurface,CanvasDrawElement,CertificateTransparencyAskBeforeEnabling,MultiThreadedUiCompositor,NativeNotifications,SkipListAccountsWithoutGaiaCookies,SystemNotifications --disable-features=BrowserInitiatedAutomaticPictureInPicture,ExtendedDWCCollection,GcmStoreSelfRepair,SkiaGraphite,SyncWorkspacesInSessions,WebMCP,msEdgeFirstRunExperience --variations-seed-version --pseudonymization-salt-handle=19"
+     },
+     {
+      "pid": 48788,
+      "name": "opera.exe",
+      "isParent": true,
+      "type": "browser",
+      "rssMiB": 358.4,
+      "cmdline": "experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --no-first-run"
+     }
+    ]
+   },
+   "browserCommandLines": {
+    "A": "experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --no-first-run",
+    "B": "experiments\\webrtc\\.local\\opera-copy\\141.0.6089.60\\opera.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --no-first-run"
+   },
+   "memoryEnd": {
+    "availableMiB": 36526.6,
+    "usedPercent": 43.5,
+    "swapUsedMiB": 188.7
+   },
+   "progressSeries": [
+    {
+     "t": 1796827555.629,
+     "conns": {
+      "A": {
+       "self": "A",
+       "conns": {
+        "B": {
+         "sent": 1114112,
+         "recv": 0,
+         "done": false
+        }
+       }
+      },
+      "B": {
+       "self": "B",
+       "conns": {
+        "A": {
+         "sent": 0,
+         "recv": 0,
+         "done": true
+        }
+       }
+      }
+     }
+    },
+    {
+     "t": 1796827556.635,
+     "conns": {
+      "A": {
+       "self": "A",
+       "conns": {
+        "B": {
+         "sent": 3604480,
+         "recv": 0,
+         "done": false
+        }
+       }
+      },
+      "B": {
+       "self": "B",
+       "conns": {
+        "A": {
+         "sent": 0,
+         "recv": 1835008,
+         "done": true
+        }
+       }
+      }
+     }
+    },
+    {
+     "t": 1796827557.638,
+     "conns": {
+      "A": {
+       "self": "A",
+       "conns": {
+        "B": {
+         "sent": 3604480,
+         "recv": 0,
+         "done": false
+        }
+       }
+      },
+      "B": {
+       "self": "B",
+       "conns": {
+        "A": {
+         "sent": 0,
+         "recv": 2424832,
+         "done": true
+        }
+       }
+      }
+     }
+    },
+    {
+     "t": 1796827558.641,
+     "conns": {
+      "A": {
+       "self": "A",
+       "conns": {
+        "B": {
+         "sent": 61014016,
+         "recv": 0,
+         "done": false
+        }
+       }
+      },
+      "B": {
+       "self": "B",
+       "conns": {
+        "A": {
+         "sent": 0,
+         "recv": 60096512,
+         "done": true
+        }
+       }
+      }
+     }
+    },
+    {
+     "t": 1796827559.643,
+     "conns": {
+      "A": {
+       "self": "A",
+       "conns": {
+        "B": {
+         "sent": 67108864,
+         "recv": 0,
+         "done": true
+        }
+       }
+      },
+      "B": {
+       "self": "B",
+       "conns": {
+        "A": {
+         "sent": 0,
+         "recv": 67108864,
+         "done": true
+        }
+       }
+      }
+     }
+    }
+   ],
+   "statsSeries": [
+    {
+     "t": 1796827555.629,
+     "stats": {
+      "A": {
+       "B": {
+        "types": {
+         "certificate": 2,
+         "candidate-pair": 1,
+         "data-channel": 2,
+         "local-candidate": 4,
+         "remote-candidate": 1,
+         "peer-connection": 1,
+         "transport": 1
+        },
+        "sctp": null,
+        "transports": [
+         {
+          "dtlsState": "connected"
+         }
+        ],
+        "pairs": [
+         {
+          "state": "succeeded",
+          "nominated": true,
+          "currentRoundTripTime": 0
+         }
+        ],
+        "channels": [
+         {
+          "label": "bench",
+          "state": "open",
+          "messagesSent": 17,
+          "messagesReceived": 0,
+          "bytesSent": 1114112,
+          "bytesReceived": 0
+         },
+         {
+          "label": "ctl",
+          "state": "open",
+          "messagesSent": 0,
+          "messagesReceived": 0,
+          "bytesSent": 0,
+          "bytesReceived": 0
+         }
+        ]
+       }
+      },
+      "B": {
+       "A": {
+        "types": {
+         "certificate": 2,
+         "candidate-pair": 1,
+         "data-channel": 2,
+         "local-candidate": 2,
+         "remote-candidate": 1,
+         "peer-connection": 1,
+         "transport": 1
+        },
+        "sctp": null,
+        "transports": [
+         {
+          "dtlsState": "connected"
+         }
+        ],
+        "pairs": [
+         {
+          "state": "succeeded",
+          "nominated": true,
+          "currentRoundTripTime": 0
+         }
+        ],
+        "channels": [
+         {
+          "label": "bench",
+          "state": "open",
+          "messagesSent": 0,
+          "messagesReceived": 3,
+          "bytesSent": 0,
+          "bytesReceived": 196608
+         },
+         {
+          "label": "ctl",
+          "state": "open",
+          "messagesSent": 0,
+          "messagesReceived": 0,
+          "bytesSent": 0,
+          "bytesReceived": 0
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "timedOut": false,
+   "dumps": {
+    "A": {
+     "self": "A",
+     "frameBytes": 65536,
+     "highWater": 1048576,
+     "totalBytes": 67108864,
+     "started": 3610.39999999851,
+     "now": 10630.699999999255,
+     "visibility": [],
+     "lag": {
+      "count": 140,
+      "p50": -2.199999999254942,
+      "p90": 12.899999998509884,
+      "p99": 14.300000000745058,
+      "max": 23.099999997764826,
+      "samples": [
+       14.300000000745058,
+       -13.300000000745058,
+       8.399999998509884,
+       -2.7999999970197678,
+       23.099999997764826,
+       -29.099999997764826,
+       12.799999997019768,
+       -2.7999999970197678,
+       -4.200000002980232,
+       -4.099999997764826,
+       12.899999998509884,
+       -15,
+       11.900000002235174,
+       -2.600000001490116,
+       -4.300000000745058,
+       -1.3999999985098839,
+       12.099999997764826,
+       -14.199999999254942,
+       9.199999999254942,
+       -2.2999999970197678,
+       -2.900000002235174,
+       -3.099999997764826,
+       13.599999997764826,
+       -15.5,
+       9.800000000745058,
+       -1.8999999985098839,
+       -2.2000000029802322,
+       -3.199999999254942,
+       10.800000000745058,
+       -2.300000000745058,
+       -2.399999998509884,
+       -3.699999999254942,
+       -2.300000000745058,
+       -3,
+       0.6999999992549419,
+       10.699999999254942,
+       -2.5,
+       -4.099999997764826,
+       -2.900000002235174,
+       -1.800000000745058,
+       12.900000002235174,
+       -1.800000000745058,
+       -10.699999999254942,
+       -0.5,
+       0.8999999985098839,
+       -0.30000000074505806,
+       -0.19999999925494194,
+       1.1000000014901161,
+       -0.10000000149011612,
+       -0.8999999985098839,
+       -0.19999999925494194,
+       0,
+       0.5999999977648258,
+       -1,
+       -0.09999999776482582,
+       0.29999999701976776,
+       -0.09999999776482582,
+       0.5,
+       0.30000000074505806,
+       0.5,
+       -0.30000000074505806,
+       -0.4000000022351742,
+       13.900000002235174,
+       -13.5,
+       8.399999998509884,
+       -3,
+       -3.199999999254942,
+       11.600000001490116,
+       -14.900000002235174,
+       7.600000001490116,
+       -2.800000000745058,
+       -2.899999998509884,
+       13,
+       -14.800000000745058,
+       9.099999997764826,
+       -2.599999997764826,
+       -2.699999999254942,
+       -2.300000000745058,
+       13.300000000745058,
+       -14.400000002235174,
+       9,
+       -4.5,
+       -3.399999998509884,
+       13.099999997764826,
+       -13.399999998509884,
+       4.899999998509884,
+       -1.199999999254942,
+       -3.599999997764826,
+       10.899999998509884,
+       -3.199999999254942,
+       -3.600000001490116,
+       -2.300000000745058,
+       -2.2999999970197678,
+       14,
+       -14.800000000745058,
+       9.199999999254942,
+       -2.800000000745058,
+       -2.099999997764826,
+       10.599999997764826,
+       -14.599999997764826,
+       7.799999997019768,
+       -3.599999997764826,
+       -2.699999999254942,
+       12,
+       -12.800000000745058,
+       6,
+       -3.300000000745058,
+       -3.300000000745058,
+       13.199999999254942,
+       -3.099999997764826,
+       -3.800000000745058,
+       -3.199999999254942,
+       12.5,
+       -15.300000000745058,
+       9.399999998509884,
+       -3.099999997764826,
+       -2.699999999254942,
+       -2.900000002235174,
+       13.100000001490116,
+       -13.199999999254942,
+       7.299999997019768,
+       -3.699999999254942,
+       -2.899999998509884,
+       -1.9000000022351742,
+       2.5,
+       8,
+       -2.7999999970197678,
+       -3.300000000745058,
+       -2.600000001490116,
+       13.100000001490116,
+       -15,
+       8.5,
+       -3,
+       -3.100000001490116,
+       13.199999999254942,
+       -15.799999997019768,
+       9.699999999254942,
+       -1.699999999254942,
+       -2.600000001490116,
+       -2.199999999254942
+      ]
+     },
+     "longtasks": {
+      "count": 0,
+      "totalMs": 0,
+      "maxMs": null,
+      "samples": []
+     },
+     "conns": {
+      "B": {
+       "openAt": 1615.5,
+       "closeAt": 0,
+       "sctpMaxMessageSize": 262144,
+       "frameUsed": 65536,
+       "route": [
+        {
+         "localCandidateType": "host",
+         "remoteCandidateType": "host",
+         "localIp": "",
+         "localPort": 64162,
+         "localNetworkType": "unknown",
+         "remoteIp": "",
+         "remotePort": 60259,
+         "protocol": null,
+         "relayProtocol": null,
+         "currentRoundTripTime": 0,
+         "availableOutgoingBitrate": null
+        }
+       ],
+       "gatheredLocal": [
+        {
+         "address": "",
+         "port": 9,
+         "candidateType": "host",
+         "networkType": "unknown"
+        },
+        {
+         "address": "",
+         "port": 64163,
+         "candidateType": "host",
+         "networkType": "unknown"
+        },
+        {
+         "address": "",
+         "port": 9,
+         "candidateType": "host",
+         "networkType": "unknown"
+        },
+        {
+         "address": "",
+         "port": 64162,
+         "candidateType": "host",
+         "networkType": "unknown"
+        }
+       ],
+       "ctl": {
+        "pingsSent": 28,
+        "pongsGot": 28,
+        "pingsGot": 28,
+        "rttP50": 0.5,
+        "rttP90": 1384.800000000745,
+        "rttP99": 1860.199999999255,
+        "rttMax": 1860.199999999255,
+        "rttSamples": [
+         1860.199999999255,
+         1637.699999999255,
+         1384.800000000745,
+         1131.3999999985099,
+         879.5,
+         628.3000000007451,
+         389,
+         139.5,
+         3.300000000745058,
+         4.800000000745058,
+         5.899999998509884,
+         7.899999998509884,
+         0.4000000022351742,
+         0.30000000074505806,
+         0.4000000022351742,
+         0.4000000022351742,
+         0.3999999985098839,
+         0.3999999985098839,
+         0.30000000074505806,
+         0.5,
+         0.5,
+         0.5,
+         0.5,
+         0.5,
+         0.20000000298023224,
+         0.30000000074505806,
+         0.4000000022351742,
+         0.30000000074505806
+        ]
+       },
+       "send": {
+        "bytes": 67108864,
+        "frames": 1024,
+        "durationMs": 3125.300000000745,
+        "rateMibPerSecond": 20.47803410872068,
+        "bpWaitMs": 3121.399999972433,
+        "bpWaits": 106,
+        "bpMaxMs": 2100.2999999970198,
+        "bpDrainBytes": 66205356,
+        "bpDrainRateMibPerSecond": 20.227573404975345,
+        "done": true,
+        "bufferedSeries": [
+         [
+          3711.60000000149,
+          1063732
+         ],
+         [
+          3817.199999999255,
+          1063732
+         ],
+         [
+          3911.10000000149,
+          1063732
+         ],
+         [
+          4021.10000000149,
+          1063732
+         ],
+         [
+          4112.800000000745,
+          1063732
+         ],
+         [
+          4210.699999999255,
+          1063732
+         ],
+         [
+          4320,
+          1063732
+         ],
+         [
+          4414.300000000745,
+          1063732
+         ],
+         [
+          4512.199999999255,
+          1063732
+         ],
+         [
+          4619.10000000149,
+          1063732
+         ],
+         [
+          4713.10000000149,
+          1063732
+         ],
+         [
+          4811.199999999255,
+          1063732
+         ],
+         [
+          4919.10000000149,
+          1063732
+         ],
+         [
+          5013.699999999255,
+          1063732
+         ],
+         [
+          5122.300000000745,
+          1063732
+         ],
+         [
+          5216.10000000149,
+          1063732
+         ],
+         [
+          5310.800000000745,
+          1063732
+         ],
+         [
+          5422.199999999255,
+          1063732
+         ],
+         [
+          5515.60000000149,
+          1063732
+         ],
+         [
+          5611.10000000149,
+          1063732
+         ],
+         [
+          5722,
+          1063732
+         ],
+         [
+          5810.800000000745,
+          542164
+         ],
+         [
+          5911.39999999851,
+          739112
+         ],
+         [
+          6012.300000000745,
+          1107448
+         ],
+         [
+          6111.300000000745,
+          660196
+         ],
+         [
+          6211.10000000149,
+          963356
+         ],
+         [
+          6310.699999999255,
+          998824
+         ],
+         [
+          6410.89999999851,
+          874500
+         ],
+         [
+          6511.300000000745,
+          877972
+         ],
+         [
+          6612.199999999255,
+          988300
+         ],
+         [
+          6711.39999999851,
+          842560
+         ],
+         [
+          6811.800000000745,
+          0
+         ],
+         [
+          6917.300000000745,
+          0
+         ],
+         [
+          7025.60000000149,
+          0
+         ],
+         [
+          7118.39999999851,
+          0
+         ],
+         [
+          7212.699999999255,
+          0
+         ],
+         [
+          7310.800000000745,
+          0
+         ],
+         [
+          7417.300000000745,
+          0
+         ],
+         [
+          7512.300000000745,
+          0
+         ],
+         [
+          7611.300000000745,
+          0
+         ],
+         [
+          7715.699999999255,
+          0
+         ],
+         [
+          7825.39999999851,
+          0
+         ],
+         [
+          7917,
+          0
+         ],
+         [
+          8012.10000000149,
+          0
+         ],
+         [
+          8119.800000000745,
+          0
+         ],
+         [
+          8213.89999999851,
+          0
+         ],
+         [
+          8325.60000000149,
+          0
+         ],
+         [
+          8420,
+          0
+         ],
+         [
+          8515.10000000149,
+          0
+         ],
+         [
+          8611.10000000149,
+          0
+         ],
+         [
+          8715.300000000745,
+          0
+         ],
+         [
+          8824.60000000149,
+          0
+         ],
+         [
+          8917.800000000745,
+          0
+         ],
+         [
+          9011.300000000745,
+          0
+         ],
+         [
+          9121.39999999851,
+          0
+         ],
+         [
+          9214.39999999851,
+          0
+         ],
+         [
+          9311.5,
+          0
+         ],
+         [
+          9417.800000000745,
+          0
+         ],
+         [
+          9512.199999999255,
+          0
+         ],
+         [
+          9612.199999999255,
+          0
+         ],
+         [
+          9715.699999999255,
+          0
+         ],
+         [
+          9810.89999999851,
+          0
+         ],
+         [
+          9921.39999999851,
+          0
+         ],
+         [
+          10015.300000000745,
+          0
+         ],
+         [
+          10125.89999999851,
+          0
+         ],
+         [
+          10219.300000000745,
+          0
+         ],
+         [
+          10313.300000000745,
+          0
+         ],
+         [
+          10410.60000000149,
+          0
+         ],
+         [
+          10518.699999999255,
+          0
+         ],
+         [
+          10613.89999999851,
+          0
+         ]
+        ]
+       },
+       "recv": {
+        "bytes": 0,
+        "frames": 0,
+        "first": 0,
+        "last": 0,
+        "durationMs": 0,
+        "rateMibPerSecond": null,
+        "gapP50": null,
+        "gapP90": null,
+        "gapP99": null,
+        "gapMax": null,
+        "gaps": []
+       }
+      }
+     }
+    },
+    "B": {
+     "self": "B",
+     "frameBytes": 65536,
+     "highWater": 1048576,
+     "totalBytes": 67108864,
+     "started": 3243.60000000149,
+     "now": 10268.39999999851,
+     "visibility": [],
+     "lag": {
+      "count": 139,
+      "p50": -2.199999999254942,
+      "p90": 12.199999999254942,
+      "p99": 14.100000001490116,
+      "max": 68.19999999925494,
+      "samples": [
+       12.699999999254942,
+       -3.699999999254942,
+       -1.300000000745058,
+       -2.699999999254942,
+       -2.300000000745058,
+       11.899999998509884,
+       -12.899999998509884,
+       7.300000000745058,
+       -4.200000002980232,
+       -4.199999999254942,
+       68.19999999925494,
+       -17.199999999254942,
+       6.300000000745058,
+       -4.399999998509884,
+       -1.300000000745058,
+       12.099999997764826,
+       -14.199999999254942,
+       9.300000000745058,
+       -2.5,
+       -2.800000000745058,
+       -3.099999997764826,
+       13.599999997764826,
+       -12.899999998509884,
+       7.199999999254942,
+       -6.600000001490116,
+       2.400000002235174,
+       -3.100000001490116,
+       10.699999999254942,
+       -2.199999999254942,
+       -2.399999998509884,
+       -3.800000000745058,
+       -2.199999999254942,
+       10.599999997764826,
+       0.6000000014901161,
+       -2.699999999254942,
+       -2.5,
+       -4.199999999254942,
+       -2.800000000745058,
+       10.699999999254942,
+       0.30000000074505806,
+       -1.9000000022351742,
+       -9.699999999254942,
+       0.10000000149011612,
+       -0.10000000149011612,
+       0.6999999992549419,
+       -0.29999999701976776,
+       -0.4000000022351742,
+       0.6999999992549419,
+       -0.29999999701976776,
+       -0.30000000074505806,
+       0.5999999977648258,
+       0,
+       -0.09999999776482582,
+       -0.5,
+       0.09999999776482582,
+       0.10000000149011612,
+       0.6000000014901161,
+       0,
+       -0.8000000007450581,
+       0.19999999925494194,
+       -0.10000000149011612,
+       12.900000002235174,
+       -3,
+       -2.100000001490116,
+       -2.899999998509884,
+       -3.300000000745058,
+       11.600000001490116,
+       -3.400000002235174,
+       -3.899999998509884,
+       -2.900000002235174,
+       -2.699999999254942,
+       12.900000002235174,
+       -2.800000000745058,
+       -2.800000000745058,
+       -2.699999999254942,
+       -2.699999999254942,
+       13.299999997019768,
+       -14.899999998509884,
+       9.899999998509884,
+       -2.699999999254942,
+       -4.599999997764826,
+       12.199999999254942,
+       -13.900000002235174,
+       -1.5,
+       4.600000001490116,
+       -1.199999999254942,
+       11.800000000745058,
+       -13.600000001490116,
+       5.699999999254942,
+       -3.5,
+       -2.300000000745058,
+       13.800000000745058,
+       -14.899999998509884,
+       9.899999998509884,
+       -2.699999999254942,
+       -2.699999999254942,
+       -2.199999999254942,
+       10.599999997764826,
+       -3,
+       -3.899999998509884,
+       -3.400000002235174,
+       -2.7999999970197678,
+       12,
+       -3.300000000745058,
+       -3.5,
+       -3.300000000745058,
+       12.699999999254942,
+       -14.399999998509884,
+       8.5,
+       -3.800000000745058,
+       -3.199999999254942,
+       12.399999998509884,
+       -13.800000000745058,
+       7.900000002235174,
+       -3.100000001490116,
+       -2.599999997764826,
+       12.5,
+       -13.800000000745058,
+       -1.300000000745058,
+       6.800000000745058,
+       -3.699999999254942,
+       -2.7000000029802322,
+       14.100000001490116,
+       -13.899999998509884,
+       8.299999997019768,
+       -2.899999998509884,
+       -3.199999999254942,
+       -2.600000001490116,
+       13.199999999254942,
+       -2,
+       -4.599999997764826,
+       -3,
+       -3,
+       13.099999997764826,
+       -13.799999997019768,
+       7.699999999254942,
+       -1.6000000014901161,
+       -2.699999999254942,
+       -2.100000001490116
+      ]
+     },
+     "longtasks": {
+      "count": 0,
+      "totalMs": 0,
+      "maxMs": null,
+      "samples": []
+     },
+     "conns": {
+      "A": {
+       "openAt": 1247.199999999255,
+       "closeAt": 0,
+       "sctpMaxMessageSize": 262144,
+       "frameUsed": 0,
+       "route": [
+        {
+         "localCandidateType": "host",
+         "remoteCandidateType": "host",
+         "localIp": "",
+         "localPort": 60259,
+         "localNetworkType": "unknown",
+         "remoteIp": "",
+         "remotePort": 64162,
+         "protocol": null,
+         "relayProtocol": null,
+         "currentRoundTripTime": 0,
+         "availableOutgoingBitrate": null
+        }
+       ],
+       "gatheredLocal": [
+        {
+         "address": "",
+         "port": 60259,
+         "candidateType": "host",
+         "networkType": "unknown"
+        },
+        {
+         "address": "",
+         "port": 60260,
+         "candidateType": "host",
+         "networkType": "unknown"
+        }
+       ],
+       "ctl": {
+        "pingsSent": 28,
+        "pongsGot": 28,
+        "pingsGot": 28,
+        "rttP50": 0.5,
+        "rttP90": 1384.5999999977648,
+        "rttP99": 1885.2000000029802,
+        "rttMax": 1885.2000000029802,
+        "rttSamples": [
+         1885.2000000029802,
+         1637.3999999985099,
+         1384.5999999977648,
+         1131.199999999255,
+         879.1999999992549,
+         627.8999999985099,
+         375.0999999977648,
+         126.69999999925494,
+         3.800000000745058,
+         4.899999998509884,
+         5.599999997764826,
+         9.5,
+         0.4000000022351742,
+         0.3999999985098839,
+         0.3999999985098839,
+         0.4000000022351742,
+         0.10000000149011612,
+         0.4000000022351742,
+         0.19999999925494194,
+         0.19999999925494194,
+         0.3999999985098839,
+         0.5,
+         0.4000000022351742,
+         0.30000000074505806,
+         0.5,
+         0.30000000074505806,
+         0.30000000074505806,
+         0.30000000074505806
+        ]
+       },
+       "send": {
+        "bytes": 0,
+        "frames": 0,
+        "durationMs": 0,
+        "rateMibPerSecond": null,
+        "bpWaitMs": 0,
+        "bpWaits": 0,
+        "bpMaxMs": 0,
+        "bpDrainBytes": 0,
+        "bpDrainRateMibPerSecond": null,
+        "done": true,
+        "bufferedSeries": [
+         [
+          3352.699999999255,
+          0
+         ],
+         [
+          3448.60000000149,
+          0
+         ],
+         [
+          3558.199999999255,
+          0
+         ],
+         [
+          3652.60000000149,
+          0
+         ],
+         [
+          3744.300000000745,
+          0
+         ],
+         [
+          3862.39999999851,
+          0
+         ],
+         [
+          3951.5,
+          0
+         ],
+         [
+          4045.800000000745,
+          0
+         ],
+         [
+          4143.800000000745,
+          0
+         ],
+         [
+          4250.60000000149,
+          0
+         ],
+         [
+          4344.60000000149,
+          0
+         ],
+         [
+          4445.300000000745,
+          0
+         ],
+         [
+          4545.89999999851,
+          0
+         ],
+         [
+          4645.300000000745,
+          0
+         ],
+         [
+          4753.800000000745,
+          0
+         ],
+         [
+          4847.60000000149,
+          0
+         ],
+         [
+          4955.89999999851,
+          0
+         ],
+         [
+          5053.800000000745,
+          0
+         ],
+         [
+          5147.10000000149,
+          0
+         ],
+         [
+          5255,
+          0
+         ],
+         [
+          5353.5,
+          0
+         ],
+         [
+          5443.800000000745,
+          0
+         ],
+         [
+          5544.39999999851,
+          0
+         ],
+         [
+          5643.699999999255,
+          0
+         ],
+         [
+          5744.199999999255,
+          0
+         ],
+         [
+          5844.39999999851,
+          0
+         ],
+         [
+          5944.300000000745,
+          0
+         ],
+         [
+          6043.89999999851,
+          0
+         ],
+         [
+          6144.60000000149,
+          0
+         ],
+         [
+          6243.800000000745,
+          0
+         ],
+         [
+          6343.89999999851,
+          0
+         ],
+         [
+          6453.89999999851,
+          0
+         ],
+         [
+          6548.800000000745,
+          0
+         ],
+         [
+          6657.10000000149,
+          0
+         ],
+         [
+          6749.800000000745,
+          0
+         ],
+         [
+          6844.199999999255,
+          0
+         ],
+         [
+          6954.39999999851,
+          0
+         ],
+         [
+          7048.800000000745,
+          0
+         ],
+         [
+          7159.39999999851,
+          0
+         ],
+         [
+          7254.39999999851,
+          0
+         ],
+         [
+          7347.10000000149,
+          0
+         ],
+         [
+          7445.39999999851,
+          0
+         ],
+         [
+          7548.5,
+          0
+         ],
+         [
+          7659.199999999255,
+          0
+         ],
+         [
+          7751.199999999255,
+          0
+         ],
+         [
+          7845.39999999851,
+          0
+         ],
+         [
+          7944.300000000745,
+          0
+         ],
+         [
+          8051.60000000149,
+          0
+         ],
+         [
+          8146.60000000149,
+          0
+         ],
+         [
+          8254.300000000745,
+          0
+         ],
+         [
+          8346.89999999851,
+          0
+         ],
+         [
+          8456.10000000149,
+          0
+         ],
+         [
+          8549.300000000745,
+          0
+         ],
+         [
+          8658.699999999255,
+          0
+         ],
+         [
+          8752.800000000745,
+          0
+         ],
+         [
+          8845.800000000745,
+          0
+         ],
+         [
+          8944.5,
+          0
+         ],
+         [
+          9049.300000000745,
+          0
+         ],
+         [
+          9159.10000000149,
+          0
+         ],
+         [
+          9244,
+          0
+         ],
+         [
+          9347.10000000149,
+          0
+         ],
+         [
+          9458.5,
+          0
+         ],
+         [
+          9552.89999999851,
+          0
+         ],
+         [
+          9646.800000000745,
+          0
+         ],
+         [
+          9757.39999999851,
+          0
+         ],
+         [
+          9850.800000000745,
+          0
+         ],
+         [
+          9944.800000000745,
+          0
+         ],
+         [
+          10044.10000000149,
+          0
+         ],
+         [
+          10150.199999999255,
+          0
+         ],
+         [
+          10245.39999999851,
+          0
+         ]
+        ]
+       },
+       "recv": {
+        "bytes": 67108864,
+        "frames": 1024,
+        "first": 3246.199999999255,
+        "last": 6383.39999999851,
+        "durationMs": 3137.199999999255,
+        "rateMibPerSecond": 20.400357006252456,
+        "gapP50": 1,
+        "gapP90": 1.3999999985098839,
+        "gapP99": 3,
+        "gapMax": 425.6000000014901,
+        "gaps": [
+         1,
+         1.199999999254942,
+         1.6000000014901161,
+         1.1000000014901161,
+         1.2999999970197678,
+         1.2000000029802322,
+         1.0999999977648258,
+         1.4000000022351742,
+         1.0999999977648258,
+         1.300000000745058,
+         1.300000000745058,
+         1.5999999977648258,
+         1.1000000014901161,
+         1.1000000014901161,
+         1.3999999985098839,
+         1.3999999985098839,
+         1.300000000745058,
+         1.199999999254942,
+         1.300000000745058,
+         1.300000000745058,
+         1,
+         1.199999999254942,
+         1.199999999254942,
+         425,
+         1.300000000745058,
+         425.6000000014901,
+         2.099999997764826,
+         408.9000000022352,
+         1.300000000745058,
+         3.7999999970197678,
+         3,
+         2.2000000029802322,
+         407.79999999701977,
+         4.200000002980232,
+         1.699999999254942,
+         4.199999999254942,
+         406.5,
+         2.100000001490116,
+         3,
+         2.699999999254942,
+         1.199999999254942,
+         1.5,
+         1,
+         1.1000000014901161,
+         0.8999999985098839,
+         0.8999999985098839,
+         1.5,
+         1,
+         0.9000000022351742,
+         0.6999999992549419,
+         1,
+         0.8000000007450581,
+         0.8999999985098839,
+         0.9000000022351742,
+         1.0999999977648258,
+         1,
+         1,
+         0.8000000007450581,
+         0.8000000007450581,
+         1.300000000745058,
+         1,
+         1.0999999977648258,
+         0.8000000007450581,
+         1.1000000014901161,
+         1,
+         1,
+         1.0999999977648258,
+         1.1000000014901161,
+         1,
+         1,
+         0.8999999985098839,
+         1.300000000745058,
+         0.6999999992549419,
+         0.8000000007450581,
+         1.300000000745058,
+         1.199999999254942,
+         0.8999999985098839,
+         1,
+         1.2000000029802322,
+         1.0999999977648258,
+         1.1000000014901161,
+         0.8999999985098839,
+         0.9000000022351742,
+         1.199999999254942,
+         1.0999999977648258,
+         1,
+         0.9000000022351742,
+         1.199999999254942,
+         1.199999999254942,
+         0.9000000022351742,
+         1.0999999977648258,
+         1.199999999254942,
+         0.8000000007450581,
+         0.8000000007450581,
+         1.1000000014901161,
+         0.7999999970197678,
+         0.9000000022351742,
+         0.8999999985098839,
+         0.9000000022351742,
+         0.7999999970197678,
+         1.1000000014901161,
+         0.8000000007450581,
+         1,
+         1.199999999254942,
+         1.1000000014901161,
+         1,
+         1.0999999977648258,
+         0.9000000022351742,
+         0.8999999985098839,
+         0.8999999985098839,
+         0.9000000022351742,
+         0.8999999985098839,
+         0.9000000022351742,
+         1,
+         0.8999999985098839,
+         1,
+         0.8999999985098839,
+         1,
+         1,
+         0.9000000022351742,
+         0.8999999985098839,
+         0.9000000022351742,
+         1.0999999977648258,
+         0.9000000022351742,
+         1,
+         1.0999999977648258,
+         1,
+         0.8000000007450581,
+         0.8000000007450581,
+         1.0999999977648258,
+         1.1000000014901161,
+         0.8999999985098839,
+         0.9000000022351742,
+         0.8999999985098839,
+         0.8000000007450581,
+         1.199999999254942,
+         1,
+         0.9000000022351742,
+         0.8999999985098839,
+         1.199999999254942,
+         0.9000000022351742,
+         1,
+         0.7999999970197678,
+         1.1000000014901161,
+         1,
+         0.8999999985098839,
+         0.9000000022351742,
+         1.3999999985098839,
+         0.9000000022351742,
+         0.6999999992549419,
+         0.8999999985098839,
+         0.6999999992549419,
+         0.9000000022351742,
+         1,
+         0.8999999985098839,
+         1.199999999254942,
+         0.7000000029802322,
+         1.0999999977648258,
+         0.8000000007450581,
+         1.1000000014901161,
+         1.0999999977648258,
+         1.1000000014901161,
+         0.8999999985098839,
+         0.8000000007450581,
+         0.8999999985098839,
+         1,
+         1.2000000029802322,
+         0.8999999985098839,
+         1,
+         0.8000000007450581,
+         1.0999999977648258,
+         1.1000000014901161,
+         0.8999999985098839,
+         1.1000000014901161,
+         0.8000000007450581,
+         0.8999999985098839,
+         1.1000000014901161,
+         1,
+         0.8000000007450581,
+         1,
+         0.8999999985098839,
+         0.8999999985098839,
+         1.4000000022351742,
+         1,
+         1,
+         0.8000000007450581,
+         1,
+         1.199999999254942,
+         0.8000000007450581,
+         1,
+         1,
+         1,
+         0.8999999985098839,
+         0.6000000014901161,
+         1,
+         0.8999999985098839,
+         0.8999999985098839,
+         0.8000000007450581,
+         1.1000000014901161,
+         1,
+         1,
+         0.8000000007450581,
+         1,
+         0.8999999985098839,
+         1.3999999985098839,
+         1,
+         1,
+         0.9000000022351742,
+         1.5,
+         0.8999999985098839,
+         0.8000000007450581,
+         0.8000000007450581,
+         0.8000000007450581,
+         1.0999999977648258,
+         0.9000000022351742,
+         0.7999999970197678,
+         1,
+         1.1000000014901161,
+         0.8999999985098839,
+         1.1000000014901161,
+         1,
+         1.1000000014901161,
+         1,
+         0.7999999970197678,
+         0.9000000022351742,
+         1.199999999254942,
+         0.8000000007450581,
+         0.8999999985098839,
+         1.199999999254942,
+         1.1000000014901161,
+         1,
+         1,
+         1.199999999254942,
+         1,
+         0.9000000022351742,
+         1.0999999977648258,
+         1,
+         1,
+         1.1000000014901161,
+         1,
+         0.8000000007450581,
+         1.0999999977648258,
+         0.8000000007450581,
+         1,
+         0.8999999985098839,
+         1.1000000014901161,
+         1.1000000014901161,
+         0.7999999970197678,
+         0.9000000022351742,
+         0.8999999985098839,
+         1,
+         1,
+         1,
+         0.8000000007450581,
+         0.8999999985098839,
+         0.9000000022351742,
+         0.8999999985098839,
+         0.8000000007450581,
+         1,
+         1.1000000014901161,
+         1,
+         0.7999999970197678,
+         0.9000000022351742,
+         1,
+         1,
+         0.8999999985098839,
+         0.9000000022351742,
+         1,
+         1.199999999254942,
+         1,
+         1.0999999977648258,
+         1,
+         0.9000000022351742,
+         0.8999999985098839,
+         1,
+         1.1000000014901161,
+         1.0999999977648258,
+         0.9000000022351742,
+         0.8000000007450581,
+         1,
+         1.0999999977648258,
+         0.9000000022351742,
+         1,
+         0.7999999970197678,
+         0.9000000022351742,
+         1.300000000745058,
+         1,
+         0.8999999985098839,
+         1,
+         1.199999999254942,
+         0.9000000022351742,
+         1,
+         0.7999999970197678,
+         1,
+         1.2000000029802322,
+         1,
+         0.8999999985098839,
+         0.8999999985098839,
+         1,
+         1.1000000014901161,
+         3,
+         1,
+         1.1000000014901161,
+         0.8999999985098839,
+         1.199999999254942,
+         1,
+         1,
+         1.199999999254942,
+         1.1000000014901161,
+         1,
+         1,
+         1.1000000014901161,
+         1,
+         0.8999999985098839,
+         1,
+         1.199999999254942,
+         1.1000000014901161,
+         1,
+         1.300000000745058,
+         1.0999999977648258,
+         1,
+         1.1000000014901161,
+         0.8000000007450581,
+         1,
+         0.8999999985098839,
+         0.8999999985098839,
+         0.8000000007450581,
+         1.300000000745058,
+         1,
+         0.8000000007450581,
+         1.199999999254942,
+         0.8999999985098839,
+         1.2000000029802322,
+         0.8999999985098839,
+         0.8999999985098839,
+         0.9000000022351742,
+         1,
+         1.199999999254942,
+         1,
+         0.8999999985098839,
+         0.9000000022351742,
+         1.0999999977648258,
+         0.9000000022351742,
+         0.8999999985098839,
+         1.1000000014901161,
+         1,
+         1,
+         0.8999999985098839,
+         1.1000000014901161,
+         1.0999999977648258,
+         0.8000000007450581,
+         0.6999999992549419,
+         1.1000000014901161,
+         1.199999999254942,
+         1.300000000745058,
+         0.8999999985098839,
+         0.8000000007450581,
+         0.6999999992549419,
+         1,
+         0.8000000007450581,
+         1,
+         0.9000000022351742,
+         1.199999999254942,
+         0.8000000007450581,
+         1,
+         0.8999999985098839,
+         1.199999999254942,
+         0.8000000007450581,
+         1,
+         1,
+         1.199999999254942,
+         1.300000000745058,
+         0.8000000007450581,
+         0.8999999985098839,
+         1.199999999254942,
+         1,
+         0.9000000022351742,
+         1.3999999985098839,
+         1.199999999254942,
+         0.9000000022351742,
+         0.8000000007450581,
+         1.199999999254942,
+         0.8000000007450581,
+         1,
+         0.8999999985098839,
+         0.8999999985098839,
+         0.9000000022351742,
+         1.0999999977648258,
+         0.9000000022351742,
+         0.8999999985098839,
+         0.9000000022351742,
+         1,
+         0.8999999985098839,
+         0.8999999985098839,
+         1.2000000029802322,
+         1.199999999254942,
+         0.8999999985098839,
+         1,
+         0.9000000022351742,
+         1,
+         1,
+         0.8999999985098839,
+         0.8000000007450581,
+         0.8999999985098839,
+         1,
+         0.9000000022351742,
+         1,
+         1.0999999977648258,
+         0.9000000022351742,
+         0.7999999970197678,
+         1.4000000022351742,
+         0.6999999992549419,
+         1.199999999254942,
+         0.9000000022351742,
+         1,
+         0.7999999970197678,
+         0.9000000022351742,
+         1.0999999977648258,
+         1,
+         0.9000000022351742,
+         0.8000000007450581,
+         1.0999999977648258,
+         1,
+         0.9000000022351742,
+         1.0999999977648258,
+         1.199999999254942,
+         1,
+         0.8000000007450581,
+         0.8000000007450581,
+         1.199999999254942,
+         0.8000000007450581,
+         0.8999999985098839,
+         0.9000000022351742,
+         0.8999999985098839,
+         1.1000000014901161,
+         0.8999999985098839,
+         1,
+         0.9000000022351742,
+         1.0999999977648258,
+         1.199999999254942,
+         1,
+         1,
+         1.1000000014901161,
+         1,
+         0.8999999985098839,
+         0.9000000022351742,
+         1.0999999977648258,
+         0.9000000022351742,
+         0.6999999992549419,
+         1.1000000014901161,
+         0.7999999970197678,
+         1.1000000014901161,
+         1,
+         1,
+         1,
+         0.8000000007450581,
+         1,
+         0.8999999985098839,
+         1.300000000745058,
+         1,
+         1.1000000014901161,
+         0.8999999985098839,
+         0.8000000007450581,
+         1,
+         1.3999999985098839,
+         0.9000000022351742,
+         1,
+         0.8999999985098839,
+         1.1000000014901161,
+         0.7999999970197678,
+         0.8000000007450581,
+         1,
+         1,
+         1.199999999254942,
+         1.5,
+         1.5,
+         1.9000000022351742,
+         3,
+         0.09999999776482582,
+         0,
+         0.5,
+         1,
+         0.9000000022351742,
+         1.0999999977648258,
+         0.9000000022351742,
+         0.8999999985098839,
+         0.8000000007450581,
+         0.8999999985098839,
+         1.2000000029802322,
+         1,
+         0.8999999985098839,
+         0.8000000007450581,
+         1.199999999254942,
+         1,
+         0.6999999992549419,
+         0.9000000022351742,
+         1.0999999977648258,
+         0.9000000022351742,
+         0.8999999985098839,
+         1.199999999254942,
+         0.9000000022351742,
+         1,
+         0.8999999985098839,
+         0.8999999985098839,
+         1.1000000014901161,
+         1.199999999254942,
+         0.9000000022351742,
+         0.7999999970197678,
+         0.9000000022351742,
+         1.300000000745058,
+         0.8999999985098839,
+         0.8999999985098839,
+         0.9000000022351742,
+         1,
+         0.8000000007450581,
+         0.7999999970197678,
+         0.8000000007450581,
+         1,
+         1.1000000014901161,
+         1,
+         0.8999999985098839,
+         1.199999999254942,
+         0.9000000022351742,
+         0.8999999985098839,
+         0.8000000007450581,
+         1,
+         0.8999999985098839,
+         1.1000000014901161,
+         0.8999999985098839,
+         1.6000000014901161,
+         1,
+         0.6999999992549419,
+         1.1000000014901161,
+         0.8000000007450581,
+         1.0999999977648258,
+         0.8000000007450581,
+         1,
+         0.8999999985098839,
+         0.9000000022351742,
+         1,
+         0.8999999985098839,
+         1,
+         0.8000000007450581,
+         1,
+         0.6999999992549419,
+         1,
+         1,
+         0.8000000007450581,
+         0.8999999985098839,
+         0.9000000022351742,
+         1.199999999254942,
+         0.8000000007450581,
+         1,
+         1,
+         1.199999999254942,
+         1.1000000014901161,
+         1,
+         1,
+         0.7999999970197678,
+         1,
+         0.8000000007450581,
+         1.199999999254942,
+         0.7000000029802322,
+         1,
+         0.7999999970197678,
+         1.1000000014901161,
+         1,
+         0.8000000007450581,
+         1,
+         0.8000000007450581,
+         1.0999999977648258,
+         1.1000000014901161,
+         0.8999999985098839,
+         0.8000000007450581,
+         1,
+         0.8000000007450581,
+         1,
+         0.8999999985098839,
+         0.9000000022351742,
+         0.8999999985098839,
+         1,
+         0.8999999985098839,
+         0.8000000007450581,
+         1.1000000014901161,
+         0.8999999985098839,
+         0.9000000022351742,
+         1,
+         1.199999999254942,
+         0.8000000007450581,
+         0.8999999985098839,
+         0.6999999992549419,
+         0.8000000007450581,
+         1,
+         0.8999999985098839,
+         0.9000000022351742,
+         0.8000000007450581,
+         1,
+         1.0999999977648258,
+         0.9000000022351742,
+         0.8999999985098839,
+         0.8000000007450581,
+         1,
+         0.8999999985098839,
+         0.8000000007450581,
+         1,
+         1.199999999254942,
+         1,
+         0.8000000007450581,
+         1,
+         0.8000000007450581,
+         1.300000000745058,
+         0.6999999992549419,
+         0.8000000007450581,
+         0.6999999992549419,
+         1.0999999977648258,
+         1.1000000014901161,
+         0.8999999985098839,
+         0.8000000007450581,
+         0.9000000022351742,
+         1.199999999254942,
+         0.8999999985098839,
+         0.6999999992549419,
+         1.4000000022351742,
+         1,
+         0.8000000007450581,
+         1.0999999977648258,
+         1.1000000014901161,
+         0.8000000007450581,
+         0.8999999985098839,
+         0.8999999985098839,
+         0.8000000007450581,
+         0.9000000022351742,
+         0.8999999985098839,
+         0.8000000007450581,
+         1.0999999977648258,
+         0.8000000007450581,
+         1.199999999254942,
+         1,
+         0.8000000007450581,
+         1,
+         0.9000000022351742,
+         1.0999999977648258,
+         0.8000000007450581,
+         1,
+         1.1000000014901161,
+         0.7999999970197678,
+         1.2000000029802322,
+         0.8999999985098839,
+         0.6999999992549419,
+         0.8000000007450581,
+         0.8999999985098839,
+         1,
+         1,
+         1.2000000029802322,
+         1.199999999254942,
+         1.800000000745058,
+         0.19999999925494194,
+         1,
+         0.8000000007450581,
+         0.6999999992549419,
+         1.0999999977648258,
+         0.9000000022351742,
+         1,
+         0.8000000007450581,
+         0.7999999970197678,
+         0.9000000022351742,
+         0.8999999985098839,
+         1,
+         0.9000000022351742,
+         0.8999999985098839,
+         0.8999999985098839,
+         1,
+         0.9000000022351742,
+         1,
+         0.6999999992549419,
+         0.8999999985098839,
+         1,
+         1.1000000014901161,
+         0.8999999985098839,
+         0.8000000007450581,
+         1,
+         1.300000000745058,
+         0.8000000007450581,
+         0.8000000007450581,
+         1,
+         0.8999999985098839,
+         0.8000000007450581,
+         0.8999999985098839,
+         0.6000000014901161,
+         0.8999999985098839,
+         0.9000000022351742,
+         1.0999999977648258,
+         0.9000000022351742,
+         0.7999999970197678,
+         0.9000000022351742,
+         1,
+         1,
+         0.8999999985098839,
+         0.8000000007450581,
+         1.199999999254942,
+         0.8000000007450581,
+         1.1000000014901161,
+         0.7999999970197678,
+         0.8000000007450581,
+         1.199999999254942,
+         1,
+         0.9000000022351742,
+         0.6999999992549419,
+         1,
+         1,
+         1.1000000014901161,
+         1,
+         0.8999999985098839,
+         0.8000000007450581,
+         0.8000000007450581,
+         1.0999999977648258,
+         0.9000000022351742,
+         0.8999999985098839,
+         0.8999999985098839,
+         1,
+         1,
+         1,
+         0.9000000022351742,
+         0.8000000007450581,
+         1,
+         0.7999999970197678,
+         1.1000000014901161,
+         0.8000000007450581,
+         0.8999999985098839,
+         1,
+         0.9000000022351742,
+         1.0999999977648258,
+         0.9000000022351742,
+         0.8999999985098839,
+         1,
+         1,
+         0.8999999985098839,
+         0.8000000007450581,
+         1,
+         1,
+         1,
+         0.8000000007450581,
+         0.8000000007450581,
+         1.199999999254942,
+         0.8999999985098839,
+         0.8000000007450581,
+         0.9000000022351742,
+         1,
+         1.0999999977648258,
+         0.8000000007450581,
+         0.8999999985098839,
+         0.9000000022351742,
+         0.8999999985098839,
+         1.1000000014901161,
+         0.8000000007450581,
+         1,
+         1.0999999977648258,
+         0.9000000022351742,
+         0.7999999970197678,
+         1,
+         1.1000000014901161,
+         0.8000000007450581,
+         1,
+         0.8999999985098839,
+         1,
+         1,
+         1,
+         1,
+         0.9000000022351742,
+         0.7999999970197678,
+         1,
+         0.9000000022351742,
+         1.199999999254942,
+         1.1000000014901161,
+         0.6999999992549419,
+         1.199999999254942,
+         0.8000000007450581,
+         0.8999999985098839,
+         0.9000000022351742,
+         1,
+         1,
+         0.8999999985098839,
+         0.8000000007450581,
+         1.0999999977648258,
+         0.9000000022351742,
+         1.199999999254942,
+         0.8000000007450581,
+         1.199999999254942,
+         1.1000000014901161,
+         1,
+         1,
+         1.0999999977648258,
+         0.9000000022351742,
+         0.7999999970197678,
+         1,
+         1.1000000014901161,
+         0.8999999985098839,
+         0.9000000022351742,
+         0.8000000007450581,
+         1,
+         0.8999999985098839,
+         0.8999999985098839,
+         0.9000000022351742,
+         0.8000000007450581,
+         0.8999999985098839,
+         1.300000000745058,
+         0.8999999985098839,
+         1,
+         0.8000000007450581,
+         1,
+         1,
+         0.8000000007450581,
+         1.0999999977648258,
+         1,
+         0.9000000022351742,
+         1.3999999985098839,
+         0.8000000007450581,
+         0.6999999992549419,
+         1.300000000745058,
+         1.199999999254942,
+         1.199999999254942,
+         1.5,
+         1.1000000014901161,
+         1.1000000014901161,
+         1.199999999254942,
+         1.300000000745058,
+         1.0999999977648258,
+         0.6000000014901161,
+         1,
+         1.199999999254942,
+         0.8000000007450581,
+         1.5999999977648258,
+         1.1000000014901161,
+         1.1000000014901161,
+         1.199999999254942,
+         0.6999999992549419,
+         0.8000000007450581,
+         1.5999999977648258,
+         1,
+         0.7000000029802322,
+         0.7999999970197678,
+         1.1000000014901161,
+         0.6000000014901161,
+         0.7999999970197678,
+         1.300000000745058,
+         1.199999999254942,
+         1,
+         0.6000000014901161,
+         0.8000000007450581,
+         0.8000000007450581,
+         0.6999999992549419,
+         0.8999999985098839,
+         1.699999999254942,
+         1.6000000014901161,
+         1.300000000745058,
+         1.199999999254942,
+         1.6000000014901161,
+         1.2999999970197678,
+         1,
+         0.7000000029802322,
+         0.7999999970197678,
+         0.6000000014901161,
+         0.8000000007450581,
+         1.199999999254942,
+         1.199999999254942,
+         1,
+         1.6000000014901161,
+         0.6999999992549419,
+         0.8999999985098839,
+         1.7000000029802322,
+         1.5,
+         0.6999999992549419,
+         0.8000000007450581,
+         0.8999999985098839,
+         0.6999999992549419,
+         1.6000000014901161,
+         1.699999999254942,
+         1.6000000014901161,
+         1.3999999985098839,
+         1.8999999985098839,
+         1.4000000022351742,
+         1.5999999977648258,
+         1.800000000745058,
+         1.699999999254942,
+         1.7000000029802322,
+         1.699999999254942,
+         1.699999999254942,
+         1.6000000014901161,
+         1.699999999254942,
+         1.5999999977648258,
+         1.4000000022351742,
+         1.8999999985098839,
+         1.6000000014901161,
+         1.5,
+         1.3999999985098839,
+         1.199999999254942,
+         1.6000000014901161,
+         1.699999999254942,
+         1.6000000014901161,
+         1.5999999977648258,
+         1.4000000022351742,
+         1.699999999254942,
+         0.8999999985098839,
+         0.9000000022351742,
+         1,
+         1.199999999254942,
+         1.3999999985098839,
+         1.6000000014901161,
+         1.199999999254942,
+         1.5,
+         1.699999999254942,
+         0.9000000022351742,
+         0.8000000007450581,
+         1.0999999977648258,
+         0.8000000007450581,
+         0.8999999985098839,
+         1,
+         1.5,
+         1.6000000014901161,
+         1.699999999254942,
+         1.6000000014901161,
+         1.8999999985098839,
+         1.6000000014901161,
+         1.5,
+         1.800000000745058,
+         1.5,
+         1.699999999254942,
+         1.800000000745058,
+         1.699999999254942,
+         1.5,
+         1.699999999254942,
+         1.3999999985098839,
+         0.9000000022351742,
+         1.199999999254942,
+         1,
+         0.8000000007450581,
+         1,
+         1.0999999977648258,
+         2.100000001490116,
+         0.8000000007450581,
+         1.3999999985098839,
+         1.300000000745058,
+         1,
+         1.199999999254942,
+         1.5,
+         1,
+         1,
+         1.199999999254942,
+         1,
+         1,
+         1.1000000014901161,
+         1.1000000014901161,
+         1.199999999254942,
+         1.199999999254942,
+         1.300000000745058,
+         1.699999999254942,
+         0.8999999985098839,
+         0.9000000022351742,
+         1.300000000745058,
+         1.2999999970197678,
+         1.1000000014901161,
+         1.800000000745058,
+         0.5999999977648258,
+         0.6000000014901161,
+         0.6999999992549419,
+         0.6000000014901161,
+         0.5999999977648258,
+         0.8000000007450581,
+         1,
+         1.4000000022351742,
+         1.8999999985098839,
+         1.699999999254942,
+         1.6000000014901161,
+         1.8999999985098839,
+         1.4000000022351742,
+         1.8999999985098839,
+         0.8999999985098839,
+         1,
+         1,
+         1,
+         0.8000000007450581,
+         0.9000000022351742,
+         1,
+         0.8999999985098839,
+         1,
+         0.8999999985098839,
+         1.1000000014901161,
+         1.1000000014901161,
+         1.199999999254942,
+         0.8999999985098839,
+         1,
+         1.4000000022351742,
+         0.8999999985098839,
+         1,
+         1,
+         0.8999999985098839,
+         1.2000000029802322,
+         0.8999999985098839,
+         0.8999999985098839,
+         1,
+         1,
+         1,
+         0.9000000022351742,
+         1,
+         0.8999999985098839,
+         1,
+         1.1000000014901161,
+         1,
+         1.3999999985098839,
+         1,
+         1.4000000022351742,
+         1.199999999254942,
+         0.8000000007450581,
+         0.8999999985098839,
+         0.8000000007450581,
+         4.800000000745058,
+         0,
+         0.09999999776482582,
+         0.19999999925494194,
+         1.5,
+         1,
+         1,
+         1
+        ]
+       }
+      }
+     }
+    }
+   },
+   "netLogFiles": {}
+  }
+ ],
+ "systemEnd": {
+  "availableMiB": 37377.1,
+  "usedPercent": 42.2,
+  "swapUsedMiB": 188.7
+ },
+ "llmProcessesEnd": []
+}

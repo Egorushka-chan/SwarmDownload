@@ -35,9 +35,11 @@ LOCAL = HERE / ".local"
 LLM_PATTERN = re.compile(r"(lm[ -]?studio|ollama|llama\.exe|lmstudio)", re.I)
 # Same flags as the room harness: they suppress *backgrounding* throttling, so any
 # remaining slowness is attributable to the browser itself or to window state.
+# --disable-features is assembled in main() so extra feature switches merge into one flag.
 THROTTLE_FLAGS = ["--no-first-run", "--disable-features=msEdgeFirstRunExperience",
                   "--disable-background-timer-throttling", "--disable-renderer-backgrounding",
                   "--disable-backgrounding-occluded-windows"]
+MDNS_FEATURE = "WebRtcHideLocalIpsWithMdns"  # off => real candidate IPs in SDP and getStats
 STATES = ("foreground", "background", "minimized", "occluded")
 
 
@@ -77,30 +79,31 @@ def llm_processes():
     return found
 
 
-def browser_pids(profile):
-    pids = []
-    for proc in psutil.process_iter(["cmdline", "name"]):
+def browser_processes(profile):
+    """All browser processes of a launched profile (parent + children) with command lines.
+
+    Matches processes by resolving their --user-data-dir argument to the profile path, so it
+    is insensitive to path normalization differences between what Playwright passed and what
+    Chromium re-prints in its command line.
+    """
+    target = Path(profile).resolve()
+    rows = []
+    for proc in psutil.process_iter(["pid", "name", "cmdline"]):
         try:
             args = proc.info["cmdline"] or []
-            if f"--user-data-dir={profile}" in args and not any(a.startswith("--type=") for a in args):
-                pids.append(proc.pid)
-        except (psutil.NoSuchProcess, psutil.AccessDenied):
-            continue
-    return pids
-
-
-def process_stats(pids):
-    rows = []
-    for pid in pids:
-        try:
-            proc = psutil.Process(pid)
-            row = {"pid": pid, "rssMiB": round(proc.memory_info().rss / MIB, 1)}
+            udd = next((a.split("=", 1)[1] for a in args if a.lower().startswith("--user-data-dir=")), None)
+            if not udd or Path(udd).resolve() != target:
+                continue
+            row = {"pid": proc.pid, "name": proc.info["name"],
+                   "isParent": not any(a.startswith("--type=") for a in args),
+                   "type": next((a.split("=", 1)[1] for a in args if a.startswith("--type=")), "browser")}
             try:
-                row["pageFaults"] = proc.num_page_faults()
-            except Exception:
+                row["rssMiB"] = round(proc.memory_info().rss / MIB, 1)
+            except (psutil.Error, OSError):
                 pass
+            row["cmdline"] = " ".join(args)[:1500]
             rows.append(row)
-        except psutil.NoSuchProcess:
+        except (psutil.NoSuchProcess, psutil.AccessDenied, OSError, ValueError):
             continue
     return rows
 
@@ -165,8 +168,16 @@ def summarize(run):
         for peer, conn in dump["conns"].items():
             send = conn["send"]
             recv = conn["recv"]
+            route = conn.get("route") or []
+            pair = next((p for p in route if p.get("localIp") or p.get("remoteIp")), route[0] if route else {})
+            binding = f"{pair.get('localIp')} -> {pair.get('remoteIp')}" if pair else "?"
+            # ICE-level RTT of the selected candidate pair (getStats candidate-pair), recorded
+            # per run; mapped against the ctl-channel RTT to separate transport-path latency
+            # from SCTP/application-side latency (audit §15.8).
+            crt = next((p.get("currentRoundTripTime") for p in route
+                        if p.get("currentRoundTripTime") is not None), None)
             lines.append(
-                f"  {name} -> {peer}: sent {send['bytes'] / MIB:8.1f} MiB in "
+                f"  {name} -> {peer} [{binding}]: sent {send['bytes'] / MIB:8.1f} MiB in "
                 f"{send['durationMs'] / 1000:7.1f} s = {send['rateMibPerSecond'] or 0:6.2f} MiB/s | "
                 f"recv {recv['bytes'] / MIB:8.1f} MiB @ {recv['rateMibPerSecond'] or 0:6.2f} MiB/s | "
                 f"bpWaits {send['bpWaits']:5d} bpWait {send['bpWaitMs'] / 1000:7.1f} s "
@@ -175,7 +186,8 @@ def summarize(run):
                 f"sctpMax {conn['sctpMaxMessageSize']} lag p99 {dump['lag']['p99'] or 0:.1f} ms"
                 + (f" | ctl rtt p50 {conn['ctl']['rttP50'] or 0:6.1f} p99 {conn['ctl']['rttP99'] or 0:6.1f} "
                    f"max {conn['ctl']['rttMax'] or 0:6.1f} ms (n={conn['ctl']['pongsGot']})"
-                   if conn.get("ctl") else ""))
+                   if conn.get("ctl") else "")
+                + (f" | ice crt {crt * 1000:6.1f} ms" if crt is not None else ""))
     return "\n".join(lines)
 
 
@@ -201,12 +213,20 @@ def run_once(pw, args, slots, states, run_index):
     work.mkdir(parents=True, exist_ok=True)
     pages, cdps, versions = {}, {}, {}
     contexts = []
+    netlog_dir = None
+    if args.net_log:
+        netlog_dir = Path(args.net_log).resolve()
+        netlog_dir.mkdir(parents=True, exist_ok=True)
     try:
         for name, executable in slots:
             profile = work / f"profile-{name}"
+            launch_args = list(args.flags)
+            if netlog_dir:
+                launch_args += [f"--log-net-log={netlog_dir / f'{args.tag}-r{run_index}-{name}.json'}",
+                                "--net-log-capture-mode=IncludeSensitive"]
             context = pw.chromium.launch_persistent_context(
                 str(profile), executable_path=str(executable), headless=args.headless,
-                args=args.flags)
+                args=launch_args)
             contexts.append(context)
             page = context.pages[0]
             page.goto(args.page_url)
@@ -216,7 +236,8 @@ def run_once(pw, args, slots, states, run_index):
                 "totalBytes": int(args.mib * MIB),
                 # With --directions given, unlisted slots send nothing; without it everyone sends.
                 "sendTo": (args.directions_map.get(name, []) if args.directions_map else None),
-                "ctlMode": args.ctl_mode, "ctlSend": args.ctl_pings_map.get(name)})
+                "ctlMode": args.ctl_mode, "ctlSend": args.ctl_pings_map.get(name),
+                "ifaceFilter": args.iface_map.get(name, "")})
             cdp = context.new_cdp_session(page)
             cdps[name] = cdp
             version = cdp.send("Browser.getVersion")
@@ -234,18 +255,14 @@ def run_once(pw, args, slots, states, run_index):
             stats_interval=args.stats_interval, allow_timeout=args.allow_timeout)
         time.sleep(3.0)  # grace for in-flight frames
         dumps = {name: pages[name].evaluate("bench.dump()") for name in names}
-        processes = {name: process_stats(browser_pids(work / f"profile-{name}")) for name in names}
-        command_lines = {}
-        for name, _ in slots:
-            pids = browser_pids(work / f"profile-{name}")
-            if pids:
-                try:
-                    command_lines[name] = " ".join(psutil.Process(pids[0]).cmdline())[:2000]
-                except psutil.Error:
-                    command_lines[name] = ""
+        processes = {name: browser_processes(work / f"profile-{name}") for name in names}
+        command_lines = {name: next((row["cmdline"] for row in processes[name] if row["isParent"]), "")
+                         for name in names}
         return {"versions": versions, "processes": processes, "browserCommandLines": command_lines,
                 "memoryEnd": system_snapshot(), "progressSeries": series, "statsSeries": stats_series,
-                "timedOut": timed_out, "dumps": dumps}
+                "timedOut": timed_out, "dumps": dumps,
+                "netLogFiles": ({name: str(netlog_dir / f"{args.tag}-r{run_index}-{name}.json")
+                                 for name in names} if netlog_dir else {})}
     finally:
         for context in contexts:
             try:
@@ -256,7 +273,7 @@ def run_once(pw, args, slots, states, run_index):
         for name in [slot[0] for slot in slots]:
             profile = work / f"profile-{name}"
             for _ in range(20):
-                if not browser_pids(profile):
+                if not browser_processes(profile):
                     break
                 time.sleep(0.5)
 
@@ -277,6 +294,16 @@ def main():
                         help="control pings on a dedicated channel vs interleaved into the bulk stream vs none")
     parser.add_argument("--ctl-pings", choices=["both", "sender", "receiver"], default="both",
                         help="with --ctl-mode separate: which side emits control pings, derived from --directions")
+    parser.add_argument("--iface", default="",
+                        help="force candidate addresses: one prefix for all slots ('192.168.3.') "
+                             "or per slot 'A=192.168.3.,B=172.23.96.'; empty = no filter. "
+                             "Requires --real-ips so SDP carries real IPs instead of mDNS names")
+    parser.add_argument("--real-ips", action="store_true",
+                        help=f"disable {MDNS_FEATURE} so SDP/getStats show real candidate IPs "
+                             "(needed for --iface and for recording bindings)")
+    parser.add_argument("--net-log", type=Path,
+                        help="directory for per-slot Chromium net-log dumps (--log-net-log); "
+                             "files are flushed on browser exit: <tag>-r<run>-<slot>.json")
     parser.add_argument("--allow-timeout", action="store_true",
                         help="on run timeout, write evidence with partial data instead of aborting")
     parser.add_argument("--stats-interval", type=float, default=5.0,
@@ -296,7 +323,28 @@ def main():
     for name, executable in slots:
         if not executable.exists():
             raise SystemExit(f"browser executable for slot {name} not found: {executable}")
-    args.flags = [] if args.no_throttle_flags else list(THROTTLE_FLAGS)
+    args.flags = [] if args.no_throttle_flags else [
+        flag for flag in THROTTLE_FLAGS if not flag.startswith("--disable-features")]
+    features = ([] if args.no_throttle_flags else
+                [flag.split("=", 1)[1] for flag in THROTTLE_FLAGS if flag.startswith("--disable-features")])
+    if args.real_ips:
+        features.append(MDNS_FEATURE)
+    if features:
+        args.flags.append("--disable-features=" + ",".join(features))
+    args.iface_map = {name: "" for name, _ in slots}
+    if args.iface:
+        if "=" in args.iface:
+            for item in args.iface.split(","):
+                name, _, prefix = item.partition("=")
+                name = name.strip().upper()
+                if name not in args.iface_map:
+                    raise SystemExit(f"unknown slot {name!r} in --iface")
+                args.iface_map[name] = prefix.strip()
+        else:
+            for name in args.iface_map:
+                args.iface_map[name] = args.iface.strip()
+        if not args.real_ips:
+            raise SystemExit("--iface requires --real-ips: SDP must carry real candidate IPs, not mDNS names")
     states = parse_states(args.states, [name for name, _ in slots])
     directions = {}
     if args.directions:
@@ -326,6 +374,7 @@ def main():
                            "highWaterBytes": args.high_water, "throttleFlags": args.flags,
                            "states": states, "directions": directions,
                            "ctlMode": args.ctl_mode, "ctlPings": args.ctl_pings,
+                           "iface": args.iface_map, "realIps": args.real_ips,
                            "statsIntervalSeconds": args.stats_interval},
                 "systemStart": system_snapshot(), "llmProcessesStart": llm_processes(),
                 "runs": []}

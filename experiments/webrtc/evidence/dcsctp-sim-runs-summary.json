@@ -1,0 +1,1617 @@
+[
+ {
+  "file": "runs\\e1-base.jsonl",
+  "tag": "e1-base",
+  "done": true,
+  "ms": 0,
+  "mib_per_s": 0.0,
+  "integrity": true,
+  "stalls_ge50_n": 0,
+  "stalls_first12": [],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 0,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": null,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\e2-dly0.jsonl",
+  "tag": "dly0",
+  "done": true,
+  "ms": 0,
+  "mib_per_s": 0.0,
+  "integrity": true,
+  "stalls_ge50_n": 0,
+  "stalls_first12": [],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 0,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": null,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\e2-dly1.jsonl",
+  "tag": "dly1",
+  "done": true,
+  "ms": 45,
+  "mib_per_s": 355.556,
+  "integrity": true,
+  "stalls_ge50_n": 0,
+  "stalls_first12": [],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": null,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\e2-dly10.jsonl",
+  "tag": "dly10",
+  "done": true,
+  "ms": 450,
+  "mib_per_s": 35.556,
+  "integrity": true,
+  "stalls_ge50_n": 0,
+  "stalls_first12": [],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 10,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": null,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\e2-dly2.jsonl",
+  "tag": "dly2",
+  "done": true,
+  "ms": 90,
+  "mib_per_s": 177.778,
+  "integrity": true,
+  "stalls_ge50_n": 0,
+  "stalls_first12": [],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 2,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": null,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\e2-dly25.jsonl",
+  "tag": "dly25",
+  "done": true,
+  "ms": 1125,
+  "mib_per_s": 14.222,
+  "integrity": true,
+  "stalls_ge50_n": 20,
+  "stalls_first12": [
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50
+  ],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 25,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": null,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\e2-dly5.jsonl",
+  "tag": "dly5",
+  "done": true,
+  "ms": 225,
+  "mib_per_s": 71.111,
+  "integrity": true,
+  "stalls_ge50_n": 0,
+  "stalls_first12": [],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 5,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": null,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\e2-dly50.jsonl",
+  "tag": "dly50",
+  "done": true,
+  "ms": 2250,
+  "mib_per_s": 7.111,
+  "integrity": true,
+  "stalls_ge50_n": 20,
+  "stalls_first12": [
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100
+  ],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 50,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": null,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\e3-dly100.jsonl",
+  "tag": "dly100",
+  "done": true,
+  "ms": 4500,
+  "mib_per_s": 3.556,
+  "integrity": true,
+  "stalls_ge50_n": 20,
+  "stalls_first12": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "timer_fires": {
+   "delayed-ack": 10
+  },
+  "cfg": {
+   "delay_ms": 100,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": null,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eB-t120.jsonl",
+  "tag": "eB-t120",
+  "done": true,
+  "ms": 1678,
+  "mib_per_s": 38.141,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   189
+  ],
+  "timer_fires": {
+   "delayed-ack": 1
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eB-t160.jsonl",
+  "tag": "eB-t160",
+  "done": true,
+  "ms": 1686,
+  "mib_per_s": 37.96,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   197
+  ],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eB-t200.jsonl",
+  "tag": "eB-t200",
+  "done": true,
+  "ms": 1694,
+  "mib_per_s": 37.78,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   205
+  ],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eB-t240.jsonl",
+  "tag": "eB-t240",
+  "done": true,
+  "ms": 1702,
+  "mib_per_s": 37.603,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   181
+  ],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eB-t280.jsonl",
+  "tag": "eB-t280",
+  "done": true,
+  "ms": 1678,
+  "mib_per_s": 38.141,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   189
+  ],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eB-t320.jsonl",
+  "tag": "eB-t320",
+  "done": true,
+  "ms": 1686,
+  "mib_per_s": 37.96,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   197
+  ],
+  "timer_fires": {
+   "delayed-ack": 1
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eB-t360.jsonl",
+  "tag": "eB-t360",
+  "done": true,
+  "ms": 1694,
+  "mib_per_s": 37.78,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   205
+  ],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eB-t40.jsonl",
+  "tag": "eB-t40",
+  "done": true,
+  "ms": 1700,
+  "mib_per_s": 37.647,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   211
+  ],
+  "timer_fires": {
+   "delayed-ack": 1
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eB-t400.jsonl",
+  "tag": "eB-t400",
+  "done": true,
+  "ms": 1702,
+  "mib_per_s": 37.603,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   181
+  ],
+  "timer_fires": {
+   "delayed-ack": 1
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eB-t80.jsonl",
+  "tag": "eB-t80",
+  "done": true,
+  "ms": 1702,
+  "mib_per_s": 37.603,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   211
+  ],
+  "timer_fires": {
+   "delayed-ack": 1
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eC-d200.jsonl",
+  "tag": "eC-d200",
+  "done": true,
+  "ms": 1668,
+  "mib_per_s": 38.369,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   179
+  ],
+  "timer_fires": {
+   "delayed-ack": 1
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eC-d250.jsonl",
+  "tag": "eC-d250",
+  "done": true,
+  "ms": 1718,
+  "mib_per_s": 37.253,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   229
+  ],
+  "timer_fires": {
+   "delayed-ack": 1
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eC-d300.jsonl",
+  "tag": "eC-d300",
+  "done": true,
+  "ms": 1768,
+  "mib_per_s": 36.199,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   279
+  ],
+  "timer_fires": {
+   "delayed-ack": 1
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eC-d350.jsonl",
+  "tag": "eC-d350",
+  "done": true,
+  "ms": 1818,
+  "mib_per_s": 35.204,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   329
+  ],
+  "timer_fires": {
+   "delayed-ack": 1
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eC-d400.jsonl",
+  "tag": "eC-d400",
+  "done": true,
+  "ms": 1918,
+  "mib_per_s": 33.368,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   374
+  ],
+  "timer_fires": {
+   "t3-rtx": 1,
+   "delayed-ack": 1
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eC-d420.jsonl",
+  "tag": "eC-d420",
+  "done": true,
+  "ms": 1938,
+  "mib_per_s": 33.024,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   374
+  ],
+  "timer_fires": {
+   "t3-rtx": 1,
+   "delayed-ack": 1
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eC-d450.jsonl",
+  "tag": "eC-d450",
+  "done": true,
+  "ms": 1968,
+  "mib_per_s": 32.52,
+  "integrity": true,
+  "stalls_ge50_n": 2,
+  "stalls_first12": [
+   374,
+   55
+  ],
+  "timer_fires": {
+   "t3-rtx": 1,
+   "delayed-ack": 1
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eC-d500.jsonl",
+  "tag": "eC-d500",
+  "done": true,
+  "ms": 2018,
+  "mib_per_s": 31.715,
+  "integrity": true,
+  "stalls_ge50_n": 2,
+  "stalls_first12": [
+   374,
+   105
+  ],
+  "timer_fires": {
+   "t3-rtx": 1,
+   "delayed-ack": 1
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eD-a-600-450.jsonl",
+  "tag": "eD-a600450",
+  "done": true,
+  "ms": 7707,
+  "mib_per_s": 8.304,
+  "integrity": true,
+  "stalls_ge50_n": 12,
+  "stalls_first12": [
+   456,
+   468,
+   458,
+   452,
+   474,
+   452,
+   468,
+   472,
+   452,
+   472,
+   454,
+   470
+  ],
+  "timer_fires": {
+   "delayed-ack": 6,
+   "t3-rtx": 7
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 500,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eD-b-600-300.jsonl",
+  "tag": "eD-b600300",
+  "done": true,
+  "ms": 2928,
+  "mib_per_s": 21.858,
+  "integrity": true,
+  "stalls_ge50_n": 4,
+  "stalls_first12": [
+   300,
+   282,
+   282,
+   282
+  ],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 500,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eD-b-600-450.jsonl",
+  "tag": "eD-b600450",
+  "done": true,
+  "ms": 8388,
+  "mib_per_s": 7.63,
+  "integrity": true,
+  "stalls_ge50_n": 23,
+  "stalls_first12": [
+   400,
+   400,
+   400,
+   52,
+   378,
+   72,
+   400,
+   400,
+   52,
+   400,
+   52,
+   400
+  ],
+  "timer_fires": {
+   "t3-rtx": 13,
+   "delayed-ack": 4
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 500,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eF-rb0.jsonl",
+  "tag": "eF-rb0",
+  "done": true,
+  "ms": 11734,
+  "mib_per_s": 5.454,
+  "integrity": true,
+  "stalls_ge50_n": 46,
+  "stalls_first12": [
+   218,
+   208,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220
+  ],
+  "timer_fires": {
+   "delayed-ack": 40
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": 0,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1200,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eF-rb128.jsonl",
+  "tag": "eF-rb128",
+  "done": true,
+  "ms": 11734,
+  "mib_per_s": 5.454,
+  "integrity": true,
+  "stalls_ge50_n": 46,
+  "stalls_first12": [
+   218,
+   208,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220
+  ],
+  "timer_fires": {
+   "delayed-ack": 40
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": 128,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1200,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eF-rb16.jsonl",
+  "tag": "eF-rb16",
+  "done": true,
+  "ms": 11734,
+  "mib_per_s": 5.454,
+  "integrity": true,
+  "stalls_ge50_n": 46,
+  "stalls_first12": [
+   218,
+   208,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220
+  ],
+  "timer_fires": {
+   "delayed-ack": 40
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": 16,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1200,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eF-rb32.jsonl",
+  "tag": "eF-rb32",
+  "done": true,
+  "ms": 11734,
+  "mib_per_s": 5.454,
+  "integrity": true,
+  "stalls_ge50_n": 46,
+  "stalls_first12": [
+   218,
+   208,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220
+  ],
+  "timer_fires": {
+   "delayed-ack": 40
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": 32,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1200,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eF-rb64.jsonl",
+  "tag": "eF-rb64",
+  "done": true,
+  "ms": 11734,
+  "mib_per_s": 5.454,
+  "integrity": true,
+  "stalls_ge50_n": 46,
+  "stalls_first12": [
+   218,
+   208,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220
+  ],
+  "timer_fires": {
+   "delayed-ack": 40
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": 64,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1200,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eG-dack0.jsonl",
+  "tag": "eG-dack0",
+  "done": true,
+  "ms": 11734,
+  "mib_per_s": 5.454,
+  "integrity": true,
+  "stalls_ge50_n": 46,
+  "stalls_first12": [
+   218,
+   208,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220
+  ],
+  "timer_fires": {
+   "delayed-ack": 46
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": 0,
+   "rx_buffer": 0,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1200,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eG-dack10.jsonl",
+  "tag": "eG-dack10",
+  "done": true,
+  "ms": 11734,
+  "mib_per_s": 5.454,
+  "integrity": true,
+  "stalls_ge50_n": 46,
+  "stalls_first12": [
+   218,
+   208,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220
+  ],
+  "timer_fires": {
+   "delayed-ack": 41
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": 10,
+   "rx_buffer": 0,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1200,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eG-dack100.jsonl",
+  "tag": "eG-dack100",
+  "done": true,
+  "ms": 11734,
+  "mib_per_s": 5.454,
+  "integrity": true,
+  "stalls_ge50_n": 46,
+  "stalls_first12": [
+   218,
+   208,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220
+  ],
+  "timer_fires": {
+   "delayed-ack": 40
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": 100,
+   "rx_buffer": 0,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1200,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eG-dack50.jsonl",
+  "tag": "eG-dack50",
+  "done": true,
+  "ms": 11734,
+  "mib_per_s": 5.454,
+  "integrity": true,
+  "stalls_ge50_n": 46,
+  "stalls_first12": [
+   218,
+   208,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220
+  ],
+  "timer_fires": {
+   "delayed-ack": 40
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": 50,
+   "rx_buffer": 0,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1200,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eH-p130.jsonl",
+  "tag": "eH-p130",
+  "done": true,
+  "ms": 6094,
+  "mib_per_s": 10.502,
+  "integrity": true,
+  "stalls_ge50_n": 46,
+  "stalls_first12": [
+   98,
+   88,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100
+  ],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": 0,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 2308,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eH-p180.jsonl",
+  "tag": "eH-p180",
+  "done": true,
+  "ms": 8444,
+  "mib_per_s": 7.579,
+  "integrity": true,
+  "stalls_ge50_n": 46,
+  "stalls_first12": [
+   148,
+   138,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150
+  ],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": 0,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1667,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eH-p250.jsonl",
+  "tag": "eH-p250",
+  "done": true,
+  "ms": 11734,
+  "mib_per_s": 5.454,
+  "integrity": true,
+  "stalls_ge50_n": 46,
+  "stalls_first12": [
+   218,
+   208,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220,
+   220
+  ],
+  "timer_fires": {
+   "delayed-ack": 40
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": 0,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 1200,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eH-p330.jsonl",
+  "tag": "eH-p330",
+  "done": true,
+  "ms": 15494,
+  "mib_per_s": 4.131,
+  "integrity": true,
+  "stalls_ge50_n": 46,
+  "stalls_first12": [
+   298,
+   288,
+   300,
+   300,
+   300,
+   300,
+   300,
+   300,
+   300,
+   300,
+   300,
+   300
+  ],
+  "timer_fires": {
+   "delayed-ack": 40
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": 0,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 910,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eH-p380.jsonl",
+  "tag": "eH-p380",
+  "done": true,
+  "ms": 17844,
+  "mib_per_s": 3.587,
+  "integrity": true,
+  "stalls_ge50_n": 46,
+  "stalls_first12": [
+   348,
+   338,
+   350,
+   350,
+   350,
+   350,
+   350,
+   350,
+   350,
+   350,
+   350,
+   350
+  ],
+  "timer_fires": {
+   "delayed-ack": 40
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": 0,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 790,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eI-d0.jsonl",
+  "tag": "eI-d0",
+  "done": true,
+  "ms": 4500,
+  "mib_per_s": 3.556,
+  "integrity": true,
+  "stalls_ge50_n": 20,
+  "stalls_first12": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "timer_fires": {
+   "delayed-ack": 10
+  },
+  "cfg": {
+   "delay_ms": 100,
+   "delayed_ack_ms": 0,
+   "rx_buffer": 0,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 0,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eI-d10.jsonl",
+  "tag": "eI-d10",
+  "done": true,
+  "ms": 3530,
+  "mib_per_s": 4.533,
+  "integrity": true,
+  "stalls_ge50_n": 15,
+  "stalls_first12": [
+   200,
+   200,
+   190,
+   180,
+   170,
+   170,
+   170,
+   160,
+   150,
+   140,
+   140,
+   130
+  ],
+  "timer_fires": {
+   "delayed-ack": 13
+  },
+  "cfg": {
+   "delay_ms": 100,
+   "delayed_ack_ms": 10,
+   "rx_buffer": 0,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 0,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eI-d100.jsonl",
+  "tag": "eI-d100",
+  "done": true,
+  "ms": 4400,
+  "mib_per_s": 3.636,
+  "integrity": true,
+  "stalls_ge50_n": 29,
+  "stalls_first12": [
+   200,
+   200,
+   100,
+   100,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   100
+  ],
+  "timer_fires": {
+   "delayed-ack": 3
+  },
+  "cfg": {
+   "delay_ms": 100,
+   "delayed_ack_ms": 100,
+   "rx_buffer": 0,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 0,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eI-d200.jsonl",
+  "tag": "eI-d200",
+  "done": true,
+  "ms": 4500,
+  "mib_per_s": 3.556,
+  "integrity": true,
+  "stalls_ge50_n": 20,
+  "stalls_first12": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "timer_fires": {
+   "delayed-ack": 10
+  },
+  "cfg": {
+   "delay_ms": 100,
+   "delayed_ack_ms": 200,
+   "rx_buffer": 0,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 0,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\eI-d50.jsonl",
+  "tag": "eI-d50",
+  "done": true,
+  "ms": 3700,
+  "mib_per_s": 4.324,
+  "integrity": true,
+  "stalls_ge50_n": 54,
+  "stalls_first12": [
+   200,
+   200,
+   50,
+   150,
+   100,
+   100,
+   50,
+   100,
+   50,
+   50,
+   50,
+   50
+  ],
+  "timer_fires": {
+   "delayed-ack": 5
+  },
+  "cfg": {
+   "delay_ms": 100,
+   "delayed_ack_ms": 50,
+   "rx_buffer": 0,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 0,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\smoke-1m.jsonl",
+  "tag": "smoke-1m",
+  "done": true,
+  "ms": 0,
+  "mib_per_s": 0.0,
+  "integrity": true,
+  "stalls_ge50_n": 0,
+  "stalls_first12": [],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 0,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": null,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\w1-stallA.jsonl",
+  "tag": "w1-stallA",
+  "done": true,
+  "ms": 295,
+  "mib_per_s": 54.237,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   252
+  ],
+  "timer_fires": {
+   "delayed-ack": 1
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 0,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\w2-stallB.jsonl",
+  "tag": "w2-stallB",
+  "done": true,
+  "ms": 294,
+  "mib_per_s": 54.422,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   251
+  ],
+  "timer_fires": {
+   "delayed-ack": 1
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 0,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\w3-plat.jsonl",
+  "tag": "w3-plat",
+  "done": true,
+  "ms": 403,
+  "mib_per_s": 39.702,
+  "integrity": true,
+  "stalls_ge50_n": 0,
+  "stalls_first12": [],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 30,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\w4-t3.jsonl",
+  "tag": "w4-t3",
+  "done": true,
+  "ms": 777,
+  "mib_per_s": 20.592,
+  "integrity": true,
+  "stalls_ge50_n": 1,
+  "stalls_first12": [
+   452
+  ],
+  "timer_fires": {
+   "delayed-ack": 1,
+   "t3-rtx": 1
+  },
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 0,
+   "stalls": 1,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\w5-loss.jsonl",
+  "tag": "w5-loss",
+  "done": true,
+  "ms": 2355,
+  "mib_per_s": 6.794,
+  "integrity": true,
+  "stalls_ge50_n": 0,
+  "stalls_first12": [],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 1.0,
+   "pump_latency_ms": 0,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\w6-ibit.jsonl",
+  "tag": "w6-ibit",
+  "done": true,
+  "ms": 4700,
+  "mib_per_s": 3.404,
+  "integrity": true,
+  "stalls_ge50_n": 21,
+  "stalls_first12": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "timer_fires": {
+   "delayed-ack": 11
+  },
+  "cfg": {
+   "delay_ms": 100,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 0,
+   "stalls": 0,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\x1-starveB.jsonl",
+  "tag": "x1-starveB",
+  "done": true,
+  "ms": 264,
+  "mib_per_s": 60.606,
+  "integrity": true,
+  "stalls_ge50_n": 0,
+  "stalls_first12": [],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 0,
+   "stalls": 1000,
+   "seed": 1
+  }
+ },
+ {
+  "file": "runs\\x2-starveA.jsonl",
+  "tag": "x2-starveA",
+  "done": true,
+  "ms": 263,
+  "mib_per_s": 60.837,
+  "integrity": true,
+  "stalls_ge50_n": 0,
+  "stalls_first12": [],
+  "timer_fires": {},
+  "cfg": {
+   "delay_ms": 1,
+   "delayed_ack_ms": -1,
+   "rx_buffer": null,
+   "loss_percent": 0.0,
+   "pump_latency_ms": 0,
+   "stalls": 1000,
+   "seed": 1
+  }
+ }
+]

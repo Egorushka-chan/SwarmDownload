@@ -1,0 +1,72 @@
+=== WFP capture analysis (wfpdiag.cab, capture 20:06-20:33 local, FAST caught at 20:31:53) ===
+total drops parsed: 3294
+
+=== SLOW baseline 16:18:00-16:30:40Z (20:18-20:30 local): 1631 drops ===
+by app (top 12):
+    440  operaexe
+    344  ?
+    343  svchostexe
+    278  msedgeexe
+    139  copilotappexe
+     84  nvidia overlayexe
+      3  system
+probe-related drops (pritunl/loopback/opera/edge/chrome/vpn): 935
+  16:18:09.995 msedgeexe 224.0.0.251:5353 -> 192.168.3.6:5353 proto=17 filter=379097 (?)
+  16:18:09.995 msedgeexe 224.0.0.251:5353 -> 192.168.3.6:5353 proto=17 filter=379097 (?)
+  16:18:09.995 msedgeexe :5353 -> :5353 proto=17 filter=379099 (?)
+  16:18:09.995 msedgeexe :5353 -> :5353 proto=17 filter=379099 (?)
+  16:18:12.273 ? 10.10.67.251:62416 -> 10.8.3.33:53 proto=17 filter=386713 (?)
+  16:18:12.273 ? 10.10.67.251:0 -> 10.8.3.33:0 proto=1 filter=386725 (?)
+  16:18:12.511 ? 10.10.67.251:63773 -> 10.8.3.33:53 proto=17 filter=386713 (?)
+  16:18:14.126 ? 10.10.67.251:5096 -> 82.145.216.46:443 proto=6 filter=386713 (?)
+  16:18:14.126 ? 10.10.67.251:5096 -> 82.145.216.46:443 proto=6 filter=386713 (?)
+  16:18:14.135 ? 10.10.67.251:5096 -> 82.145.216.46:443 proto=6 filter=386713 (?)
+  16:18:14.271 operaexe 192.168.3.15:5353 -> 224.0.0.251:5353 proto=17 filter=379096 (?)
+  16:18:14.271 operaexe :5353 -> :5353 proto=17 filter=379098 (?)
+top filters overall:
+    318  filterId=379097 (?)
+    303  filterId=379099 (?)
+    249  filterId=379096 (?)
+    237  filterId=386713 (?)
+    216  filterId=379098 (?)
+    201  filterId=379071 (?)
+
+=== FAST window 16:31:20-16:32:40Z (20:31:20-20:32:40 local; draw at 16:31:47-53Z): 296 drops ===
+by app (top 12):
+    130  operaexe
+     50  ?
+     44  msedgeexe
+     38  svchostexe
+     22  copilotappexe
+     12  nvidia overlayexe
+probe-related drops (pritunl/loopback/opera/edge/chrome/vpn): 223
+  16:31:25.333 msedgeexe 224.0.0.251:5353 -> 192.168.3.6:5353 proto=17 filter=379097 (?)
+  16:31:25.333 msedgeexe 224.0.0.251:5353 -> 192.168.3.6:5353 proto=17 filter=379097 (?)
+  16:31:25.333 msedgeexe :5353 -> :5353 proto=17 filter=379099 (?)
+  16:31:25.333 msedgeexe :5353 -> :5353 proto=17 filter=379099 (?)
+  16:31:25.436 msedgeexe 224.0.0.251:5353 -> 192.168.3.6:5353 proto=17 filter=379097 (?)
+  16:31:25.436 msedgeexe 224.0.0.251:5353 -> 192.168.3.6:5353 proto=17 filter=379097 (?)
+  16:31:25.436 msedgeexe :5353 -> :5353 proto=17 filter=379099 (?)
+  16:31:25.436 msedgeexe :5353 -> :5353 proto=17 filter=379099 (?)
+  16:31:25.639 msedgeexe 224.0.0.251:5353 -> 192.168.3.6:5353 proto=17 filter=379097 (?)
+  16:31:25.639 msedgeexe 224.0.0.251:5353 -> 192.168.3.6:5353 proto=17 filter=379097 (?)
+  16:31:25.640 msedgeexe :5353 -> :5353 proto=17 filter=379099 (?)
+  16:31:25.640 msedgeexe :5353 -> :5353 proto=17 filter=379099 (?)
+top filters overall:
+     72  filterId=379098 (?)
+     66  filterId=379096 (?)
+     46  filterId=379097 (?)
+     46  filterId=379099 (?)
+     45  filterId=386713 (?)
+     16  filterId=379071 (?)
+
+=== filterId names for unknown ids ===
+8 unknown filterIds of 8 distinct
+providers found: 0
+filterId 379097: name='Block all inbound (IPv4)' provider='1ad48a97-5909-44d1-9096-aa4e442a9f6e' layer=ALE_AUTH_RECV_ACCEPT_V4 action=?
+filterId 379099: name='Block all inbound (IPv6)' provider='1ad48a97-5909-44d1-9096-aa4e442a9f6e' layer=ALE_AUTH_RECV_ACCEPT_V6 action=?
+filterId 379096: name='Block all outbound (IPv4)' provider='1ad48a97-5909-44d1-9096-aa4e442a9f6e' layer=ALE_AUTH_CONNECT_V4 action=?
+filterId 386713: name='Фильтр предотвращения сканирования портов' provider='?' layer=INBOUND_TRANSPORT_V4_DISCARD action=?
+filterId 379098: name='Block all outbound (IPv6)' provider='1ad48a97-5909-44d1-9096-aa4e442a9f6e' layer=ALE_AUTH_CONNECT_V6 action=?
+filterId 379071: name='Block DNS outbound (IPv4)' provider='1ad48a97-5909-44d1-9096-aa4e442a9f6e' layer=ALE_AUTH_CONNECT_V4 action=?
+provider {1ad48a97-5909-44d1-9096-aa4e442a9f6e}: Permit unrestricted inbound traffic for WireGuard service (IPv4)

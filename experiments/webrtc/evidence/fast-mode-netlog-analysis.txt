@@ -1,0 +1,94 @@
+== wd-31-r1-A.json
+  socket 72: bound=None remote=0.0.0.0:64253 span=6619 ms
+    send: n= 15165 bytes=   16.73 MiB rate=   2.78 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1032.00 ms
+      bulk window:    16.66 MiB in   2.46 s =    6.78 MiB/s (14443 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1032.0 ms)
+      100ms bins MiB: [0.0, 2.96, 4.24, 2.17, 4.69, 2.59]
+      send stalls >=200 ms: 2 (max 1032 ms) — ACKs during stalls: 2 total, p50 1 / max 1 per stall, 0 stall(s) with zero ACKs
+    recv: n=  8378 bytes=    0.49 MiB rate=   0.08 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1110.00 ms
+  socket 14: bound=None remote=[2001:4860:4860::8888]:443 span=1 ms
+    send: no events
+    recv: no events
+  socket 74: bound=None remote=[::]:64254 span=0 ms
+    send: no events
+    recv: no events
+  socket 81: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+== wd-31-r1-B.json
+  socket 79: bound=None remote=0.0.0.0:56801 span=6213 ms
+    send: n=  8379 bytes=    0.49 MiB rate=   0.08 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1110.00 ms
+    recv: n= 15165 bytes=   16.73 MiB rate=   2.78 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1032.00 ms
+      bulk window:    16.66 MiB in   2.46 s =    6.78 MiB/s (14443 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1032.0 ms)
+      100ms bins MiB: [0.0, 2.96, 4.24, 2.17, 4.69, 2.59]
+  socket 14: bound=None remote=[2001:4860:4860::8888]:443 span=1 ms
+    send: no events
+    recv: no events
+  socket 81: bound=None remote=[::]:56802 span=0 ms
+    send: no events
+    recv: no events
+  socket 88: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+=== contrast: confirmations 13/27 s later ===
+== wd-31-c1-r1-A.json
+  socket 80: bound=None remote=0.0.0.0:49317 span=8731 ms
+    send: n= 15450 bytes=   16.75 MiB rate=   2.09 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1035.00 ms
+      bulk window:    16.64 MiB in   4.08 s =    4.08 MiB/s (14495 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1035.0 ms)
+      100ms bins MiB: [0.0, 2.29, 0.01, 0.01, 0.09, 0.13, 1.62, 3.86, 4.77, 3.86]
+      send stalls >=200 ms: 5 (max 1035 ms) — ACKs during stalls: 13 total, p50 2 / max 6 per stall, 0 stall(s) with zero ACKs
+    recv: n=  8330 bytes=    0.48 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1113.00 ms
+  socket 14: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 82: bound=None remote=[::]:49318 span=0 ms
+    send: no events
+    recv: no events
+  socket 89: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+== wd-31-c1-r1-B.json
+  socket 78: bound=None remote=0.0.0.0:59505 span=8008 ms
+    send: n=  8330 bytes=    0.48 MiB rate=   0.06 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1113.00 ms
+    recv: n= 15450 bytes=   16.75 MiB rate=   2.09 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1035.00 ms
+      bulk window:    16.64 MiB in   4.08 s =    4.08 MiB/s (14495 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1035.0 ms)
+      100ms bins MiB: [0.0, 2.29, 0.01, 0.01, 0.09, 0.13, 1.62, 3.86, 4.77, 3.86]
+  socket 14: bound=None remote=[2001:4860:4860::8888]:443 span=1 ms
+    send: no events
+    recv: no events
+  socket 80: bound=None remote=[::]:59506 span=0 ms
+    send: no events
+    recv: no events
+  socket 87: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+== wd-31-c2-r1-A.json
+  socket 77: bound=None remote=0.0.0.0:61729 span=9835 ms
+    send: n= 15252 bytes=   16.74 MiB rate=   1.83 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1064.00 ms
+      bulk window:    16.66 MiB in   5.46 s =    3.05 MiB/s (14474 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1064.0 ms)
+      100ms bins MiB: [0.0, 2.22, 0.06, 0.02, 0.03, 0.09, 0.03, 0.11, 0.04, 1.65, 4.06, 4.94, 3.41]
+      send stalls >=200 ms: 8 (max 1064 ms) — ACKs during stalls: 25 total, p50 2 / max 11 per stall, 0 stall(s) with zero ACKs
+    recv: n=  8245 bytes=    0.47 MiB rate=   0.05 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1143.00 ms
+  socket 14: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 79: bound=None remote=[::]:61730 span=0 ms
+    send: no events
+    recv: no events
+  socket 86: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+== wd-31-c2-r1-B.json
+  socket 78: bound=None remote=0.0.0.0:61455 span=9350 ms
+    send: n=  8246 bytes=    0.47 MiB rate=   0.05 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1143.00 ms
+    recv: n= 15252 bytes=   16.74 MiB rate=   1.83 MiB/s | gaps p50   0.00 p90   0.00 p99    1.00 max  1064.00 ms
+      bulk window:    16.66 MiB in   5.46 s =    3.05 MiB/s (14474 packets, gaps p50 0.00 p90 0.00 p99 1.00 max 1064.0 ms)
+      100ms bins MiB: [0.0, 2.22, 0.06, 0.02, 0.03, 0.09, 0.03, 0.11, 0.04, 1.65, 4.06, 4.94, 3.41]
+  socket 14: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events
+  socket 80: bound=None remote=[::]:61456 span=0 ms
+    send: no events
+    recv: no events
+  socket 87: bound=None remote=[2001:4860:4860::8888]:443 span=0 ms
+    send: no events
+    recv: no events

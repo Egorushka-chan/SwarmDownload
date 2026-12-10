@@ -25,6 +25,7 @@ const bench = (() => {
     ctlMode: "separate",       // "separate": pings on their own channel; "shared": pings ride the bulk channel; "off": none
     ctlSend: null,             // null = this page pings every peer; array = only these peer labels
     sendTo: null,              // null = send to every peer; otherwise array of peer labels
+    ifaceFilter: "",           // if non-empty, keep only candidates whose address contains this prefix (interface forcing)
     conns: new Map(),          // peer label -> connection record
     visibility: [],            // [t, visibilityState, hasFocus] transitions
     lag: [],                  // event-loop lag samples (ms beyond the 50 ms schedule)
@@ -152,6 +153,24 @@ const bench = (() => {
 
   // ---- signaling (harness calls these via page.evaluate) ----
 
+  // Interface forcing: keep only SDP candidate lines whose connection address contains the
+  // filter prefix (e.g. "192.168.3."). Both peers of a pair must use the same filter so the
+  // selected pair binds to that interface. Requires real (non-mDNS) candidate addresses:
+  // launch with --disable-features=WebRtcHideLocalIpsWithMdns (harness --real-ips).
+  function filterSdp(sdp) {
+    if (!state.ifaceFilter) return sdp;
+    const lines = sdp.split("\r\n").filter(line => line !== "");
+    const kept = [];
+    let total = 0, matched = 0;
+    for (const line of lines) {
+      if (!line.startsWith("a=candidate:")) { kept.push(line); continue; }
+      total += 1;
+      if (line.includes(state.ifaceFilter)) { kept.push(line); matched += 1; }
+    }
+    log(`iface filter "${state.ifaceFilter}": kept ${matched}/${total} candidates`);
+    return kept.join("\r\n") + "\r\n";
+  }
+
   function init(config) {
     state.self = config.self;
     state.frameBytes = config.frameBytes;
@@ -160,6 +179,7 @@ const bench = (() => {
     state.sendTo = config.sendTo || null;
     state.ctlMode = config.ctlMode || "separate";
     state.ctlSend = config.ctlSend || null;
+    state.ifaceFilter = config.ifaceFilter || "";
     document.addEventListener("visibilitychange", () =>
       state.visibility.push([performance.now(), document.visibilityState, document.hasFocus()]));
     try {
@@ -180,7 +200,7 @@ const bench = (() => {
     setupChannel(conn, pc.createDataChannel("ctl"));
     await pc.setLocalDescription(await pc.createOffer());
     await iceComplete(pc);
-    return pc.localDescription.sdp;
+    return filterSdp(pc.localDescription.sdp);
   }
 
   // Answerer side for a pair. Returns the answer SDP for the harness to forward back.
@@ -191,7 +211,7 @@ const bench = (() => {
     await pc.setRemoteDescription({ type: "offer", sdp });
     await pc.setLocalDescription(await pc.createAnswer());
     await iceComplete(pc);
-    return pc.localDescription.sdp;
+    return filterSdp(pc.localDescription.sdp);
   }
 
   // Offerer finishes the handshake with the answer SDP.
@@ -322,12 +342,29 @@ const bench = (() => {
         const l = local.get(row.localCandidateId), r = remote.get(row.remoteCandidateId);
         pairs.push({
           localCandidateType: l?.candidateType ?? null, remoteCandidateType: r?.candidateType ?? null,
+          localIp: l?.address ?? null, localPort: l?.port ?? null, localNetworkType: l?.networkType ?? null,
+          remoteIp: r?.address ?? null, remotePort: r?.port ?? null,
           protocol: row.protocol ?? null, relayProtocol: row.relayProtocol ?? null,
           currentRoundTripTime: row.currentRoundTripTime ?? null,
           availableOutgoingBitrate: row.availableOutgoingBitrate ?? null,
         });
       });
       return pairs;
+    } catch { return null; }
+  }
+
+  // Every gathered local candidate (address/type/networkType): shows which interfaces this
+  // peer offered to ICE, independent of which pair was selected.
+  async function gatheredOf(pc) {
+    try {
+      const rows = [];
+      const stats = await pc.getStats();
+      stats.forEach(row => {
+        if (row.type === "local-candidate")
+          rows.push({ address: row.address ?? null, port: row.port ?? null,
+                      candidateType: row.candidateType ?? null, networkType: row.networkType ?? null });
+      });
+      return rows;
     } catch { return null; }
   }
 
@@ -347,6 +384,7 @@ const bench = (() => {
         sctpMaxMessageSize: conn.pc.sctp?.maxMessageSize ?? null,
         frameUsed: send.frameUsed,
         route: await routeOf(conn.pc),
+        gatheredLocal: await gatheredOf(conn.pc),
         ctl: {
           pingsSent: conn.ctl.pingsSent, pongsGot: conn.ctl.pongsGot, pingsGot: conn.ctl.pingsGot,
           rttP50: percentile(rtt, 50), rttP90: percentile(rtt, 90), rttP99: percentile(rtt, 99),

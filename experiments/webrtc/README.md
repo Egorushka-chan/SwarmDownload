@@ -23,23 +23,56 @@ no HTTP source, no SignalR, no SwarmDownload scheduler, no file dialogs.
     the mechanism battery,
   - event-loop lag (50 ms setInterval drift), longtask counts,
   - window `visibilityState` transition log, ICE candidate-pair routes (incl.
-    `currentRoundTripTime`), and a build-agnostic `getStats` snapshot poller
+    `currentRoundTripTime` and, since the interface-matrix work, the selected pair's
+    `localIp`/`remoteIp`/ports plus every gathered local candidate), and a build-agnostic
+    `getStats` snapshot poller
     (SCTP/candidate-pair/data-channel rows + row-type census) when `--stats-interval > 0`
     (neither Edge 158 nor Opera Neon 141 exposes SCTP congestion counters via getStats;
-    the census is recorded anyway).
+    the census is recorded anyway),
+  - interface forcing (`--iface`): keep only SDP candidates whose address carries the given
+    prefix, so the association binds to one chosen local interface. Requires `--real-ips`
+    (`--disable-features=WebRtcHideLocalIpsWithMdns`) — Chromium otherwise hides host IPs
+    behind mDNS names. Measurement-only: this binds sockets to an interface IP and never
+    reconfigures adapters or tunnels (pritunl0 is the corporate WireGuard VPN).
   The sender mirrors `PeerBlocks.sendBlock` semantics: frame = min(frame, maxMessageSize),
   waits on `bufferedamountlow` above the high-water mark, one outstanding direction at a time.
 - `run_dc_matrix.py` — Playwright harness. Launches 2–3 persistent browser profiles from any
   combination of executables, performs the full SDP handshake through `page.evaluate`
   (no signaling server), applies per-slot window states, polls `bench.progress()` every second
-  (harness-side wall-clock time series per connection), records browser process command lines,
-  and writes one evidence JSON (`dc-matrix/2`). `--allow-timeout` captures partial evidence
+  (harness-side wall-clock time series per connection), records browser process command lines
+  (parent + children, resolved by `--user-data-dir`), and writes one evidence JSON
+  (`dc-matrix/2`). `--allow-timeout` captures partial evidence
   (progress series + dumps, `timedOut: true`) instead of aborting — required for stall runs
   such as the 16 MiB sender-buffer deadlock.
 - `summarize_dc.py` — per-flow table + per-browser-pair medians for cross-browser evidence.
 - `analyze_mechanism.py` — per-config comparison lines (rate, drain, backpressure, control
   RTT, per-sample drain / stall share from the `bufferedAmount` series) + per-tag medians
   for the mechanism battery (`cross-m*.json`).
+- `analyze_iface.py` — interface-matrix tables: passive runs grouped by the binding ICE
+  selected (does the binding predict the rate?), forced runs grouped by interface × build,
+  and the interfaces each peer offered versus the pair it selected (`iface-*.json`).
+- `run_iface_matrix.ps1` — the P1 interface matrix: passive Opera/Edge/mixed runs plus
+  both-peers-forced runs over every local IPv4 interface (Wi-Fi, Radmin VPN, Hyper-V
+  default switch, WSL switch, pritunl0), single flow A=B, 16 MiB, 2 repeats each.
+- `run_cft.ps1` — the P2 revision bisection: Chrome for Testing 158.0.8127.36 vs .107
+  (both A=B single flow, 64 MiB) plus stock Opera/Edge controls in the same minutes.
+- `run_binary_location.ps1` — the P2b binary-vs-environment discriminator: Opera copied to
+  a new path (same bytes), stock controls, and CfT chrome.exe launched as `opera.exe`.
+- `run_fast_watchdog.ps1` — fast-mode watchdog: probes Opera every ~90 s with a 16 MiB
+  single flow; EVERY probe runs with net-log (the mode is fixed at association setup, so
+  post-hoc capture would risk losing the state). Slow probes are deleted after logging;
+  fast probes keep their dumps and trigger two confirmation runs.
+- `run_p3_wfp.ps1` — elevated P3 diagnostics: live `netsh wfp capture start/stop` around
+  the probe window plus `show state`/`show filters` snapshots and Defender NIS status.
+  Relaunches itself with a UAC prompt when run without elevation.
+- `run_cross_fast_check.ps1` — fired immediately after a fast catch: Edge / CfT .107 /
+  Opera controls in the same minutes to test whether the elevated-odds state is
+  binary-agnostic.
+- `run_netlog.ps1` — NetLog capture runs (single flow A=B, Opera / Edge / Opera with
+  battery-era flags) writing per-slot Chromium net-log dumps.
+- `analyze_netlog.py` — UDP packet-level view of net-log dumps: per-socket send/receive
+  counts, rates, and inter-event gap distributions; localizes a slow DataChannel to sender
+  writes, receiver reads, or an idle wire.
 
 ## Experiments and what answers them
 
@@ -56,6 +89,7 @@ no HTTP source, no SignalR, no SwarmDownload scheduler, no file dialogs.
 | M2 | Does the sender-buffer size change the ceiling? | `--high-water 262144/1048576/4194304/8388608/16777216` on a single flow; 16 MiB deadlocks both builds (`--allow-timeout` to capture the stall) |
 | M3 | Does the message size change the ceiling? | `--frame 16384/65536/131072/262144` (256 KiB = negotiated `sctp.maxMessageSize`) |
 | M4 | Does control-message placement change bulk throughput? | `--ctl-mode shared` vs `separate` vs `off`, plus `--ctl-pings sender/receiver` for attribution |
+| I1 | Does the rate depend on which local interface ICE binds the association to? (interface matrix 2026-12-09; follows the §14 finding that escapes cluster in one time window coinciding with host adapter events) | `run_iface_matrix.ps1`: passive runs (binding recorded, rate correlated) + `--iface <prefix>` forcing both peers onto each of wifi / radmin / defswitch / wsl / pritunl, for Opera, Edge, and mixed Edge→Opera |
 
 Controls required for every run (recorded in the evidence JSON): system available memory and
 swap at start/end, LLM-process presence (`llmProcessesStart/End`), browser process RSS and page
