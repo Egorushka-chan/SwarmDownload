@@ -5,6 +5,7 @@ import { BlockIntegrityError } from "../blocks/BlockProcessor";
 import type { Checkpoint } from "../blocks/opfsMessages";
 import { exchangeBlocks, type PeerReceipt } from "./BlockExchange";
 import { BlockRecovery } from "./BlockRecovery";
+import { e1 } from "../perf/e1";
 import { Pulse } from "./latch";
 import { RangeRevoked, type ErrorStage, type Participant, type RoomConnection, type RoomSnapshot } from "./RoomConnection";
 
@@ -175,10 +176,16 @@ export async function transfer(
         try {
           await fetchRange(source, job.firstBlock, job.endBlock, size, blockSize, rangeSignal, async (bytes, index, rate) => {
             if (!recovery.rejectedInRange(index, index + 1)) {
+              const tHash = performance.now();
               const sha256 = await blockHash(bytes);
+              const tProcess = performance.now();
               await http.process({ offset: range(index).start, bytes, expectedSha256: sha256 }, signal);
+              e1.span("http.blockHash", "http", tHash, tProcess, index);
+              e1.span("http.workerCommit", "http", tProcess, performance.now(), index);
             }
+            const tRpc = performance.now();
             const stop = await session.commitHttp(job.id, index, rate);
+            e1.span("http.rpc", "http", tRpc, performance.now(), index);
             return !stop || index + 1 === job.endBlock;
           });
           finishedLease = job.id;

@@ -1,5 +1,6 @@
 import { BlockIntegrityError, type BlockProcessor, type ReceivedBlock } from "./BlockProcessor";
-import type { BlockSource, Checkpoint, OpenStorage, StorageCommand, StorageResponse, StorageSnapshot } from "./opfsMessages";
+import type { BlockSource, Checkpoint, E1Breadcrumb, OpenStorage, StorageBreadcrumb, StorageCommand, StorageResponse, StorageSnapshot } from "./opfsMessages";
+import { e1 } from "../perf/e1";
 
 export class OpfsStorage {
   private readonly worker = new Worker(new URL("./opfs.worker.ts", import.meta.url), { type: "module" });
@@ -8,7 +9,11 @@ export class OpfsStorage {
   private closed = false;
 
   constructor(private readonly onCommit: (checkpoint: Checkpoint) => void) {
-    this.worker.onmessage = ({ data }: MessageEvent<StorageResponse>) => {
+    this.worker.onmessage = ({ data }: MessageEvent<StorageResponse | StorageBreadcrumb>) => {
+      if ("e1" in data) {
+        this.recordE1(data.e1);
+        return;
+      }
       const request = this.pending.get(data.id);
       if (!request) return;
       this.pending.delete(data.id);
@@ -48,6 +53,20 @@ export class OpfsStorage {
     this.worker.terminate();
     for (const request of this.pending.values()) request.reject(error);
     this.pending.clear();
+  }
+
+  /** Feed worker E1 breadcrumbs into the bounded collector; measurement only. */
+  private recordE1(breadcrumb: E1Breadcrumb): void {
+    if (breadcrumb.commit) {
+      const [t0, t1, t2, t3, t4] = breadcrumb.commit.stages;
+      e1.span("worker.hash", "worker", t0, t1, breadcrumb.commit.index);
+      e1.span("worker.write", "worker", t1, t2, breadcrumb.commit.index);
+      e1.span("worker.flush", "worker", t2, t3, breadcrumb.commit.index);
+      e1.span("worker.map", "worker", t3, t4, breadcrumb.commit.index);
+      e1.span("worker.commitTotal", "worker", t0, t4, breadcrumb.commit.index);
+    }
+    if (breadcrumb.export)
+      for (const [stage, ms] of Object.entries(breadcrumb.export)) e1.max(`export.${stage}`, "worker", ms);
   }
 
   private send<T>(command: StorageCommand): Promise<T> {

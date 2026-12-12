@@ -13,3 +13,10 @@ export type StorageCommand =
 
 export type StorageRequest = { id: number; command: StorageCommand };
 export type StorageResponse = { id: number; value: unknown } | { id: number; error: string; integrity: boolean };
+
+/** E1 instrumentation breadcrumbs posted by the worker; not a command/response pair. */
+export type E1Breadcrumb = {
+  commit?: { stages: number[]; index: number };
+  export?: Record<string, number>;
+};
+export type StorageBreadcrumb = { e1: E1Breadcrumb };
