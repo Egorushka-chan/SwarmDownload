@@ -3,8 +3,13 @@
 Status labels: **[CONFIRMED]** = directly observable in code and/or measured E1 evidence.
 **[REFUTED]** = an earlier hypothesis disproved by measurement. **[HYPOTHESIS]** = plausible
 mechanism, needs the proposed experiment. This file is the single source of truth for continuing
-the audit work in a new session. No application behavior was changed; the only working-tree
-edits are measurement-only E1 instrumentation (see §10).
+the audit work in a new session.
+
+**Current status (2026-12-12).** [§19](#19-pre-build-scope-and-acceptance-2026-12-12)
+closes the §18.3 pre-build checks. Stock Windows CfT produced DATA and SACK dumps
+with file logging and `--v=1`. The patch adds the socket clock, association identity,
+timers and congestion state. Chromium has not been built. [§18](#18-follow-up-audit-of-the-measurement-tools-2026-12-12)
+still applies to the 16 MiB stall, phase timing, split-host and product checks.
 
 Scope: HTTP range scheduler, WebRTC block exchange, OPFS block storage, integrity verification,
 and the local 2 GiB benchmark (original result 1.587×; target 2.3×; theoretical max 3×).
@@ -557,19 +562,20 @@ in slow-mode meshes).
 
 ### 14.2 Sender buffer sweep [MEASURED]
 
+**Evidence correction (§18.2).** In both 16 MiB shape runs the sender buffer reached zero.
+The transfer timed out after delivering 16 of 64 MiB. The reason remains open.
+
 Single flow, `--high-water` 0.25 / 1 / 4 / 8 MiB: Edge 4.9–6.4 MiB/s, Opera 17.8–21.7 MiB/s —
 flat within noise on both builds, while threshold-event count varies 14 ↔ 340 per 64 MiB.
 Threshold-event overhead is ruled out; 4–8 MiB buffers slightly *degrade* Edge (4.9–5.5).
 
-**16 MiB sender buffer = permanent deadlock, both builds** (Edge ×3 timeouts + 1 shape
+**16 MiB high-water mark = timeout in both builds** (Edge ×3 timeouts + 1 shape
 capture; Opera ×1 timeout + 1 shape capture; `--allow-timeout`): the sender enqueues 16 MiB
 within the first second; the receiver receives all 16 MiB in ≈4 s (4.2–4.5 MiB/s during the
 flush); then zero progress for the remaining ≈370 s. The wire is idle, the ctl channel stays
 healthy (RTT p50 0.3–0.4 ms, n≈1516 of 1516 expected), event loop p99 ≈13 ms — yet the
-sender-side `bufferedAmount` never reaches the low-water mark, so the `bufferedamountlow`
-wait never resolves. Sender-side queue/accounting stall, not link congestion. The app's
-`BUFFER_LIMIT` (1 MiB) sits far below the cliff; treat ≥16 MiB per-association buffering as
-prohibited.
+sender loop remains incomplete. The cause of the incomplete send needs a repeat that records
+exceptions and low-water events (§18.2). The app's `BUFFER_LIMIT` is 1 MiB.
 
 ### 14.3 Frame size sweep [MEASURED — interim claim retracted]
 
@@ -627,8 +633,7 @@ Measured (high confidence):
 2. A rare escape mode (≈3× bulk, ≈10× lower ctl RTT) exists, is fixed at setup, appeared only
    in one early time window (4/46 runs, 0/26 afterwards).
 3. Control latency and bulk throughput flip together — one phenomenon, not two.
-4. 16 MiB sender buffering deadlocks both builds identically (sender-side queue stall on an
-   idle wire).
+4. The 16 MiB high-water probes time out on both builds with incomplete sends (§18.2).
 5. Opera Neon is insensitive to every axis tested (17.8–22.4 MiB/s single flow throughout).
 6. Main thread exonerated in every run of every battery (event-loop lag p99 ≈13 ms).
 
@@ -655,8 +660,8 @@ Hypotheses (explicitly NOT established):
   1 MiB) are exonerated as causes of the anomaly.
 - All-Opera remains the only fast topology; §11 acceptance records stand; mixed-browser rooms
   stay blocked by the browser factor (§13.4).
-- New hard constraint for any future buffering strategy: never exceed ≈8 MiB buffered per
-  association; 16 MiB deadlocks permanently (§14.2).
+- The 16 MiB high-water configuration timed out on this bench. Resolve that failure before
+  evaluating higher thresholds (§18.2).
 - Mechanism search proceeds to plan item 6 (network traces, Windows network-filtering
   diagnostics, alternate builds) with a sharper target: a setup-time, per-association,
   host-influenceable mode with a measurable signature (ctl RTT p50 ≤18 ms vs ≥150 ms at the
@@ -1671,14 +1676,13 @@ sources in `.local/dcsctp-src-r158/`, Chromium-side fetches in
   `WebRtcVerbosityLevel(LS_VERBOSE) == 1`. So the observer activates when the
   calling file's effective vlog level ≥ 1, i.e. `--v=1` or a matching
   `--vmodule` entry (the overrides header explicitly documents `--v/--vmodule`).
-  `--vmodule=*/webrtc/*=1` matches the real `__FILE__`
-  `..\..\third_party\webrtc\media\sctp\dcsctp_transport.cc` (base/vlog.cc treats
-  `/` and `\` as equivalent in patterns).
+  File logging with `--vmodule=*/webrtc/*=1` alone yielded no packet
+  records in the §19 control. Use the measured `--v=1` configuration.
 - Binary check: CfT 158.0.8127.107 `chrome.dll` contains `SCTP_PACKET` and
   `..\..\third_party\webrtc\net\dcsctp\public\text_pcap_packet_observer.cc`
   (one occurrence each) — the observer path is compiled into stock builds.
 
-### 17.2 Stock-CfT logging attempt [MEASURED — null; root-caused in source]
+### 17.2 Stock-CfT logging attempt [MEASURED — stderr only]
 
 Runs (CfT 158.0.8127.107 ↔ CfT, 8/4 MiB A=B, stderr surfaced via playwright
 `DEBUG=pw:browser`, harness gained `--extra-arg`/`--browser-stderr`,
@@ -1692,19 +1696,13 @@ to `evidence/sctplog-cft-vmod1.console.txt`) and
   VLOG output — the VLOG machinery works in the official build — but every
   line is from the two browser root processes; zero lines from renderer or
   utility processes, zero `SCTP_PACKET`.**
-- Root cause (source-level, tag 158.0.8127.107): on Windows the logging
-  switches are never forwarded to the processes that run WebRTC.
-  `ChildProcessLauncherHelper::PassLoggingSwitches` (which forwards
-  `--enable-logging/--v/--vmodule`) is `#if !BUILDFLAG(IS_WIN)`;
-  `render_process_host_impl.cc` `kSwitchNames` (renderer copy list) and
-  `utility_process_host.cc` `kSwitchNames` (utility/network-service copy list)
-  contain no logging switches. `VlogInfo` is built from the **current
-  process's** command line (`base/logging.cc VlogInfoFromCommandLine`), so
-  `RTC_LOG_CHECK_LEVEL(LS_VERBOSE)` evaluates false in the renderer/network
-  service and the observer is never created.
-- On POSIX the same flags plausibly work out of the box (children DO receive
-  the switches via `PassLoggingSwitches`) — recorded as an option if a Linux
-  host becomes available.
+- **Correction (§19).** The earlier source review missed
+  [the Windows implementation of PassLoggingSwitches](https://chromium.googlesource.com/chromium/src/+/158.0.8127.107/content/browser/child_process_launcher_helper_win.cc#71).
+  Official builds omit redirection of standard handles to children. The
+  launcher passes verbosity flags and, for file logging, a duplicated file
+  handle. It checks that neither logging destination switch has already been
+  set. Copying these switches in the renderer/utility switch lists as in the
+  original patch would conflict with these checks.
 - Checked and also ruled out: the new `RTCDiagnosticLogging` API
   (`RTCPeerConnection.startDiagnosticLogging()`, blink 2026 → mojo
   `RTCLoggingDispatcher` → chrome `WebRtcLoggingController` → renderer
@@ -1715,10 +1713,14 @@ to `evidence/sctplog-cft-vmod1.console.txt`) and
   congestion state (only the debug-only `RTC_DLOG` t3-rtx line), so this route
   cannot see the regime either.
 
-**Conclusion: on Windows, packet-level SCTP visibility requires a build.
-The §17.4 patch is the prepared instrument.**
+**Result after §19.** Stock file logs expose packets. Direct timer and
+congestion-state attribution still needs instrumentation.
 
 ### 17.3 In-association regime switching [MEASURED]
+
+**Evidence correction (§18.1).** The fast Opera phase snapshots predate the scheduled
+receiver freezes. Rates measure enqueue time, gaps are cumulative, and c11/c12 share one
+association. The mid-transfer freeze and independent-redraw claims below remain open.
 
 Tooling (measurement-only): `run_inassoc.py` — ONE offer/answer/complete, then
 K phases probing the SAME association: base ×2, idle 10 s → probe, receiver NS
@@ -1743,7 +1745,7 @@ Opera↔Opera (2/2 runs, anatomy-B draws):
 | p08 burst after dribble | 58.31 | 59.70 |
 | p09/p10 post, idle again | 42.60 / 49.44 | 50.51 / 59.88 |
 | c11 NEW association (control) | 2.14 — slow, 0 new airs ≥200 ms | 1.81 — slow, 0 new airs ≥200 ms |
-| c12 NEW association #2 | 10.64 (one 403.1 ms air) | 42.69 — fast |
+| c12 second probe on c11 association | 10.64 (one 403.1 ms air) | 42.69 — fast |
 
 Findings:
 
@@ -1757,17 +1759,12 @@ Findings:
    deep-bulk traffic), versus yesterday's redraw-oo pin (9–10 attempts × 4 MiB
    without escape). The odds of escaping are therefore window-dependent, but
    the escape itself is an in-association event.
-2. **[CONFIRMED — fast equilibrium is in-association-stable.]** No tested
-   perturbation re-collapsed a fast association: idle 10 s twice, forced
-   receiver freezes, receiver JS stall, dribbled input, and deep bulk after
-   dribble — all subsequent phases stayed fast (42–62 MiB/s), replicating
-   §16.9.3's no-cascade result. The freezes' cost was causal and wire visible
-   but size-dependent: the 700 ms freeze (≥ rto_min) cost exactly one
-   RTO-class pause in all three runs (695.9–705.4 ms, then full speed); the
-   400 ms freeze was absorbed by the fast oo associations with no new
-   ≥200 ms receiver gap (and cost one 414.4 ms pause in the pinned eo run);
-   the receiver JS stall cost one ~1012 ms delivery-lag dead air (1012.1 /
-   1011.5 in oo1/oo2).
+2. **[MEASURED — later bulk probes continued to enqueue quickly.]** The fast
+   Opera associations reported later bulk enqueue rates of 42–62 MiB/s after
+   idle, the scheduled freezes, receiver JS stall, and the dribble phase.
+   The fast phase measurements preceded the actual freeze. The accumulated
+   gaps can include time between probes, so this series leaves fast-mode
+   stability under a verified in-flight freeze open (§18.1).
 3. **[MEASURED — fresh associations re-draw the collapsed start.]** The
    redraw control drew the slow state again in both runs (first300
    1.59–1.87 MiB/s; first300 of every first probe was 1.16–1.87) — the
@@ -1788,59 +1785,21 @@ Findings:
    visible) — while the spontaneous parks still lack direct TSN/timer
    attribution. §17.4's timer lines are the instrument that will settle it.
 
-### 17.4 Minimal diagnostic Chromium patch [PREPARED — not built]
+### 17.4 Minimal diagnostic Chromium patch [updated in §19]
 
-`experiments/webrtc/patches/dcsctp-diag-logging.patch` (applies to a
-158.0.8127.107-class checkout, `git apply` from `src/`; all dcSCTP edits
-additive):
-
-1. `render_process_host_impl.cc` + `utility_process_host.cc`: forward
-   `--enable-logging/--log-file/--log-level/--v/--vmodule` (the POSIX
-   `PassLoggingSwitches` set minus `--disable-logging`; symbols from
-   `base/base_switches.h`, already included by both files) to renderer and
-   utility processes on Windows (the exact gap §17.2 root-caused). This alone
-   unlocks the stock `TextPcapPacketObserver` path with the documented flags.
-2. `retransmission_queue.h`: `ssthresh()` getter (next to existing `cwnd()`).
-3. `dcsctp_socket.h`: `Metrics.ssthresh_bytes`, `Metrics.outstanding_bytes`.
-4. `dcsctp_socket.cc`: populate both in `GetMetrics()`.
-5. `retransmission_queue.cc`: upgrade the existing debug-only t3-rtx
-   `RTC_DLOG` line to `RTC_LOG` (release-visible, with old/new cwnd,
-   ssthresh, in-flight bytes).
-6. `timer.cc`: generic `RTC_LOG(LS_INFO)` fire line for every dcSCTP timer by
-   name (`t3-rtx`, `delayed-ack`, `t1-init/cookie`, ...) with count and
-   backoff duration — stock code has no timer logging at all.
-7. `media/sctp/dcsctp_transport.{h,cc}`: throttled (≥ 10 ms) sampler
-   piggybacked on `SendPacketWithStatus` (network thread only; no
-   self-rescheduling tasks, so no object-lifetime hazard) logging
-   `cwnd= ssthresh= outstandingBytes= unackData= rwnd= srttMs= rtxPackets=`.
-
-With the patch + `--enable-logging=stderr --vmodule=*/webrtc/*=1`, one bench
-run yields the full item-2 extraction set: DATA TSNs and retransmissions
-(observed on the sender), SACK cumulative TSN / gap blocks / a_rwnd / dup TSNs
-(observed on the receiver), timer fires (item 4's first-collapse attribution),
-and the cwnd/ssthresh/outstanding series. Parser:
-`experiments/webrtc/analyze_sctp_log.py` (decodes text2pcap hex against the
-pin's chunk layouts; `--selftest` green; finds the sender's silent windows
-from the O-direction timeline and counts timer fires inside each — the
-dead-window mapping becomes automatic). **Patch validation:** hunk contexts were
-taken line-by-line from the fetched 158.0.8127.107 sources
-(`.local/chromium-r158/`, `.local/dcsctp-src-r158/`) and the patch was
-mechanically verified: every hunk's declared/actual line counts were cross-checked
-by script, `git apply --check` passed on all 9 files, and the patch applies
-cleanly (+59/−1) to a sandbox tree built from those same fetched sources. Compile
-validation happens with the build itself. The patch was NOT built: a Windows
-Chromium build is a multi-hour operation and is submitted for user decision;
-until then item 4 keeps its candidate status.
+The [current patch](../experiments/webrtc/patches/dcsctp-diag-logging.patch)
+replaces the draft reviewed in §18.3. Apply only this version. All nine
+paths are inside WebRTC. The original renderer/utility switch edits have
+been removed. See §19 for the capture contract and scope of validation.
 
 ### 17.5 Status of the directed questions after this round
 
-1. **Stock logging**: impossible on Windows, root-caused at source level and
-   reproduced empirically (§17.2); POSIX noted; patch prepared (§17.4).
-2. **TSN/SACK/a_rwnd/rtx extraction**: tooling ready and self-tested
-   (`analyze_sctp_log.py`); executes as soon as a patched build exists.
-3. **Fast/slow inside one association**: measured (§17.3) — slow→fast flips
-   in-association (2/2); no fast→slow flip without association recreation;
-   anatomy A invariant in-association.
+1. **Stock logging**: stderr failed (§17.2). File logging worked (§19.1).
+2. **TSN/SACK/a_rwnd/rtx extraction**: the §18.3 parser defects are corrected.
+   §19 documents the independent fixtures and end-to-end checks.
+3. **Fast/slow inside one association**: sustained increases in enqueue rate
+   observed in two Opera sessions (§17.3). Phase-local receiver measurements
+   and a verified in-flight freeze are still required (§18.1).
 4. **First-collapse event**: unchanged formally — no wire-visible loss, no
    mid-transfer seed (§16.8.1); the collapse exists from the first bytes of a
    fresh association (§17.3(3)); attribution of the parks needs the §17.4
@@ -1856,3 +1815,265 @@ Constraints honored: measurement-only — `run_inassoc.py`,
 `evidence/inassoc-{oo1,oo2,eo1}.json`, `evidence/sctplog-cft-vmod1.console.txt`,
 `evidence/sctplog-cft-v1-analysis.txt`; raw consoles and net-log stay under
 gitignored `.local/`.
+
+## 18. Follow-up audit of the measurement tools (2026-12-12)
+
+**Current diagnosis.** The 2 GiB mixed-room E2E run measured 1.587× with an approximately
+190 s gap between the end of HTTP and the last client starting export. The E1 repeat
+measured 1.686×. Two local all-Opera E2E runs measured 2.637× and 2.720× with a 0.2 s
+group P2P tail and verified saved copies. The isolated DataChannel benchmark reproduced
+slowness without the application scheduler, OPFS, or SignalR. Later it also reproduced
+slowness on Opera↔Opera. Keep the two wire patterns from §16.8.3 separate in analysis:
+sustained shallow bursts and fast bursts separated by roughly 410 ms of silence.
+Their causes remain open. The 410 ms timing is consistent with `rto_min`. Direct timer
+and TSN evidence is still needed to attribute the spontaneous pauses to T3-RTX.
+[Mixed-room acceptance](ACCEPTANCE.md#итоговый-замер-на-файле-от-2-гиб) · [Local E2E results](#111-results) ·
+[Wire patterns](#1683-etw-across-the-redraw-session--anatomy-of-the-deep-slow-state-measured)
+
+### 18.1 Phase timing and the redraw control
+
+`run_inassoc.py` schedules the receiver process suspension 400 ms after starting each
+freeze probe. In both fast Opera↔Opera sessions the harness had already read the
+receiver byte counter before the scheduled suspension:
+
+| Evidence | Phase | Last sender `send()` | Receiver counter read by |
+| --- | --- | ---: | ---: |
+| `inassoc-oo1.json` | p04 | 83.6 ms | 86.3 ms |
+| `inassoc-oo1.json` | p05 | 67.7 ms | 70.5 ms |
+| `inassoc-oo2.json` | p04 | 82.2 ms | 84.6 ms |
+| `inassoc-oo2.json` | p05 | 69.3 ms | 72.2 ms |
+
+The sender's `attemptMs` ends at the final enqueue. The receiver can still be
+processing data. For example, the first 4 MiB probe in `oo1` recorded 2,555,904 B
+received when sampled. Receiver gaps and buffered samples accumulate across phases,
+and gaps can span idle intervals or the end of an earlier probe. The probe's
+`first300Rate` can also be the whole-probe enqueue rate when enqueueing ends before
+300 ms. An increase in enqueue rate on the same connection remains observable.
+Whether the fast mode survives a verified mid-transfer freeze, whether exactly one
+recovery pause follows a freeze, and when the slow-to-fast transition completes on
+the wire all need a repeat. Also, `c11_redraw` and `c12_redraw2` use the same second
+association. Count `c12` as its second probe.
+[Probe code](../experiments/webrtc/bench.html#L312) ·
+[Phase runner](../experiments/webrtc/run_inassoc.py#L57) ·
+[Opera evidence 1](../experiments/webrtc/evidence/inassoc-oo1.json) ·
+[Opera evidence 2](../experiments/webrtc/evidence/inassoc-oo2.json)
+
+### 18.2 The 16 MiB timeout
+
+Both shape runs ended with 16,777,216 of 67,108,864 expected payload bytes delivered
+and `send.done=false`. The sender's sampled `bufferedAmount` fell to zero and
+remained zero for about 375 s. The claim that it never crossed the low-water
+threshold is contradicted by the samples. One candidate is a synchronous
+`send()` error. `bench.start()` catches the rejection and logs it to the page
+without exposing a failed state to the Python completion loop. Check the actual
+exception, last successful frame, and low-water event sequence on repeat. This
+timeout used a 16 MiB high-water mark. The production mark is 1 MiB.
+[Edge shape run](../experiments/webrtc/evidence/cross-m2-e-hw16777216-shape.json) ·
+[Opera shape run](../experiments/webrtc/evidence/cross-m2-o-hw16777216-shape.json) ·
+[Error path](../experiments/webrtc/bench.html#L384)
+
+### 18.3 SCTP parser validation before a Chromium build
+
+**Original findings, resolved in §19.** The following describes the pre-fix version.
+
+- **SACK layout.** The parser reads two 32-bit values per gap block. RFC 9260 and
+  the pinned dcSCTP source use two 16-bit offsets. Feeding the RFC example
+  (`cum_tsn=12`, `a_rwnd=4660`, gaps `(2,3)` and `(5,5)`) yielded one block
+  `(131075,327685)`. The self-test encodes the same incorrect format as the parser.
+  Use the RFC packet as a fixture and add coverage for duplicate TSNs. Verify I-DATA
+  against the pinned source as well. Its chunk type is 64, while the parser uses 2.
+  [Parser](../experiments/webrtc/analyze_sctp_log.py) ·
+  [RFC 9260 §3.3.4](https://www.rfc-editor.org/rfc/rfc9260#section-3.3.4) ·
+  [RFC 8260 §5.1](https://www.rfc-editor.org/rfc/rfc8260#section-5.1)
+- **Timer attribution.** An offline fixture with two outbound DATA packets 415 ms
+  apart and a `t3-rtx` log line between them produced a timer census of one and
+  `events_inside: 0`. The timer and congestion-change records lack timestamps,
+  and metrics output uses `t_ms: null`. Use a comparable time base and association
+  identity across DATA, incoming SACK, timer, and window events. Check a fixture
+  with two associations so a timer in one cannot be credited to a pause in the other.
+  A timestamped timer hit should be traceable to the subsequent retransmitted TSN
+  before using it as evidence for the proposed mechanism.
+  [Log parser and summary](../experiments/webrtc/analyze_sctp_log.py)
+
+### 18.4 Next experiments in order
+
+1. **Repeat the single-association probe with complete delivery accounting.**
+   Give each phase its own ID, byte counters, and frame-gap samples. Require the
+   receiver to confirm its last frame before starting the next phase. Report
+   sender enqueue time, receiver delivery time, and time to acknowledgement
+   separately. Trigger suspension after confirmed receiver progress during a
+   sufficiently long transfer. Record the actual suspension and resumption
+   times and confirm that payload remains outstanding during suspension. Use a
+   paired run with the same phase order and idle times and no suspension.
+   Record the association identity for every claimed independent redraw.
+2. **Compare one-PC and split-host results.** Run the same browser builds and
+   payload on the original PC and then across two physical PCs on a direct LAN.
+   Swap sender/receiver hosts and browser assignments, interleave test conditions
+   across the same time windows, and preserve the selected ICE pair and receiver
+   goodput per direction. Record how often each wire pattern occurs. Use
+   `transport.selectedCandidatePairId` to identify the route instead of picking
+   the first candidate pair. The portable harness was verified on the original
+   host. The audit contains no split-host evidence for this anomaly.
+   [Portable bench](../experiments/webrtc/portable/README.md) ·
+   [Open separate-PC acceptance](ACCEPTANCE.md)
+3. **Use the diagnostic build if direct attribution is still needed.** Validate
+   the parser and clocks first. For a fast and a slow association, capture from
+   setup through the first spontaneous pause and join DATA TSNs, incoming SACKs,
+   window and outstanding bytes, timer fires, and retransmissions. Check that the
+   instrumented build reproduces the same receiver throughput and pause pattern
+   before interpreting the trace.
+4. **Verify the product separately.** After a proposed fix, rerun the mixed-browser
+   2 GiB scenario through the normal application entry points with the agreed
+   acceptance pacing. Report solo time, time until the last saved copy, their ratio,
+   and independent SHA-256 for each copy. The all-Opera local result establishes a
+   fast reference. The mixed-browser speed target and separate-PC checks remain open.
+
+This documentation update draws on code review, saved browser and application
+E2E evidence, and offline parser checks. The browser and E2E repeats above are open.
+
+## 19. Pre-build scope and acceptance (2026-12-12)
+
+User decision: §18.3 only. Keep the two-PC comparison open. No Chromium build,
+§18.1/§18.2 repeats, product changes or change to the §16.9.4 attribution rule.
+The local browser smoke tests below check the parser input and the need for the
+original patch’s logging changes.
+
+- Check the parser against independent wire bytes for the RFC 9260 §3.3.4 example,
+  duplicates, DATA, both forms of I-DATA, INIT ACK, padding and malformed lengths.
+- Use one socket clock and explicit association identity for packets, timer
+  expirations, T3 window changes and samples. Separate incoming SACKs from sent
+  SACKs. Show the DATA on both sides of each gap, the intervening events and
+  the exact repeated TSN if present. Test overlapping 415 ms gaps on two sockets,
+  including equal timestamps and a negative control without a retransmission.
+- Check the patch against the pinned sources. Exercise the trace producer and
+  parser CLI together using the native loopback stand with real UDP and timers.
+  Leave full Chromium compilation, capture from that build and attribution of
+  spontaneous browser stalls to future browser runs.
+
+### 19.1 Stock Windows capture [verified]
+
+[Evidence summary](../experiments/webrtc/evidence/sctp-prebuild.json) ·
+[Parser](../experiments/webrtc/analyze_sctp_log.py) ·
+[Independent tests](../experiments/webrtc/test_analyze_sctp_log.py)
+
+The original §17.2 stderr result did not test the Windows file handle path.
+With two fresh headless Chrome for Testing 158.0.8127.107 profiles, 1 MiB A→B,
+64 KiB frames and control pings off, both file-logging trials delivered all
+16 frames. Renderer command lines included `--enable-logging=handle`, a log
+handle and the requested verbosity switch in both trials.
+
+| Flags passed to each browser | SCTP records A / B | Result |
+| --- | ---: | --- |
+| `--enable-logging --vmodule=*/webrtc/*=1` | 0 / 0 | WebRTC info messages only, cause of missing packet messages unresolved |
+| `--enable-logging --v=1` | 1671 / 1671 | Parsed both files and matched raw SCTP bytes, including multiplicity, for 1112 packets A→B and 559 B→A |
+
+A sent 1117 binary DATA chunks totaling 1,048,576 bytes plus two DCEP
+OPEN chunks totaling 32 bytes. A saw 554 incoming SACKs and sent two.
+The one ≥200 ms gap on A was 1994 ms between channel setup and the start
+of bulk transfer, consistent with the harness's two-second setup wait.
+This illustrates why gap duration on its own cannot identify a timeout.
+No timer or window records are expected from stock CfT.
+
+Reproduce from `experiments/webrtc` with `$cft` pointing to the tested
+`chrome.exe`. Use a new tag for each run. Keep each profile log separate.
+
+```powershell
+$tag = "sctp-" + [guid]::NewGuid().ToString("N")
+python run_dc_matrix.py --browser-a $cft --browser-b $cft --headless `
+  --mib 1 --directions A=B --ctl-mode off --extra-arg=--enable-logging `
+  --extra-arg=--v=1 --tag $tag --evidence ".local/$tag.json"
+foreach ($slot in "A","B") {
+  python analyze_sctp_log.py ".local/$tag/run-1/profile-$slot/chrome_debug.log" `
+    --out ".local/$tag-$slot.json"
+}
+```
+
+Use only isolated benchmark traffic. Raw logs include plaintext SCTP payloads
+and browser command lines. Keep them under ignored `.local/`. The saved summary
+contains counts, selected decoded metadata, line references and SHA-256 of
+the source logs. Logging overhead makes these runs unsuitable for throughput comparisons.
+
+### 19.2 Trace format and parser [verified offline]
+
+- `python analyze_sctp_log.py --selftest` passed 12 tests. Literal bytes implement
+  the [RFC 9260 example](https://www.rfc-editor.org/rfc/rfc9260.html#section-3.3.4)
+  and its duplicate-TSN variant. The parser reads two 16-bit offsets per gap
+  and a 32-bit value per duplicate. [I-DATA](https://www.rfc-editor.org/rfc/rfc8260.html#section-2.1)
+  uses type 64 and a 20-byte header with MID and PPID or FSN selected by
+  the B bit. Type 2 is INIT ACK. Invalid lengths and truncated packets fail
+  parsing. Both layouts agree with the pin's `sack_chunk.cc` and `idata_chunk.cc`.
+- Stock `Text2Pcap::DumpPacket` computes hours by dividing milliseconds within
+  one day by milliseconds per day, so the printed hour is always zero.
+  Stock packet times are labelled `legacy`, partitioned by renderer PID when
+  available, and never used to assign unscoped timers. A clock regression
+  (including an apparent wrap) stops analysis.
+- The [patch](../experiments/webrtc/patches/dcsctp-diag-logging.patch)
+  keeps the text2pcap dump and appends the original socket `t_ms`, a per-socket
+  packet counter and wire length. All `SCTP_DIAG` rows use the same
+  `callbacks_.Now()` time base. The T3 change uses `now` passed by the TCB.
+  A Windows PID and per-process socket serial qualify the transport name.
+  Each subsequent TCB creation starts a new generation with fresh TSN history.
+  Captures must start at setup. A counter discontinuity, mixed clocks, or
+  reported failed send invalidates the capture.
+- Timer records follow the running/generation check, before the expiration
+  callback. `base_ms` is the configured base interval, not elapsed time.
+  Window samples use the existing metrics and retransmission queue inside
+  the socket on send and accepted SACK paths (10 ms throttle), plus a forced
+  sample on TCB creation and timer fire. The sampler avoids re-entering the
+  socket from an external send callback. The wire's advertised `a_rwnd`
+  and the sender's current usable `rwnd` have separate fields.
+- Gaps are between successive outbound DATA-bearing packets (default ≥200 ms).
+  `windows` includes the preceding sample and incoming SACK, both boundary
+  packets, and events between their log lines. Capture order breaks equal-ms
+  ties. `t3_followups` shows the last incoming SACK, fire, actual change if
+  logged and immediate next DATA, even for shorter gaps. A repeated TSN points
+  back to its previous send. The parser does not infer a cause from this sequence.
+  In the two-socket 415 ms fixture only the correct socket had a fire inside
+  the gap. A timer followed by fresh DATA had no repeated TSN on that packet.
+
+### 19.3 Native end-to-end check [verified, Chromium build pending]
+
+`git apply --check` and application passed on the §17.1 pin (9 files, +84/−15).
+Apply from Chromium `src` or use `git apply -p3` from `src/third_party/webrtc`.
+The original Windows switch-list edits are absent. The native test compiled
+the patched dcSCTP sources and packet observer with Zig 0.14.1 and the
+[stand](../experiments/webrtc/portable/src/real.cpp) shims. In a scratch copy
+of the stand, pass `std::make_unique<TextPcapPacketObserver>(name_)` to
+`Create`, include `net/dcsctp/public/text_pcap_packet_observer.h`, set
+`webrtc::LoggingLevel() = webrtc::LS_VERBOSE` before launching threads and
+include `text_pcap_packet_observer.cc` and `rtc_base/text2pcap.cc` in the
+real target. Parse the executable's stderr and compare with its own JSONL.
+No prebuilt stand binaries were changed.
+
+Both sockets used real UDP loopback and system timers. Common arguments
+were `--mib 1 --pump-sync --dispatch-us 0 --seconds 30`. Each run delivered
+1,048,576 bytes, also the sum of unique TSN payloads at A. The parser's
+timer side, name and millisecond matched the stand's independent `t-fire`
+records in every run.
+
+| Additional args | Incoming SACKs at A | Gap blocks | Repeated TSNs | T3 fires | DATA gaps ≥200 ms |
+| --- | ---: | ---: | ---: | ---: | --- |
+| none | 346 | 0 | 0 | 0 | none |
+| `--drop-first 1` | 494 | 12 | 1 | 0 | none |
+| `--drop-every 300` | 714 | 353 | 3 | 0 | none |
+| `--drop-first 11` | 477 | 0 | 11 | 1 | 498 ms |
+| `--drop-every 1104` | 553 | 0 | 1 | 1 | 405 ms |
+
+In the last run packet 1104 carried the final DATA (TSN 1791096962 at
+179 ms). The last incoming SACK at 184 ms acknowledged through 1791096961
+with no gaps. At 584 ms the stand fired T3 (584790 µs), the patch showed
+876 outstanding bytes and cwnd 414453 → 1191, then the same TSN appeared
+again. The observed 405 ms gap contains a 400 ms interval after the SACK.
+This demonstrates the join under forced loss. Packet indices can vary.
+The browser's spontaneous ~410 ms gaps still have no direct timer attribution.
+
+Earlier exploratory native runs were excluded from this table. The stand's
+async pump can enqueue beyond the requested length, and its dispatch queue
+adds `dispatch_us * 1000` to a microsecond timestamp. The controls above
+bound the byte count and avoid that conversion. The stand itself is unchanged.
+
+**Remaining build check.** The native target does not compile
+`media/sctp/dcsctp_transport.cc` or the Chromium logging overrides. After a
+Chromium build, confirm that both profile logs contain packet counters,
+matching socket IDs, TCB and sample records. Recheck the throughput and gap
+pattern before interpreting any instrumented browser trace (§18.4).

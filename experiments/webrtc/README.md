@@ -95,15 +95,15 @@ no HTTP source, no SignalR, no SwarmDownload scheduler, no file dialogs.
   K phases (base / idle / receiver NS freeze ≥ RTO / receiver JS stall / dribbled
   sender input / burst-after-dribble) probing the same RTCPeerConnection, with fresh
   associations at the end as the redraw control.
-- `analyze_sctp_log.py` — parser for dcSCTP diagnostic logs (stock
-  `TextPcapPacketObserver` text2pcap dumps + the §17.4 patch lines): DATA TSNs incl.
-  retransmissions, SACK cumulative TSN / gap blocks / a_rwnd / dup TSNs, timer fires,
-  cwnd series, sender silent windows with events inside; `--selftest` validates the
-  chunk decoding against synthetic packets.
-- `patches/dcsctp-diag-logging.patch` — minimal Chromium diagnostic patch (§17.4):
-  forwards the logging switches to renderer/utility processes on Windows and adds
-  `ssthresh`/`outstanding_bytes` to `Metrics`, a release-visible T3-RTX line, a generic
-  timer-fire line, and a 10 ms metrics sampler in `media/sctp/dcsctp_transport.cc`.
+- `analyze_sctp_log.py` reads each profile's `chrome_debug.log` separately.
+  Windows CfT 158.0.8127.107 exposed DATA and SACK with
+  `--extra-arg=--enable-logging --extra-arg=--v=1`. Run with synthetic traffic
+  only and keep the raw logs private. They contain plaintext payloads.
+  Use `python analyze_sctp_log.py --selftest` for the wire and timing fixtures.
+- `patches/dcsctp-diag-logging.patch` adds socket timestamps, identity, timer fires
+  and congestion-window samples. The parser links each T3 to the next outbound
+  DATA and identifies repeated TSNs. See [§19](../../docs/PERFORMANCE_AUDIT.md#19-pre-build-scope-and-acceptance-2026-12-12)
+  for capture commands, validation evidence and the remaining Chromium build check.
 - `run_localize.py` — §16.9.1 localization ladder: baseline → page reload → new tab
   (either side) → new context → kill one renderer → kill network service → full browser
   restart, with renderer/NS pid verification (psutil) at every level.

@@ -1,0 +1,645 @@
+{
+  "date": "2026-12-12",
+  "pin": "fb1c41a93d92d4188f068f437d80ef2c4b50c3a9",
+  "patchSha256LF": "c63504589fd06f83a4e83f4236322acdf5b7261a7d417f0613fd84bc78ee464e",
+  "browser": {
+    "sctp-file-check": {
+      "build": "Chrome/158.0.8127.107",
+      "config": [
+        "--headless",
+        "--mib 1",
+        "--directions A=B",
+        "--ctl-mode off",
+        "--extra-arg=--enable-logging",
+        "--extra-arg=--vmodule=*/webrtc/*=1"
+      ],
+      "receivedBytes": 1048576,
+      "receivedFrames": 16,
+      "profiles": {
+        "A": {
+          "logSha256": "4d921b61284c2fb402ef1e32034756f1e423a412eb955a3cf33a045ad8be7b35",
+          "rendererFileHandleAndVerbosityFlagVerified": true,
+          "packets": 0
+        },
+        "B": {
+          "logSha256": "67cc7bdde0c88dce890eadfd0426c97bad6fd4dd445b9fd172c974d489479c29",
+          "rendererFileHandleAndVerbosityFlagVerified": true,
+          "packets": 0
+        }
+      }
+    },
+    "sctp-file-v1": {
+      "build": "Chrome/158.0.8127.107",
+      "config": [
+        "--headless",
+        "--mib 1",
+        "--directions A=B",
+        "--ctl-mode off",
+        "--extra-arg=--enable-logging",
+        "--extra-arg=--v=1"
+      ],
+      "receivedBytes": 1048576,
+      "receivedFrames": 16,
+      "profiles": {
+        "A": {
+          "logSha256": "c73bb330d9c973d6ad09948e2c5930fa2973dd27ea3bf6d73b7561f4a1802591",
+          "rendererFileHandleAndVerbosityFlagVerified": true,
+          "packets": 1671,
+          "socket": "DcSctpTransport0@5640",
+          "summary": {
+            "clock": "legacy",
+            "data_sent": 1119,
+            "data_recv": 2,
+            "data_bytes": 1048608,
+            "distinct_tsns": 1119,
+            "retransmitted_data": 0,
+            "sacks_in": 554,
+            "sacks_out": 2,
+            "gap_blocks_total": 0,
+            "dup_tsns_total": 0,
+            "a_rwnd_min": 4653748,
+            "a_rwnd_max": 4718592,
+            "silent_windows_ge_200ms": 1
+          },
+          "binaryBytes": 1048576,
+          "binaryChunks": 1117,
+          "gaps": [
+            {
+              "start_ms": 53986,
+              "end_ms": 55980,
+              "duration_ms": 1994,
+              "before": {
+                "t_ms": 53986,
+                "line": 553,
+                "kind": "data",
+                "chunks": [
+                  {
+                    "type": 0,
+                    "flags": 3,
+                    "length": 31,
+                    "tsn": 2079028852,
+                    "stream": 3,
+                    "bytes": 15,
+                    "ssn": 0,
+                    "ppid": 50
+                  }
+                ],
+                "repeated": []
+              },
+              "after": {
+                "t_ms": 55980,
+                "line": 642,
+                "kind": "data",
+                "chunks": [
+                  {
+                    "type": 0,
+                    "flags": 2,
+                    "length": 1176,
+                    "tsn": 2079028853,
+                    "stream": 1,
+                    "bytes": 1160,
+                    "ssn": 1,
+                    "ppid": 53
+                  }
+                ],
+                "repeated": []
+              },
+              "prior_sack": null,
+              "prior_metrics": null,
+              "events_inside": 2,
+              "events": [
+                {
+                  "t_ms": 53986,
+                  "line": 559,
+                  "kind": "sack",
+                  "type": 3,
+                  "flags": 0,
+                  "length": 16,
+                  "cum_tsn": 2079028851,
+                  "a_rwnd": 4718592,
+                  "gap_blocks": [],
+                  "dup_tsns": []
+                },
+                {
+                  "t_ms": 53986,
+                  "line": 562,
+                  "kind": "sack",
+                  "type": 3,
+                  "flags": 0,
+                  "length": 16,
+                  "cum_tsn": 2079028852,
+                  "a_rwnd": 4718592,
+                  "gap_blocks": [],
+                  "dup_tsns": []
+                }
+              ]
+            }
+          ]
+        },
+        "B": {
+          "logSha256": "882643e40f96aeca08ff71bcadea941509ad388e64d9c31976802591b769d5c6",
+          "rendererFileHandleAndVerbosityFlagVerified": true,
+          "packets": 1671,
+          "socket": "DcSctpTransport0@19672",
+          "summary": {
+            "clock": "legacy",
+            "data_sent": 2,
+            "data_recv": 1119,
+            "data_bytes": 2,
+            "distinct_tsns": 2,
+            "retransmitted_data": 0,
+            "sacks_in": 2,
+            "sacks_out": 554,
+            "gap_blocks_total": 0,
+            "dup_tsns_total": 0,
+            "a_rwnd_min": 4718592,
+            "a_rwnd_max": 4718592,
+            "silent_windows_ge_200ms": 0
+          }
+        }
+      },
+      "AtoB": {
+        "identicalSctpPacketMultiset": true,
+        "packets": 1112
+      },
+      "BtoA": {
+        "identicalSctpPacketMultiset": true,
+        "packets": 559
+      }
+    }
+  },
+  "native": {
+    "sync-clean": {
+      "args": [
+        "--mib",
+        "1",
+        "--pump-sync",
+        "--dispatch-us",
+        "0",
+        "--seconds",
+        "30"
+      ],
+      "logSha256": "0814434235ca9f7bc70f733dd5e87300c081af5abf25fa758595ba146a6dc0f6",
+      "jsonlSha256": "83e58a60003584a29d6c27ec92415b5debb75e7a305461f53dd0af97d02d4b94",
+      "stand": {
+        "ev": "summary",
+        "done": 1,
+        "ms": 194,
+        "received": 1048576,
+        "expected": 1048576,
+        "miw_per_s_wall": 5.129,
+        "dropped": 0
+      },
+      "records": {
+        "packets": 3114,
+        "timer_fires": 0,
+        "t3_events": 0,
+        "metrics_samples": 36
+      },
+      "timerCensus": {},
+      "timerSideNameAndMsMatchStand": true,
+      "distinctDataBytes": 1048576,
+      "sender": {
+        "clock": "socket",
+        "data_sent": 1118,
+        "data_recv": 0,
+        "data_bytes": 1048576,
+        "distinct_tsns": 1118,
+        "retransmitted_data": 0,
+        "sacks_in": 346,
+        "sacks_out": 0,
+        "gap_blocks_total": 0,
+        "dup_tsns_total": 0,
+        "a_rwnd_min": 4653068,
+        "a_rwnd_max": 4718584,
+        "silent_windows_ge_200ms": 0
+      }
+    },
+    "sync-first": {
+      "args": [
+        "--mib",
+        "1",
+        "--pump-sync",
+        "--dispatch-us",
+        "0",
+        "--seconds",
+        "30",
+        "--drop-first",
+        "1"
+      ],
+      "logSha256": "19487f07e7495131e481c5425ac5d446b29082f05abde883240cc64e52ff0f19",
+      "jsonlSha256": "06b12e6ce735bd9e9db803ed6f44fd8dba425bf68d15e7fba10dddd49331c63b",
+      "stand": {
+        "ev": "summary",
+        "done": 1,
+        "ms": 184,
+        "received": 1048576,
+        "expected": 1048576,
+        "miw_per_s_wall": 5.428,
+        "dropped": 1
+      },
+      "records": {
+        "packets": 2861,
+        "timer_fires": 0,
+        "t3_events": 0,
+        "metrics_samples": 34
+      },
+      "timerCensus": {},
+      "timerSideNameAndMsMatchStand": true,
+      "distinctDataBytes": 1048576,
+      "sender": {
+        "clock": "socket",
+        "data_sent": 948,
+        "data_recv": 0,
+        "data_bytes": 1049736,
+        "distinct_tsns": 947,
+        "retransmitted_data": 1,
+        "sacks_in": 494,
+        "sacks_out": 0,
+        "gap_blocks_total": 12,
+        "dup_tsns_total": 0,
+        "a_rwnd_min": 4653088,
+        "a_rwnd_max": 4718592,
+        "silent_windows_ge_200ms": 0
+      }
+    },
+    "sync-loss": {
+      "args": [
+        "--mib",
+        "1",
+        "--pump-sync",
+        "--dispatch-us",
+        "0",
+        "--seconds",
+        "30",
+        "--drop-every",
+        "300"
+      ],
+      "logSha256": "96747098762d26022fd12cc7a5574e1126b1e7a66c1b018b13ceefdef0c590cc",
+      "jsonlSha256": "fe003efe64c3e71f3079c88d3ca63d7b99c9bb87998689a2482ca24c54bd22e2",
+      "stand": {
+        "ev": "summary",
+        "done": 1,
+        "ms": 222,
+        "received": 1048576,
+        "expected": 1048576,
+        "miw_per_s_wall": 4.485,
+        "dropped": 3
+      },
+      "records": {
+        "packets": 3649,
+        "timer_fires": 0,
+        "t3_events": 0,
+        "metrics_samples": 40
+      },
+      "timerCensus": {},
+      "timerSideNameAndMsMatchStand": true,
+      "distinctDataBytes": 1048576,
+      "sender": {
+        "clock": "socket",
+        "data_sent": 1116,
+        "data_recv": 0,
+        "data_bytes": 1050064,
+        "distinct_tsns": 1113,
+        "retransmitted_data": 3,
+        "sacks_in": 714,
+        "sacks_out": 0,
+        "gap_blocks_total": 353,
+        "dup_tsns_total": 0,
+        "a_rwnd_min": 4504524,
+        "a_rwnd_max": 4718584,
+        "silent_windows_ge_200ms": 0
+      }
+    },
+    "sync-burst": {
+      "args": [
+        "--mib",
+        "1",
+        "--pump-sync",
+        "--dispatch-us",
+        "0",
+        "--seconds",
+        "30",
+        "--drop-first",
+        "11"
+      ],
+      "logSha256": "18b881fac4ce20d3ab6095469377f6d3000361a8edca11e7ecd433a834f9e557",
+      "jsonlSha256": "7088c1deedb61cb2a84c42a6596f9b5465c01dc731d4244ec030a8549dddfa92",
+      "stand": {
+        "ev": "summary",
+        "done": 1,
+        "ms": 719,
+        "received": 1048576,
+        "expected": 1048576,
+        "miw_per_s_wall": 1.39,
+        "dropped": 11
+      },
+      "records": {
+        "packets": 2855,
+        "timer_fires": 1,
+        "t3_events": 1,
+        "metrics_samples": 42
+      },
+      "timerCensus": {
+        "t3-rtx": 1
+      },
+      "timerSideNameAndMsMatchStand": true,
+      "distinctDataBytes": 1048576,
+      "sender": {
+        "clock": "socket",
+        "data_sent": 959,
+        "data_recv": 0,
+        "data_bytes": 1060308,
+        "distinct_tsns": 948,
+        "retransmitted_data": 11,
+        "sacks_in": 477,
+        "sacks_out": 0,
+        "gap_blocks_total": 0,
+        "dup_tsns_total": 0,
+        "a_rwnd_min": 4653388,
+        "a_rwnd_max": 4718276,
+        "silent_windows_ge_200ms": 1
+      },
+      "lastSackAtFire": null,
+      "senderGap": {
+        "start_ms": 4,
+        "end_ms": 502,
+        "duration_ms": 498,
+        "before": {
+          "t_ms": 4,
+          "line": 155,
+          "kind": "data",
+          "chunks": [
+            {
+              "type": 0,
+              "flags": 0,
+              "length": 148,
+              "tsn": 1791095855,
+              "stream": 0,
+              "bytes": 132,
+              "ssn": 0,
+              "ppid": 1
+            }
+          ],
+          "repeated": []
+        },
+        "after": {
+          "t_ms": 502,
+          "line": 176,
+          "kind": "data",
+          "chunks": [
+            {
+              "type": 0,
+              "flags": 10,
+              "length": 1176,
+              "tsn": 1791095845,
+              "stream": 0,
+              "bytes": 1160,
+              "ssn": 0,
+              "ppid": 1
+            }
+          ],
+          "repeated": [
+            {
+              "tsn": 1791095845,
+              "previous": {
+                "t_ms": 2,
+                "line": 65
+              }
+            }
+          ]
+        },
+        "prior_sack": null,
+        "prior_metrics": {
+          "kind": "metrics",
+          "t_ms": 2,
+          "cwnd": 11910,
+          "ssthresh": 5242880,
+          "outstanding_bytes": 0,
+          "unack_data": 0,
+          "rwnd": 5242880,
+          "srtt_ms": 500,
+          "rtx_packets": 0,
+          "line": 22
+        },
+        "events_inside": 3,
+        "sackCountInsideGap": 0,
+        "eventsExcludingSacks": [
+          {
+            "kind": "timer",
+            "t_ms": 502,
+            "name": "t3-rtx",
+            "count": 1,
+            "base_ms": 500,
+            "line": 157
+          },
+          {
+            "kind": "metrics",
+            "t_ms": 502,
+            "cwnd": 11910,
+            "ssthresh": 5242880,
+            "outstanding_bytes": 11908,
+            "unack_data": 903,
+            "rwnd": 5231148,
+            "srtt_ms": 500,
+            "rtx_packets": 0,
+            "line": 158
+          },
+          {
+            "kind": "t3",
+            "t_ms": 502,
+            "old_cwnd": 11910,
+            "new_cwnd": 1191,
+            "ssthresh": 5955,
+            "old_outstanding": 11908,
+            "outstanding_bytes": 0,
+            "line": 172
+          }
+        ]
+      },
+      "standTimer": {
+        "t": 502686,
+        "ev": "t-fire",
+        "side": "A",
+        "timer": "t3-rtx",
+        "id": 17179869185
+      }
+    },
+    "sync-tail": {
+      "args": [
+        "--mib",
+        "1",
+        "--pump-sync",
+        "--dispatch-us",
+        "0",
+        "--seconds",
+        "30",
+        "--drop-every",
+        "1104"
+      ],
+      "logSha256": "e80d3e0ca8a8880acf6230df0db32f75897656fe7f76707e3c125d91f71e0051",
+      "jsonlSha256": "7ae1d4dbfeedf103e9b95a968e1fe907464925cb5d7a1b6e1b7e7490e789be6a",
+      "stand": {
+        "ev": "summary",
+        "done": 1,
+        "ms": 587,
+        "received": 1048576,
+        "expected": 1048576,
+        "miw_per_s_wall": 1.702,
+        "dropped": 1
+      },
+      "records": {
+        "packets": 3323,
+        "timer_fires": 1,
+        "t3_events": 1,
+        "metrics_samples": 38
+      },
+      "timerCensus": {
+        "t3-rtx": 1
+      },
+      "timerSideNameAndMsMatchStand": true,
+      "distinctDataBytes": 1048576,
+      "sender": {
+        "clock": "socket",
+        "data_sent": 1119,
+        "data_recv": 0,
+        "data_bytes": 1049436,
+        "distinct_tsns": 1118,
+        "retransmitted_data": 1,
+        "sacks_in": 553,
+        "sacks_out": 0,
+        "gap_blocks_total": 0,
+        "dup_tsns_total": 0,
+        "a_rwnd_min": 4653068,
+        "a_rwnd_max": 4718592,
+        "silent_windows_ge_200ms": 1
+      },
+      "lastSackAtFire": {
+        "t_ms": 184,
+        "line": 25294,
+        "kind": "sack",
+        "type": 3,
+        "flags": 0,
+        "length": 16,
+        "cum_tsn": 1791096961,
+        "a_rwnd": 4653916,
+        "gap_blocks": [],
+        "dup_tsns": []
+      },
+      "senderGap": {
+        "start_ms": 179,
+        "end_ms": 584,
+        "duration_ms": 405,
+        "before": {
+          "t_ms": 179,
+          "line": 23584,
+          "kind": "data",
+          "chunks": [
+            {
+              "type": 0,
+              "flags": 1,
+              "length": 876,
+              "tsn": 1791096962,
+              "stream": 0,
+              "bytes": 860,
+              "ssn": 15,
+              "ppid": 1
+            }
+          ],
+          "repeated": []
+        },
+        "after": {
+          "t_ms": 584,
+          "line": 25311,
+          "kind": "data",
+          "chunks": [
+            {
+              "type": 0,
+              "flags": 9,
+              "length": 876,
+              "tsn": 1791096962,
+              "stream": 0,
+              "bytes": 860,
+              "ssn": 15,
+              "ppid": 1
+            }
+          ],
+          "repeated": [
+            {
+              "tsn": 1791096962,
+              "previous": {
+                "t_ms": 179,
+                "line": 23584
+              }
+            }
+          ]
+        },
+        "prior_sack": {
+          "t_ms": 179,
+          "line": 23544,
+          "kind": "sack",
+          "type": 3,
+          "flags": 0,
+          "length": 16,
+          "cum_tsn": 1791096527,
+          "a_rwnd": 4665840,
+          "gap_blocks": [],
+          "dup_tsns": []
+        },
+        "prior_metrics": {
+          "kind": "metrics",
+          "t_ms": 175,
+          "cwnd": 402543,
+          "ssthresh": 5242880,
+          "outstanding_bytes": 401352,
+          "unack_data": 449,
+          "rwnd": 4289980,
+          "srtt_ms": 60,
+          "rtx_packets": 0,
+          "line": 22906
+        },
+        "events_inside": 217,
+        "sackCountInsideGap": 214,
+        "eventsExcludingSacks": [
+          {
+            "kind": "timer",
+            "t_ms": 584,
+            "name": "t3-rtx",
+            "count": 1,
+            "base_ms": 400,
+            "line": 25300
+          },
+          {
+            "kind": "metrics",
+            "t_ms": 584,
+            "cwnd": 414453,
+            "ssthresh": 5242880,
+            "outstanding_bytes": 876,
+            "unack_data": 1,
+            "rwnd": 4653056,
+            "srtt_ms": 7,
+            "rtx_packets": 0,
+            "line": 25301
+          },
+          {
+            "kind": "t3",
+            "t_ms": 584,
+            "old_cwnd": 414453,
+            "new_cwnd": 1191,
+            "ssthresh": 207226,
+            "old_outstanding": 876,
+            "outstanding_bytes": 0,
+            "line": 25305
+          }
+        ]
+      },
+      "standTimer": {
+        "t": 584790,
+        "ev": "t-fire",
+        "side": "A",
+        "timer": "t3-rtx",
+        "id": 17179869737
+      }
+    }
+  }
+}
