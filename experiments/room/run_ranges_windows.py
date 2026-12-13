@@ -332,7 +332,7 @@ def trial(args, work, source, expected, mode):
     with ExitStack() as stack:
         app_log = stack.enter_context((work / 'app.log').open('wb'))
         dll = ROOT / 'src/SwarmDownload.Server/bin/Debug/net10.0/SwarmDownload.Server.dll'
-        web = ROOT / 'src/client/dist'
+        web = args.webroot.resolve()
         app = subprocess.Popen(['dotnet', str(dll), '--urls', origin, '--webroot', str(web)], cwd=ROOT, env=env,
                                stdout=app_log, stderr=subprocess.STDOUT, creationflags=subprocess.CREATE_NO_WINDOW)
         stack.callback(app.wait)
@@ -422,7 +422,6 @@ def trial(args, work, source, expected, mode):
                 routes = {route.get_attribute('data-peer'): selected_route(route) | {'label': route.inner_text()}
                           for route in page.get_by_test_id('peer-route').all()}
                 timeline = page.evaluate('testTimeline')
-                e1dump = page.evaluate('window.__e1 ? window.__e1.dump() : None')
                 receipts = list(timeline.pop('receipts').values())
                 http_blocks = []
                 blocks = page.locator('.cells [title$=" · HTTP"]')
@@ -433,9 +432,14 @@ def trial(args, work, source, expected, mode):
                         break
                     advance.click()
                 observed[slot] = dict(joined=joined[slot], timeline=timeline, receipts=receipts,
-                                      routes=routes, httpBlocks=http_blocks, e1=e1dump)
+                                      routes=routes, httpBlocks=http_blocks)
                 if mode == 'mixed':
                     observed[slot]['rtcStats'] = page.evaluate(STATS)
+
+            if args.e1:
+                # A saved copy can still be serving the other participants.
+                for slot, page in pages.items():
+                    observed[slot]['e1'] = page.evaluate('window.__e1.dump()')
 
             stage = 'independent file and network checks'
             digests, handoffs, recovery, totals = validate_ranges(source, expected, files, observed, requests, browser_http, mode)
@@ -492,8 +496,13 @@ def main():
     parser.add_argument('--settings', type=Path)
     parser.add_argument('--turn-url', default='turn:127.0.0.1:53478?transport=tcp')
     parser.add_argument('--measure-resources', action='store_true')
+    parser.add_argument('--webroot', type=Path, default=ROOT / 'src/client/dist',
+                        help='built client directory, for comparing builds against the same server')
+    parser.add_argument('--e1', action='store_true', help='include per-peer timing samples')
     parser.add_argument('--evidence', type=Path, required=True)
     args = parser.parse_args()
+    if not (args.webroot / 'index.html').is_file():
+        parser.error('--webroot must point to a built client containing index.html')
     if args.mode == 'mixed' and not args.settings:
         parser.error('mixed requires --settings with a Coturn secret')
     local = Path(__file__).resolve().parent / '.local'
@@ -521,6 +530,11 @@ def main():
             if mode == 'wrong-reference':
                 print('wrong-reference: staged export aborted and final file remained empty', flush=True)
             else:
+                if args.e1:
+                    last_export = max(peer['timeline']['exporting'] for peer in run['participants'].values())
+                    last_http = max(row['finished'] for row in run['http'])
+                    run['peerTailSeconds'] = round(last_export - last_http, 3)
+                    print(f'{mode}: peer tail {run["peerTailSeconds"]:.3f} s', flush=True)
                 print(f'{mode}: {run["lastCopySeconds"]:.3f} s, exported SHA-256 verified', flush=True)
             args.evidence.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 

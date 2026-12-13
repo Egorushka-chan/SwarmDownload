@@ -1,0 +1,1945 @@
+{
+  "windows": {
+    "DisplayVersion": "26H2",
+    "CurrentBuild": "26300",
+    "UBR": 9974,
+    "EditionID": "Professional"
+  },
+  "network": "HTTP over loopback, per-slot source pacing, direct host/UDP WebRTC, one Windows PC",
+  "size": 234881144,
+  "blockSize": 4194304,
+  "expectedSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058",
+  "clientBundleSha256": {
+    "before": "f9157ce17a27036a2f9ddab0ce385b4dd8f6aff2f58c8dea9a3d81f39797f8bc",
+    "trial256": "808c5bcd4731c1d7e111eae4c60c5b56b236664f873ceefbef265387cabc33eb",
+    "final": "a82c1640ba716c0afe2143ac389b0c6184cf2c32430ca828dc9d51236f2da0d6"
+  },
+  "runs": [
+    {
+      "label": "ecc-before2",
+      "mode": "swarm",
+      "rawSha256": "62175d678547b0cf5554c9bf49b8f75c907a366920cfa619a078efa807ee1f30",
+      "lastHttpS": 17.166,
+      "lastExportStartS": 49.107,
+      "peerTailS": 31.941,
+      "lastCopyS": 52.359,
+      "http206": 14,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.73,
+          "exporting": 48.852,
+          "saved": 51.431,
+          "httpBlocks": 26,
+          "received": {
+            "B": 4,
+            "C": 27
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.26,
+          "exporting": 49.107,
+          "saved": 52.359,
+          "httpBlocks": 19,
+          "received": {
+            "A": 5,
+            "C": 33
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 3.693,
+          "exporting": 45.424,
+          "saved": 48.743,
+          "httpBlocks": 16,
+          "received": {
+            "A": 24,
+            "B": 17
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 356,
+        "p95Ms": 419.5,
+        "maxMs": 2991.4
+      },
+      "offersBackToSender": 110,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 1471.9,
+        "maxMs": 9832.4
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "before",
+      "countersReadAfterAllSaves": false
+    },
+    {
+      "label": "ecc-before2",
+      "mode": "solo",
+      "rawSha256": "62175d678547b0cf5554c9bf49b8f75c907a366920cfa619a078efa807ee1f30",
+      "lastHttpS": 36.494,
+      "lastExportStartS": 36.508,
+      "peerTailS": 0.014,
+      "lastCopyS": 38.527,
+      "http206": 10,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.723,
+          "exporting": 36.508,
+          "saved": 38.527,
+          "httpBlocks": 57,
+          "received": {
+            "B": 0,
+            "C": 0
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": null,
+      "offersBackToSender": 0,
+      "sendAck": null,
+      "browser": {
+        "A": "Edg/159.0.4402.55"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886
+      },
+      "client": "before",
+      "countersReadAfterAllSaves": false
+    },
+    {
+      "label": "ecc-before3",
+      "mode": "swarm",
+      "rawSha256": "97cae71d3ca4ff36ac910bc3db9cde7f331bf9fdc990ce6d1b41c56096d91e6e",
+      "lastHttpS": 15.175,
+      "lastExportStartS": 49.77,
+      "peerTailS": 34.595,
+      "lastCopyS": 53.711,
+      "http206": 14,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.727,
+          "exporting": 48.589,
+          "saved": 51.102,
+          "httpBlocks": 23,
+          "received": {
+            "B": 5,
+            "C": 29
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.178,
+          "exporting": 49.77,
+          "saved": 53.711,
+          "httpBlocks": 20,
+          "received": {
+            "A": 7,
+            "C": 30
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 3.596,
+          "exporting": 45.727,
+          "saved": 49.116,
+          "httpBlocks": 18,
+          "received": {
+            "A": 21,
+            "B": 18
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 359,
+        "p95Ms": 472.3,
+        "maxMs": 2305.3
+      },
+      "offersBackToSender": 110,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 1789.0,
+        "maxMs": 9215.8
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "before",
+      "countersReadAfterAllSaves": false
+    },
+    {
+      "label": "ecc-before4",
+      "mode": "swarm",
+      "rawSha256": "5421849ab62302fe2661907c1deca0205ec0c5da537bd9bbaced60cca142d415",
+      "lastHttpS": 15.019,
+      "lastExportStartS": 41.288,
+      "peerTailS": 26.269,
+      "lastCopyS": 43.34,
+      "http206": 14,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.628,
+          "exporting": 41.288,
+          "saved": 43.34,
+          "httpBlocks": 20,
+          "received": {
+            "B": 19,
+            "C": 18
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.245,
+          "exporting": 38.421,
+          "saved": 41.516,
+          "httpBlocks": 23,
+          "received": {
+            "A": 16,
+            "C": 18
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 3.512,
+          "exporting": 36.439,
+          "saved": 39.535,
+          "httpBlocks": 18,
+          "received": {
+            "A": 18,
+            "B": 21
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 348,
+        "p95Ms": 336.9,
+        "maxMs": 1517.9
+      },
+      "offersBackToSender": 110,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 940.6,
+        "maxMs": 2570.1
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "before",
+      "countersReadAfterAllSaves": false
+    },
+    {
+      "label": "ecc-before5",
+      "mode": "swarm",
+      "rawSha256": "fe4d028728ad385f6892dab7a5a134af3f4b7e42f5fbe28abd36383d54b0231e",
+      "lastHttpS": 17.127,
+      "lastExportStartS": 40.634,
+      "peerTailS": 23.507,
+      "lastCopyS": 43.292,
+      "http206": 14,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.629,
+          "exporting": 32.872,
+          "saved": 35.068,
+          "httpBlocks": 26,
+          "received": {
+            "B": 19,
+            "C": 12
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.161,
+          "exporting": 40.206,
+          "saved": 43.169,
+          "httpBlocks": 21,
+          "received": {
+            "A": 24,
+            "C": 12
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 3.401,
+          "exporting": 40.634,
+          "saved": 43.292,
+          "httpBlocks": 14,
+          "received": {
+            "A": 24,
+            "B": 19
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 298,
+        "p95Ms": 332.2,
+        "maxMs": 1630.9
+      },
+      "offersBackToSender": 86,
+      "sendAck": {
+        "n": 97,
+        "p95Ms": 963.3,
+        "maxMs": 3286.6
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "before",
+      "countersReadAfterAllSaves": false
+    },
+    {
+      "label": "ecc-before6",
+      "mode": "swarm",
+      "rawSha256": "8d0bfa77ff2535369461be3698be640a7b03fbda1d1348fb87057c584d30f310",
+      "lastHttpS": 15.951,
+      "lastExportStartS": 40.519,
+      "peerTailS": 24.568,
+      "lastCopyS": 43.189,
+      "http206": 14,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.649,
+          "exporting": 40.519,
+          "saved": 42.578,
+          "httpBlocks": 24,
+          "received": {
+            "B": 17,
+            "C": 16
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.311,
+          "exporting": 39.678,
+          "saved": 43.189,
+          "httpBlocks": 19,
+          "received": {
+            "A": 22,
+            "C": 16
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 3.761,
+          "exporting": 39.69,
+          "saved": 43.188,
+          "httpBlocks": 18,
+          "received": {
+            "A": 21,
+            "B": 18
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 352,
+        "p95Ms": 346.8,
+        "maxMs": 691.3
+      },
+      "offersBackToSender": 110,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 1031.1,
+        "maxMs": 2273.1
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "before",
+      "countersReadAfterAllSaves": true
+    },
+    {
+      "label": "ecc-before7",
+      "mode": "swarm",
+      "rawSha256": "5097a8af0009e37a1d1bf72a42c2553fb94547387f3c6c75ffcf016d8fbf7922",
+      "lastHttpS": 15.426,
+      "lastExportStartS": 58.922,
+      "peerTailS": 43.496,
+      "lastCopyS": 63.873,
+      "http206": 14,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.666,
+          "exporting": 53.549,
+          "saved": 55.575,
+          "httpBlocks": 24,
+          "received": {
+            "B": 16,
+            "C": 17
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.219,
+          "exporting": 58.922,
+          "saved": 62.24,
+          "httpBlocks": 18,
+          "received": {
+            "A": 22,
+            "C": 17
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 3.538,
+          "exporting": 54.461,
+          "saved": 63.873,
+          "httpBlocks": 19,
+          "received": {
+            "A": 24,
+            "B": 14
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 356,
+        "p95Ms": 493.8,
+        "maxMs": 1921.0
+      },
+      "offersBackToSender": 110,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 1473.1,
+        "maxMs": 4511.8
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "before",
+      "countersReadAfterAllSaves": true
+    },
+    {
+      "label": "ecc-before8",
+      "mode": "swarm",
+      "rawSha256": "0016d3b66daa0f9c156c4f9969091ea6c16a7fba155f6a052b89374652e54dc4",
+      "lastHttpS": 16.724,
+      "lastExportStartS": 16.941,
+      "peerTailS": 0.217,
+      "lastCopyS": 20.975,
+      "http206": 13,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.903,
+          "exporting": 16.771,
+          "saved": 19.593,
+          "httpBlocks": 26,
+          "received": {
+            "B": 20,
+            "C": 11
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.439,
+          "exporting": 16.929,
+          "saved": 20.975,
+          "httpBlocks": 17,
+          "received": {
+            "A": 23,
+            "C": 17
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 4.018,
+          "exporting": 16.941,
+          "saved": 20.935,
+          "httpBlocks": 18,
+          "received": {
+            "A": 16,
+            "B": 23
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 376,
+        "p95Ms": 52.2,
+        "maxMs": 2548.0
+      },
+      "offersBackToSender": 110,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 178.1,
+        "maxMs": 2776.7
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "before",
+      "countersReadAfterAllSaves": true
+    },
+    {
+      "label": "ecc-quarter",
+      "mode": "swarm",
+      "rawSha256": "7c116806b3a442bc91e1d3c072a28811381fc395a5bc346f4cae44770d95bf99",
+      "lastHttpS": 15.174,
+      "lastExportStartS": 37.816,
+      "peerTailS": 22.642,
+      "lastCopyS": 41.209,
+      "http206": 14,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.656,
+          "exporting": 36.784,
+          "saved": 38.906,
+          "httpBlocks": 20,
+          "received": {
+            "B": 21,
+            "C": 16
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.274,
+          "exporting": 34.729,
+          "saved": 38.405,
+          "httpBlocks": 23,
+          "received": {
+            "A": 18,
+            "C": 16
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 3.651,
+          "exporting": 37.816,
+          "saved": 41.209,
+          "httpBlocks": 18,
+          "received": {
+            "A": 20,
+            "B": 19
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 240,
+        "p95Ms": 206.9,
+        "maxMs": 361.6
+      },
+      "offersBackToSender": 0,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 379.1,
+        "maxMs": 443.2
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "trial256",
+      "countersReadAfterAllSaves": false
+    },
+    {
+      "label": "ecc-after2",
+      "mode": "swarm",
+      "rawSha256": "b5dff8289d5bbbe9570c8bae552339d0c49f69dc3244bbd50aa9cdc69cf9dacc",
+      "lastHttpS": 16.133,
+      "lastExportStartS": 49.565,
+      "peerTailS": 33.432,
+      "lastCopyS": 53.169,
+      "http206": 13,
+      "workBytes": 230686720,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.749,
+          "exporting": 43.991,
+          "saved": 46.645,
+          "httpBlocks": 25,
+          "received": {
+            "B": 16,
+            "C": 16
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 1.812,
+          "exporting": 47.852,
+          "saved": 53.169,
+          "httpBlocks": 18,
+          "received": {
+            "A": 23,
+            "C": 16
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 3.441,
+          "exporting": 49.565,
+          "saved": 53.004,
+          "httpBlocks": 18,
+          "received": {
+            "A": 21,
+            "B": 18
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 212,
+        "p95Ms": 355.9,
+        "maxMs": 535.9
+      },
+      "offersBackToSender": 0,
+      "sendAck": {
+        "n": 107,
+        "p95Ms": 564.2,
+        "maxMs": 777.5
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "trial256",
+      "countersReadAfterAllSaves": false
+    },
+    {
+      "label": "ecc-after3",
+      "mode": "swarm",
+      "rawSha256": "b7175b0f49a70d44af09e272b72344c333727fad620d3261bc2ae6275e6fa56f",
+      "lastHttpS": 14.787,
+      "lastExportStartS": 38.268,
+      "peerTailS": 23.481,
+      "lastCopyS": 41.259,
+      "http206": 14,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.757,
+          "exporting": 37.872,
+          "saved": 40.095,
+          "httpBlocks": 21,
+          "received": {
+            "B": 20,
+            "C": 16
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.292,
+          "exporting": 35.512,
+          "saved": 39.081,
+          "httpBlocks": 22,
+          "received": {
+            "A": 19,
+            "C": 16
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 3.653,
+          "exporting": 38.268,
+          "saved": 41.259,
+          "httpBlocks": 18,
+          "received": {
+            "A": 20,
+            "B": 19
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 237,
+        "p95Ms": 200.7,
+        "maxMs": 311.8
+      },
+      "offersBackToSender": 0,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 366.4,
+        "maxMs": 412.3
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "trial256",
+      "countersReadAfterAllSaves": false
+    },
+    {
+      "label": "ecc-after4",
+      "mode": "swarm",
+      "rawSha256": "5c3b28b75282cca83f16d0f8559695eef3448ed9fe293b18bc5a98b5e69fba25",
+      "lastHttpS": 16.565,
+      "lastExportStartS": 38.266,
+      "peerTailS": 21.701,
+      "lastCopyS": 46.835,
+      "http206": 13,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.646,
+          "exporting": 34.505,
+          "saved": 36.712,
+          "httpBlocks": 26,
+          "received": {
+            "B": 16,
+            "C": 15
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.285,
+          "exporting": 37.712,
+          "saved": 46.835,
+          "httpBlocks": 18,
+          "received": {
+            "A": 24,
+            "C": 15
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 3.634,
+          "exporting": 38.266,
+          "saved": 42.438,
+          "httpBlocks": 17,
+          "received": {
+            "A": 20,
+            "B": 20
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 239,
+        "p95Ms": 205.2,
+        "maxMs": 335.5
+      },
+      "offersBackToSender": 0,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 351.3,
+        "maxMs": 448.6
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "trial256",
+      "countersReadAfterAllSaves": true
+    },
+    {
+      "label": "ecc-after5",
+      "mode": "swarm",
+      "rawSha256": "6a274d2cf666d616ce3887e0cb5e91f3f9dcd841f7e5e49779c3cfd4d6f4c750",
+      "lastHttpS": 16.521,
+      "lastExportStartS": 57.1,
+      "peerTailS": 40.579,
+      "lastCopyS": 60.828,
+      "http206": 13,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -1.371,
+          "exporting": 47.084,
+          "saved": 49.684,
+          "httpBlocks": 26,
+          "received": {
+            "B": 16,
+            "C": 15
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.262,
+          "exporting": 56.555,
+          "saved": 60.828,
+          "httpBlocks": 18,
+          "received": {
+            "A": 24,
+            "C": 15
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 3.825,
+          "exporting": 57.1,
+          "saved": 60.629,
+          "httpBlocks": 17,
+          "received": {
+            "A": 23,
+            "B": 17
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 262,
+        "p95Ms": 273.9,
+        "maxMs": 460.3
+      },
+      "offersBackToSender": 0,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 502.7,
+        "maxMs": 522.8
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "trial256",
+      "countersReadAfterAllSaves": true
+    },
+    {
+      "label": "ecc-after5",
+      "mode": "solo",
+      "rawSha256": "6a274d2cf666d616ce3887e0cb5e91f3f9dcd841f7e5e49779c3cfd4d6f4c750",
+      "lastHttpS": 36.394,
+      "lastExportStartS": 36.413,
+      "peerTailS": 0.019,
+      "lastCopyS": 38.324,
+      "http206": 10,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.62,
+          "exporting": 36.413,
+          "saved": 38.324,
+          "httpBlocks": 57,
+          "received": {
+            "B": 0,
+            "C": 0
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": null,
+      "offersBackToSender": 0,
+      "sendAck": null,
+      "browser": {
+        "A": "Edg/159.0.4402.55"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886
+      },
+      "client": "trial256",
+      "countersReadAfterAllSaves": true
+    },
+    {
+      "label": "ecc-after6",
+      "mode": "swarm",
+      "rawSha256": "9e36de35fac6151c7120902bc2146257731873e13e11882738f05173205653b6",
+      "lastHttpS": 14.941,
+      "lastExportStartS": 56.375,
+      "peerTailS": 41.434,
+      "lastCopyS": 64.867,
+      "http206": 13,
+      "workBytes": 230686720,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.74,
+          "exporting": 56.375,
+          "saved": 58.78,
+          "httpBlocks": 18,
+          "received": {
+            "B": 22,
+            "C": 17
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 1.671,
+          "exporting": 41.783,
+          "saved": 45.297,
+          "httpBlocks": 25,
+          "received": {
+            "A": 15,
+            "C": 17
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 3.038,
+          "exporting": 55.782,
+          "saved": 64.867,
+          "httpBlocks": 18,
+          "received": {
+            "A": 16,
+            "B": 23
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 297,
+        "p95Ms": 323.1,
+        "maxMs": 1071.0
+      },
+      "offersBackToSender": 0,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 650.4,
+        "maxMs": 1986.3
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "trial256",
+      "countersReadAfterAllSaves": true
+    },
+    {
+      "label": "ecc-after7",
+      "mode": "swarm",
+      "rawSha256": "3e942f0f4ed6e1683c587fd948c5294b82a6fcb8a96e67cdbc744d0f47480ca6",
+      "lastHttpS": 15.183,
+      "lastExportStartS": 55.466,
+      "peerTailS": 40.283,
+      "lastCopyS": 59.482,
+      "http206": 14,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.777,
+          "exporting": 55.466,
+          "saved": 58.221,
+          "httpBlocks": 20,
+          "received": {
+            "B": 21,
+            "C": 16
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.322,
+          "exporting": 52.15,
+          "saved": 55.466,
+          "httpBlocks": 23,
+          "received": {
+            "A": 18,
+            "C": 16
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 3.829,
+          "exporting": 55.466,
+          "saved": 59.482,
+          "httpBlocks": 18,
+          "received": {
+            "A": 18,
+            "B": 21
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 243,
+        "p95Ms": 301.8,
+        "maxMs": 546.7
+      },
+      "offersBackToSender": 0,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 558.0,
+        "maxMs": 657.4
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "trial256",
+      "countersReadAfterAllSaves": true
+    },
+    {
+      "label": "ooo-before1",
+      "mode": "swarm",
+      "rawSha256": "ce0b8a5c446b8ac12c627ed8e2fed9051edea58f8c15757aef2d0d91cca1b622",
+      "lastHttpS": 16.098,
+      "lastExportStartS": 16.276,
+      "peerTailS": 0.178,
+      "lastCopyS": 18.952,
+      "http206": 13,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.742,
+          "exporting": 16.138,
+          "saved": 18.856,
+          "httpBlocks": 25,
+          "received": {
+            "B": 14,
+            "C": 18
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.324,
+          "exporting": 16.276,
+          "saved": 18.952,
+          "httpBlocks": 18,
+          "received": {
+            "A": 22,
+            "C": 17
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 3.921,
+          "exporting": 16.27,
+          "saved": 18.309,
+          "httpBlocks": 18,
+          "received": {
+            "A": 28,
+            "B": 11
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 383,
+        "p95Ms": 54.2,
+        "maxMs": 2548.6
+      },
+      "offersBackToSender": 110,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 138.7,
+        "maxMs": 2773.7
+      },
+      "browser": {
+        "A": "Chrome/158.0.8127.37",
+        "B": "Chrome/158.0.8127.37",
+        "C": "Chrome/158.0.8127.37"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "before",
+      "countersReadAfterAllSaves": false
+    },
+    {
+      "label": "ooo-after1",
+      "mode": "swarm",
+      "rawSha256": "dbaafb78130cd125164720effea7536568812bc9a76e3d1a3aaeb6d156441cc7",
+      "lastHttpS": 15.477,
+      "lastExportStartS": 15.66,
+      "peerTailS": 0.183,
+      "lastCopyS": 18.547,
+      "http206": 14,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.675,
+          "exporting": 15.65,
+          "saved": 18.547,
+          "httpBlocks": 20,
+          "received": {
+            "B": 14,
+            "C": 23
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.413,
+          "exporting": 15.66,
+          "saved": 18.507,
+          "httpBlocks": 23,
+          "received": {
+            "A": 14,
+            "C": 20
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 4.073,
+          "exporting": 15.49,
+          "saved": 18.33,
+          "httpBlocks": 18,
+          "received": {
+            "A": 19,
+            "B": 20
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 281,
+        "p95Ms": 33.1,
+        "maxMs": 1679.8
+      },
+      "offersBackToSender": 0,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 357.8,
+        "maxMs": 2248.4
+      },
+      "browser": {
+        "A": "Chrome/158.0.8127.37",
+        "B": "Chrome/158.0.8127.37",
+        "C": "Chrome/158.0.8127.37"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "trial256",
+      "countersReadAfterAllSaves": false
+    },
+    {
+      "label": "ooo-before2",
+      "mode": "swarm",
+      "rawSha256": "762d83eb28936fbb87457a813290af3e0ebe3657c9e078ff2acf54cd00bb6215",
+      "lastHttpS": 15.228,
+      "lastExportStartS": 15.371,
+      "peerTailS": 0.143,
+      "lastCopyS": 17.577,
+      "http206": 14,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.632,
+          "exporting": 15.371,
+          "saved": 17.577,
+          "httpBlocks": 20,
+          "received": {
+            "B": 21,
+            "C": 16
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.369,
+          "exporting": 15.24,
+          "saved": 17.469,
+          "httpBlocks": 23,
+          "received": {
+            "A": 18,
+            "C": 16
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 3.758,
+          "exporting": 15.363,
+          "saved": 17.559,
+          "httpBlocks": 18,
+          "received": {
+            "A": 18,
+            "B": 21
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 395,
+        "p95Ms": 39.4,
+        "maxMs": 2311.5
+      },
+      "offersBackToSender": 110,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 112.6,
+        "maxMs": 2316.2
+      },
+      "browser": {
+        "A": "Chrome/158.0.8127.37",
+        "B": "Chrome/158.0.8127.37",
+        "C": "Chrome/158.0.8127.37"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "before",
+      "countersReadAfterAllSaves": true
+    },
+    {
+      "label": "ooo-after2",
+      "mode": "swarm",
+      "rawSha256": "3234bb21add9b5ee37de5aecb4843e11171c74d5831d9596fc5d6ceab25badfd",
+      "lastHttpS": 15.3,
+      "lastExportStartS": 15.436,
+      "peerTailS": 0.136,
+      "lastCopyS": 17.64,
+      "http206": 14,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.632,
+          "exporting": 15.428,
+          "saved": 17.634,
+          "httpBlocks": 20,
+          "received": {
+            "B": 29,
+            "C": 8
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.353,
+          "exporting": 15.436,
+          "saved": 17.64,
+          "httpBlocks": 23,
+          "received": {
+            "A": 18,
+            "C": 16
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 3.745,
+          "exporting": 15.312,
+          "saved": 17.535,
+          "httpBlocks": 18,
+          "received": {
+            "A": 10,
+            "B": 29
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 261,
+        "p95Ms": 20.7,
+        "maxMs": 2058.4
+      },
+      "offersBackToSender": 0,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 62.0,
+        "maxMs": 2479.2
+      },
+      "browser": {
+        "A": "Chrome/158.0.8127.37",
+        "B": "Chrome/158.0.8127.37",
+        "C": "Chrome/158.0.8127.37"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "trial256",
+      "countersReadAfterAllSaves": true
+    },
+    {
+      "label": "ecc-disconnect",
+      "mode": "disconnect",
+      "rawSha256": "7f499de90728f2b1aa30870bff178f4eb6dce60a73d5ddd6b0950108908105e3",
+      "lastHttpS": 21.197,
+      "lastExportStartS": 39.587,
+      "peerTailS": 18.39,
+      "lastCopyS": 47.615,
+      "http206": 14,
+      "workBytes": 243531896,
+      "repeatedWorkBytes": 17039360,
+      "participants": {
+        "A": {
+          "joined": -1.536,
+          "exporting": 35.782,
+          "saved": 38.413,
+          "httpBlocks": 33,
+          "received": {
+            "B": 0,
+            "C": 24
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 4.498,
+          "exporting": 39.587,
+          "saved": 47.615,
+          "httpBlocks": 26,
+          "received": {
+            "A": 31,
+            "B": 0
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 65,
+        "p95Ms": 2.1,
+        "maxMs": 108.2
+      },
+      "offersBackToSender": 0,
+      "sendAck": {
+        "n": 56,
+        "p95Ms": 411.3,
+        "maxMs": 444.2
+      },
+      "disconnectedBSeconds": 7.125,
+      "recovery": [
+        {
+          "browser": "C",
+          "start": 37748736,
+          "end": 71303167,
+          "missing": 54525952
+        }
+      ],
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "final",
+      "countersReadAfterAllSaves": true
+    },
+    {
+      "label": "ecc-echo1",
+      "mode": "swarm",
+      "rawSha256": "371c5c75ded0fb54ecbeea5cdefc3e5e6a23cb497f0b866deb6ab7c2c8eafe49",
+      "lastHttpS": 15.938,
+      "lastExportStartS": 55.991,
+      "peerTailS": 40.053,
+      "lastCopyS": 59.164,
+      "http206": 13,
+      "workBytes": 230686720,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.777,
+          "exporting": 50.342,
+          "saved": 52.989,
+          "httpBlocks": 25,
+          "received": {
+            "B": 8,
+            "C": 24
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 1.643,
+          "exporting": 55.325,
+          "saved": 58.598,
+          "httpBlocks": 18,
+          "received": {
+            "A": 17,
+            "C": 22
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 3.109,
+          "exporting": 55.991,
+          "saved": 59.164,
+          "httpBlocks": 18,
+          "received": {
+            "A": 23,
+            "B": 16
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 234,
+        "p95Ms": 609.7,
+        "maxMs": 2320.2
+      },
+      "offersBackToSender": 0,
+      "sendAck": {
+        "n": 105,
+        "p95Ms": 2205.7,
+        "maxMs": 5056.7
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "final",
+      "countersReadAfterAllSaves": false
+    },
+    {
+      "label": "ecc-final",
+      "mode": "swarm",
+      "rawSha256": "d9afe1801f65f6358cef22d034af373b479741bf59f2f5efdc0f04cdd54e559e",
+      "lastHttpS": 17.14,
+      "lastExportStartS": 61.755,
+      "peerTailS": 44.615,
+      "lastCopyS": 65.407,
+      "http206": 13,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.893,
+          "exporting": 55.105,
+          "saved": 58.23,
+          "httpBlocks": 25,
+          "received": {
+            "B": 17,
+            "C": 15
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.406,
+          "exporting": 61.281,
+          "saved": 64.698,
+          "httpBlocks": 18,
+          "received": {
+            "A": 23,
+            "C": 16
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 4.235,
+          "exporting": 61.755,
+          "saved": 65.407,
+          "httpBlocks": 18,
+          "received": {
+            "A": 21,
+            "B": 18
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 253,
+        "p95Ms": 641.4,
+        "maxMs": 1102.3
+      },
+      "offersBackToSender": 0,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 1400.0,
+        "maxMs": 1536.1
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "final",
+      "countersReadAfterAllSaves": true
+    },
+    {
+      "label": "ecc-final",
+      "mode": "solo",
+      "rawSha256": "d9afe1801f65f6358cef22d034af373b479741bf59f2f5efdc0f04cdd54e559e",
+      "lastHttpS": 36.384,
+      "lastExportStartS": 36.416,
+      "peerTailS": 0.032,
+      "lastCopyS": 39.293,
+      "http206": 10,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -1.525,
+          "exporting": 36.416,
+          "saved": 39.293,
+          "httpBlocks": 57,
+          "received": {
+            "B": 0,
+            "C": 0
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": null,
+      "offersBackToSender": 0,
+      "sendAck": null,
+      "browser": {
+        "A": "Edg/159.0.4402.55"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886
+      },
+      "client": "final",
+      "countersReadAfterAllSaves": true
+    },
+    {
+      "label": "ecc-echo2",
+      "mode": "swarm",
+      "rawSha256": "d0ec4d34b0177554643c6401f000ee9602e52dfdb2c9215726907c5e0f900822",
+      "lastHttpS": 16.626,
+      "lastExportStartS": 16.822,
+      "peerTailS": 0.196,
+      "lastCopyS": 21.234,
+      "http206": 14,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.85,
+          "exporting": 16.822,
+          "saved": 19.389,
+          "httpBlocks": 25,
+          "received": {
+            "B": 15,
+            "C": 17
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.44,
+          "exporting": 16.781,
+          "saved": 21.13,
+          "httpBlocks": 18,
+          "received": {
+            "A": 28,
+            "C": 11
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 4.242,
+          "exporting": 16.662,
+          "saved": 21.234,
+          "httpBlocks": 18,
+          "received": {
+            "A": 23,
+            "B": 16
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 273,
+        "p95Ms": 63.3,
+        "maxMs": 1828.0
+      },
+      "offersBackToSender": 0,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 226.3,
+        "maxMs": 2277.1
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "final",
+      "countersReadAfterAllSaves": true
+    },
+    {
+      "label": "ecc-echo3",
+      "mode": "swarm",
+      "rawSha256": "5a8c369dc5d7ca37642d011f79103415aa68d5e84efdd035791cbd6a917d95c8",
+      "lastHttpS": 17.79,
+      "lastExportStartS": 17.969,
+      "peerTailS": 0.179,
+      "lastCopyS": 22.201,
+      "http206": 14,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.841,
+          "exporting": 17.804,
+          "saved": 20.542,
+          "httpBlocks": 26,
+          "received": {
+            "B": 16,
+            "C": 15
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.568,
+          "exporting": 17.939,
+          "saved": 22.201,
+          "httpBlocks": 17,
+          "received": {
+            "A": 22,
+            "C": 18
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 4.433,
+          "exporting": 17.969,
+          "saved": 22.032,
+          "httpBlocks": 18,
+          "received": {
+            "A": 24,
+            "B": 15
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 263,
+        "p95Ms": 61.3,
+        "maxMs": 2286.0
+      },
+      "offersBackToSender": 0,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 150.0,
+        "maxMs": 3100.6
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "final",
+      "countersReadAfterAllSaves": true
+    },
+    {
+      "label": "ecc-before9",
+      "mode": "swarm",
+      "rawSha256": "13a1caecabdb943ccebdbb51e390ea5d7486d4c9296f8100b69e553abcf6337c",
+      "lastHttpS": 15.877,
+      "lastExportStartS": 16.06,
+      "peerTailS": 0.183,
+      "lastCopyS": 19.884,
+      "http206": 14,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.86,
+          "exporting": 15.989,
+          "saved": 18.501,
+          "httpBlocks": 24,
+          "received": {
+            "B": 14,
+            "C": 19
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.409,
+          "exporting": 16.06,
+          "saved": 19.884,
+          "httpBlocks": 19,
+          "received": {
+            "A": 18,
+            "C": 20
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 4.223,
+          "exporting": 15.891,
+          "saved": 19.386,
+          "httpBlocks": 18,
+          "received": {
+            "A": 22,
+            "B": 17
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 367,
+        "p95Ms": 54.2,
+        "maxMs": 2081.4
+      },
+      "offersBackToSender": 110,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 176.0,
+        "maxMs": 1293.5
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "before",
+      "countersReadAfterAllSaves": true
+    },
+    {
+      "label": "ooo-echo1",
+      "mode": "swarm",
+      "rawSha256": "c785e7b052852386accbda60253c2f9ff523cdd930d71f315b3955304fb2dc17",
+      "lastHttpS": 16.522,
+      "lastExportStartS": 16.726,
+      "peerTailS": 0.204,
+      "lastCopyS": 19.595,
+      "http206": 14,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -1.624,
+          "exporting": 16.726,
+          "saved": 19.595,
+          "httpBlocks": 20,
+          "received": {
+            "B": 20,
+            "C": 17
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.781,
+          "exporting": 16.713,
+          "saved": 19.593,
+          "httpBlocks": 23,
+          "received": {
+            "A": 17,
+            "C": 17
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 4.823,
+          "exporting": 16.538,
+          "saved": 19.448,
+          "httpBlocks": 18,
+          "received": {
+            "A": 18,
+            "B": 21
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 244,
+        "p95Ms": 51.7,
+        "maxMs": 2481.6
+      },
+      "offersBackToSender": 0,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 208.3,
+        "maxMs": 3084.5
+      },
+      "browser": {
+        "A": "Chrome/158.0.8127.37",
+        "B": "Chrome/158.0.8127.37",
+        "C": "Chrome/158.0.8127.37"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "final",
+      "countersReadAfterAllSaves": true
+    },
+    {
+      "label": "ecc-fast-check",
+      "mode": "swarm",
+      "rawSha256": "835380ab9cdb708fd370c815b099a63e326c712330a522e69e0f0554ad877d68",
+      "lastHttpS": 15.948,
+      "lastExportStartS": 16.133,
+      "peerTailS": 0.185,
+      "lastCopyS": 20.274,
+      "http206": 13,
+      "workBytes": 226492536,
+      "repeatedWorkBytes": 0,
+      "participants": {
+        "A": {
+          "joined": -0.847,
+          "exporting": 15.976,
+          "saved": 18.865,
+          "httpBlocks": 25,
+          "received": {
+            "B": 15,
+            "C": 17
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "B": {
+          "joined": 2.336,
+          "exporting": 16.133,
+          "saved": 19.84,
+          "httpBlocks": 18,
+          "received": {
+            "A": 21,
+            "C": 18
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        },
+        "C": {
+          "joined": 4.017,
+          "exporting": 16.126,
+          "saved": 20.274,
+          "httpBlocks": 18,
+          "received": {
+            "A": 25,
+            "B": 14
+          },
+          "fileSha256": "e2ef5a5c68f9c2213ed9dcfed4f5aad787c7fd373f5e699560cc456cfc8fa058"
+        }
+      },
+      "sendOffer": {
+        "n": 267,
+        "p95Ms": 26.5,
+        "maxMs": 3016.5
+      },
+      "offersBackToSender": 0,
+      "sendAck": {
+        "n": 110,
+        "p95Ms": 99.1,
+        "maxMs": 2459.7
+      },
+      "browser": {
+        "A": "Edg/159.0.4402.55",
+        "B": "Chrome/158.0.8127.108",
+        "C": "Chrome/158.0.8127.108"
+      },
+      "httpBytesPerSecond": {
+        "A": 6710886,
+        "B": 8388608,
+        "C": 7549747
+      },
+      "client": "trial256",
+      "countersReadAfterAllSaves": true
+    }
+  ]
+}

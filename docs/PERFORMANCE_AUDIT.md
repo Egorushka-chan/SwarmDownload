@@ -9,7 +9,8 @@ the audit work in a new session.
 closes the §18.3 pre-build checks. Stock Windows CfT produced DATA and SACK dumps
 with file logging and `--v=1`. The patch adds the socket clock, association identity,
 timers and congestion state. Chromium has not been built. [§18](#18-follow-up-audit-of-the-measurement-tools-2026-12-12)
-still applies to the 16 MiB stall, phase timing, split-host and product checks.
+still applies to the 16 MiB stall, phase timing and product checks. [§20](#20-six-flow-comparison-across-two-physical-pcs-2026-12-12)
+records the first split-host run. The same-build comparison remains open.
 
 Scope: HTTP range scheduler, WebRTC block exchange, OPFS block storage, integrity verification,
 and the local 2 GiB benchmark (original result 1.587×; target 2.3×; theoretical max 3×).
@@ -1913,7 +1914,7 @@ timeout used a 16 MiB high-water mark. The production mark is 1 MiB.
    goodput per direction. Record how often each wire pattern occurs. Use
    `transport.selectedCandidatePairId` to identify the route instead of picking
    the first candidate pair. The portable harness was verified on the original
-   host. The audit contains no split-host evidence for this anomaly.
+   host. The exploratory split-host evidence is now in §20.
    [Portable bench](../experiments/webrtc/portable/README.md) ·
    [Open separate-PC acceptance](ACCEPTANCE.md)
 3. **Use the diagnostic build if direct attribution is still needed.** Validate
@@ -2077,3 +2078,42 @@ bound the byte count and avoid that conversion. The stand itself is unchanged.
 Chromium build, confirm that both profile logs contain packet counters,
 matching socket IDs, TCB and sample records. Recheck the throughput and gap
 pattern before interpreting any instrumented browser trace (§18.4).
+
+## 20. Six-flow comparison across two physical PCs (2026-12-12)
+
+**[MEASURED]** The slow WebRTC mode also reproduced across two physical PCs
+on one private LAN. This series tests the isolated DataChannel workload.
+It does not measure SwarmDownload file completion time.
+
+The first PC ran Edge 159.0.4402.55 (A) and Chrome 158.0.8127.108 (B)
+throughout. Its local Chrome 158.0.8127.108 (C) supplied the third participant
+in the one-PC controls. The second PC supplied the third participant (R) in
+the split runs and reported Edge 159 in its user agent. The exact remote
+build was unavailable over LAN HTTP. The user authorized the browser
+already installed on PC 2, so the exploratory run allowed a different
+browser. Placement and browser build were varied together.
+
+Runs 1, 4 and 5 used one PC. Runs 2, 3 and 6 used two PCs. Each fresh
+mesh used three reliable ordered DataChannels, six concurrent directed
+flows, 8 MiB per flow, frames up to 64 KiB, and 1 MiB / 512 KiB high- and
+low-water marks. All 36 deliveries passed receiver-side byte comparison
+(288 MiB total). The harness checked nominated UDP pairs and reciprocal
+ports before and after transfer against the LAN candidates exchanged
+during signaling. All 12 cross-host directions passed. The two A/B
+directions in each run stayed on the first PC.
+
+| Condition | Directions involving the third participant | Receiver goodput min / median / max (MiB/s) | Longest inter-frame gap | Gaps ≥400 ms | Time for all six flows (s) |
+| --- | ---: | ---: | ---: | ---: | --- |
+| One PC, A/B ↔ C | 12 | 1.101 / 1.625 / 2.458 | 4.148 s | 22 | 6.659, 7.335, 8.140 |
+| Two PCs, A/B ↔ R | 12 | 0.722 / 1.061 / 1.574 | 5.470 s | 37 | 11.211, 10.537, 8.646 |
+
+Slow delivery with multi-second pauses is possible over direct LAN
+between two physical PCs. A multi-browser setup on a single PC is
+therefore unnecessary for this reproduction. The speed difference
+between these conditions cannot be attributed to placement alone.
+The same-build split-host comparison and Chromium timer attribution
+remain open. Receiver frame gaps do not identify a specific SCTP timer.
+
+[Per-flow evidence](../experiments/webrtc/evidence/lan-two-pc-2026-12-12.json).
+The raw run was saved under
+`experiments/webrtc/.local/lan-lm1xhdh5/results.json` in the main checkout.

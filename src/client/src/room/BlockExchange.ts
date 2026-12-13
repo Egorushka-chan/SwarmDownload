@@ -36,12 +36,15 @@ export async function exchangeBlocks({ peer, member, blocks }: RoomPeer, exchang
     await peer.waitForChannel(signal);
     const channel = await blocks.wait(signal);
     const wanted = new Set<number>();
+    const offered = new Set<number>();
     await channel.ready({
       range: (index, sha256) => {
         const bounds = range(index);
         const expected = recovery.expected(index, member.id, sha256);
         if (known.has(index) || expected === null) return "skip";
         if (receiving.has(index)) return "busy";
+        // The sender already has this block. A later explicit want still takes priority.
+        offered.add(index);
         receiving.add(index);
         pending = index;
         return { ...bounds, sha256: expected };
@@ -79,7 +82,6 @@ export async function exchangeBlocks({ peer, member, blocks }: RoomPeer, exchang
     }, signal);
     detach = recovery.attach(member.id, index => channel.requestCopy(index, signal));
 
-    const offered = new Set<number>();
     while (true) {
       signal.throwIfAborted();
       let deferred = false;

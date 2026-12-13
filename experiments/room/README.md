@@ -94,3 +94,4 @@ $fastBrowsers = @(
 python experiments/room/run_ranges_windows.py @fastBrowsers --settings "$stageDir/settings.json" `
   --mib 2048 --limits 6.4 8 7.2 --measure-resources --evidence "$stageDir/2gib-fast.json"
 ```
+Для [сравнения версий клиента](../../docs/WEBRTC_PERFORMANCE.md) параметр `--webroot` выбирает каталог готовой сборки с `index.html`. По умолчанию используется `src/client/dist`. Параметр `--e1` добавляет к результатам каждого участника замеры `window.__e1` и к прогону `peerTailSeconds`. Счётчики читаются после сохранения всех копий, поскольку первый закончивший браузер продолжает раздачу. Для `wrong-reference` экспорта готовой копии нет.

@@ -173,3 +173,5 @@ Notes:
 - This benchmark intentionally contains **no application code**: it measures the browser
   network stack and process scheduling only. Findings here justify (but do not replace) the
   2 GiB acceptance runs through the real entry points required by AGENTS.md.
+
+See [one-PC and two-PC LAN comparison](LAN.md) for the six-flow experiment.

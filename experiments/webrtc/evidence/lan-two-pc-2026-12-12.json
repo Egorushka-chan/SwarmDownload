@@ -1,0 +1,607 @@
+{
+  "date": "2026-12-12",
+  "source": "experiments/webrtc/.local/lan-lm1xhdh5/results.json",
+  "sourceSha256": "41af2da61bad1138244db652c94cf150f1a1cef8feba5d0508ece537b7f1e95b",
+  "browsers": {
+    "A": "Edg/159.0.4402.55",
+    "B": "Chrome/158.0.8127.108",
+    "C": "Chrome/158.0.8127.108",
+    "R": "Edge 159 (UA, exact build unavailable)"
+  },
+  "remoteBrowserMatchesControl": false,
+  "bytesPerFlow": 8388608,
+  "frameBytes": 65536,
+  "highWaterBytes": 1048576,
+  "allSplitRoutesVerified": true,
+  "contentVerified": true,
+  "runs": [
+    {
+      "phase": 1,
+      "split": false,
+      "thirdSlot": "C",
+      "elapsedSeconds": 6.659,
+      "flows": [
+        {
+          "sender": "B",
+          "receiver": "A",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 4798.800000000047,
+          "goodputMiBs": 1.667,
+          "maxGapMs": 552.5,
+          "gapsAtLeast400Ms": 1,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "C",
+          "receiver": "A",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 3254.899999999907,
+          "goodputMiBs": 2.458,
+          "maxGapMs": 642.3,
+          "gapsAtLeast400Ms": 1,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "A",
+          "receiver": "B",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 4704.699999999953,
+          "goodputMiBs": 1.7,
+          "maxGapMs": 679.7,
+          "gapsAtLeast400Ms": 1,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "C",
+          "receiver": "B",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 3432.600000000093,
+          "goodputMiBs": 2.331,
+          "maxGapMs": 1028.4,
+          "gapsAtLeast400Ms": 1,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "A",
+          "receiver": "C",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 5449.300000000047,
+          "goodputMiBs": 1.468,
+          "maxGapMs": 2179.8,
+          "gapsAtLeast400Ms": 1,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "B",
+          "receiver": "C",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 6572.299999999814,
+          "goodputMiBs": 1.217,
+          "maxGapMs": 3858.2,
+          "gapsAtLeast400Ms": 2,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "split": true,
+      "thirdSlot": "R",
+      "elapsedSeconds": 11.211,
+      "flows": [
+        {
+          "sender": "B",
+          "receiver": "A",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 4811.699999999953,
+          "goodputMiBs": 1.663,
+          "maxGapMs": 1510.2,
+          "gapsAtLeast400Ms": 2,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "R",
+          "receiver": "A",
+          "crossHost": true,
+          "deliveredBytes": 8388608,
+          "receiveMs": 7206.800000000047,
+          "goodputMiBs": 1.11,
+          "maxGapMs": 2313.6,
+          "gapsAtLeast400Ms": 2,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "A",
+          "receiver": "B",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 2913.899999999907,
+          "goodputMiBs": 2.745,
+          "maxGapMs": 562.3,
+          "gapsAtLeast400Ms": 1,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "R",
+          "receiver": "B",
+          "crossHost": true,
+          "deliveredBytes": 8388608,
+          "receiveMs": 11078.799999999814,
+          "goodputMiBs": 0.722,
+          "maxGapMs": 5469.8,
+          "gapsAtLeast400Ms": 3,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "A",
+          "receiver": "R",
+          "crossHost": true,
+          "deliveredBytes": 8388608,
+          "receiveMs": 7158.80000000447,
+          "goodputMiBs": 1.118,
+          "maxGapMs": 1267.4,
+          "gapsAtLeast400Ms": 3,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "B",
+          "receiver": "R",
+          "crossHost": true,
+          "deliveredBytes": 8388608,
+          "receiveMs": 5082.4000000059605,
+          "goodputMiBs": 1.574,
+          "maxGapMs": 525.2,
+          "gapsAtLeast400Ms": 1,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "split": true,
+      "thirdSlot": "R",
+      "elapsedSeconds": 10.537,
+      "flows": [
+        {
+          "sender": "B",
+          "receiver": "A",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 3996.5,
+          "goodputMiBs": 2.002,
+          "maxGapMs": 1327.1,
+          "gapsAtLeast400Ms": 1,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "R",
+          "receiver": "A",
+          "crossHost": true,
+          "deliveredBytes": 8388608,
+          "receiveMs": 7273,
+          "goodputMiBs": 1.1,
+          "maxGapMs": 1033.6,
+          "gapsAtLeast400Ms": 5,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "A",
+          "receiver": "B",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 6722.799999999814,
+          "goodputMiBs": 1.19,
+          "maxGapMs": 3388.2,
+          "gapsAtLeast400Ms": 3,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "R",
+          "receiver": "B",
+          "crossHost": true,
+          "deliveredBytes": 8388608,
+          "receiveMs": 9980.09999999986,
+          "goodputMiBs": 0.802,
+          "maxGapMs": 2474.7,
+          "gapsAtLeast400Ms": 4,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "A",
+          "receiver": "R",
+          "crossHost": true,
+          "deliveredBytes": 8388608,
+          "receiveMs": 6122.79999999702,
+          "goodputMiBs": 1.307,
+          "maxGapMs": 1376.4,
+          "gapsAtLeast400Ms": 4,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "B",
+          "receiver": "R",
+          "crossHost": true,
+          "deliveredBytes": 8388608,
+          "receiveMs": 6041.80000000447,
+          "goodputMiBs": 1.324,
+          "maxGapMs": 1333.9,
+          "gapsAtLeast400Ms": 4,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "split": false,
+      "thirdSlot": "C",
+      "elapsedSeconds": 7.335,
+      "flows": [
+        {
+          "sender": "B",
+          "receiver": "A",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 5494.399999999907,
+          "goodputMiBs": 1.456,
+          "maxGapMs": 603,
+          "gapsAtLeast400Ms": 2,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "C",
+          "receiver": "A",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 5878,
+          "goodputMiBs": 1.361,
+          "maxGapMs": 1372.3,
+          "gapsAtLeast400Ms": 3,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "A",
+          "receiver": "B",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 4909.800000000047,
+          "goodputMiBs": 1.629,
+          "maxGapMs": 1463,
+          "gapsAtLeast400Ms": 1,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "C",
+          "receiver": "B",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 4599.399999999907,
+          "goodputMiBs": 1.739,
+          "maxGapMs": 708.9,
+          "gapsAtLeast400Ms": 2,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "A",
+          "receiver": "C",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 7269.399999999907,
+          "goodputMiBs": 1.101,
+          "maxGapMs": 2103.8,
+          "gapsAtLeast400Ms": 5,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "B",
+          "receiver": "C",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 5293.5,
+          "goodputMiBs": 1.511,
+          "maxGapMs": 685.9,
+          "gapsAtLeast400Ms": 3,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        }
+      ]
+    },
+    {
+      "phase": 5,
+      "split": false,
+      "thirdSlot": "C",
+      "elapsedSeconds": 8.14,
+      "flows": [
+        {
+          "sender": "B",
+          "receiver": "A",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 4929.09999999986,
+          "goodputMiBs": 1.623,
+          "maxGapMs": 1522.9,
+          "gapsAtLeast400Ms": 2,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "C",
+          "receiver": "A",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 6635.399999999907,
+          "goodputMiBs": 1.206,
+          "maxGapMs": 4148.2,
+          "gapsAtLeast400Ms": 2,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "A",
+          "receiver": "B",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 8057.300000000047,
+          "goodputMiBs": 0.993,
+          "maxGapMs": 2544.4,
+          "gapsAtLeast400Ms": 3,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "C",
+          "receiver": "B",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 4214.899999999907,
+          "goodputMiBs": 1.898,
+          "maxGapMs": 625.8,
+          "gapsAtLeast400Ms": 1,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "A",
+          "receiver": "C",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 4146.600000000093,
+          "goodputMiBs": 1.929,
+          "maxGapMs": 313.9,
+          "gapsAtLeast400Ms": 0,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "B",
+          "receiver": "C",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 4257,
+          "goodputMiBs": 1.879,
+          "maxGapMs": 1147.8,
+          "gapsAtLeast400Ms": 1,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        }
+      ]
+    },
+    {
+      "phase": 6,
+      "split": true,
+      "thirdSlot": "R",
+      "elapsedSeconds": 8.646,
+      "flows": [
+        {
+          "sender": "B",
+          "receiver": "A",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 3656.100000000093,
+          "goodputMiBs": 2.188,
+          "maxGapMs": 1050.1,
+          "gapsAtLeast400Ms": 2,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "R",
+          "receiver": "A",
+          "crossHost": true,
+          "deliveredBytes": 8388608,
+          "receiveMs": 8024,
+          "goodputMiBs": 0.997,
+          "maxGapMs": 1243.8,
+          "gapsAtLeast400Ms": 2,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "A",
+          "receiver": "B",
+          "crossHost": false,
+          "deliveredBytes": 8388608,
+          "receiveMs": 5795,
+          "goodputMiBs": 1.381,
+          "maxGapMs": 1867.6,
+          "gapsAtLeast400Ms": 2,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "R",
+          "receiver": "B",
+          "crossHost": true,
+          "deliveredBytes": 8388608,
+          "receiveMs": 8505.800000000047,
+          "goodputMiBs": 0.941,
+          "maxGapMs": 802.4,
+          "gapsAtLeast400Ms": 3,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "A",
+          "receiver": "R",
+          "crossHost": true,
+          "deliveredBytes": 8388608,
+          "receiveMs": 7835.69999999553,
+          "goodputMiBs": 1.021,
+          "maxGapMs": 1020.4,
+          "gapsAtLeast400Ms": 3,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        },
+        {
+          "sender": "B",
+          "receiver": "R",
+          "crossHost": true,
+          "deliveredBytes": 8388608,
+          "receiveMs": 8535.19999999553,
+          "goodputMiBs": 0.937,
+          "maxGapMs": 710.7,
+          "gapsAtLeast400Ms": 3,
+          "lanEndpointsVerified": true,
+          "selectedCandidateTypes": {
+            "local": "host",
+            "remote": "host"
+          }
+        }
+      ]
+    }
+  ]
+}
