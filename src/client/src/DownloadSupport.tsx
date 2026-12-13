@@ -3,7 +3,7 @@ import { version } from "../package.json";
 import type { StorageEstimate } from "./blocks/storageEstimate";
 import type { DiagnosticIds, DownloadErrorCode, DownloadStage } from "./room/RoomConnection";
 
-function formatBytes(bytes: number) {
+export function formatBytes(bytes: number) {
   const unit = bytes >= 1024 ** 3 ? 3 : bytes >= 1024 ** 2 ? 2 : bytes >= 1024 ? 1 : 0;
   const amount = unit === 0 ? bytes : Math.ceil(bytes / 1024 ** unit * 100) / 100;
   return `${amount.toLocaleString("ru", { maximumFractionDigits: 2 })} ${["Б", "КиБ", "МиБ", "ГиБ"][unit]}`;

@@ -1,5 +1,5 @@
 import { BlockIntegrityError, type BlockProcessor, type ReceivedBlock } from "./BlockProcessor";
-import type { BlockSource, Checkpoint, E1Breadcrumb, OpenStorage, StorageBreadcrumb, StorageCommand, StorageResponse, StorageSnapshot } from "./opfsMessages";
+import type { ExportProgress, BlockSource, Checkpoint, E1Breadcrumb, OpenStorage, StorageBreadcrumb, StorageCommand, StorageResponse, StorageSnapshot } from "./opfsMessages";
 import { e1 } from "../perf/e1";
 
 export class OpfsStorage {
@@ -8,8 +8,9 @@ export class OpfsStorage {
   private nextId = 0;
   private closed = false;
 
-  constructor(private readonly onCommit: (checkpoint: Checkpoint) => void) {
-    this.worker.onmessage = ({ data }: MessageEvent<StorageResponse | StorageBreadcrumb>) => {
+  constructor(private readonly onCommit: (checkpoint: Checkpoint) => void, onProgress?: (value: ExportProgress) => void) {
+    this.worker.onmessage = ({ data }: MessageEvent<StorageResponse | StorageBreadcrumb | { exportProgress: ExportProgress }>) => {
+      if ("exportProgress" in data) return onProgress?.(data.exportProgress);
       if ("e1" in data) {
         this.recordE1(data.e1);
         return;
@@ -31,10 +32,10 @@ export class OpfsStorage {
     return this.send({ kind: "rememberSource", fingerprint });
   }
 
-  processor(source: BlockSource): BlockProcessor {
+  processor(source: BlockSource, senderId?: string): BlockProcessor {
     return { process: async (block: ReceivedBlock, signal: AbortSignal) => {
       signal.throwIfAborted();
-      const checkpoint = await this.send<Checkpoint>({ kind: "commit", block, source });
+      const checkpoint = await this.send<Checkpoint>({ kind: "commit", block, source, senderId });
       this.onCommit(checkpoint);
       signal.throwIfAborted();
     } };

@@ -78,6 +78,82 @@ OBSERVE = """() => {
 }"""
 
 
+TRACK_PROGRESS = """() => {
+  const copies = window.copies = {};
+  const passes = window.copyPasses = {};
+  window.finishedEffects = 0;
+  window.setInterval(() => {
+    const glowing = [...document.querySelectorAll('.track .aura')].filter(a => Number(getComputedStyle(a).opacity) > .05);
+    if (glowing.length) window.finishedEffects++;
+  }, 100);
+  new MutationObserver(() => {
+    for (const bar of document.querySelectorAll('[data-testid=copy-progress][data-http]')) {
+      const meter = bar.querySelector('.track');
+      if (meter.dataset.inputs) window.peerActivity = true;
+      if (meter.dataset.httpActive === 'true') window.httpActivity = true;
+      const {peer,http,p2p} = bar.dataset;
+      const {phase, processed} = bar.dataset;
+      if (phase) {
+        const values = (passes[peer] ??= {})[phase] ??= [];
+        if (values.at(-1) !== Number(processed)) values.push(Number(processed));
+      }
+      const samples = copies[peer] ??= {};
+      const key = Number(http)+Number(p2p);
+      samples[key] ??= performance.timeOrigin+performance.now();
+    }
+  }).observe(document.querySelector('#diagram'), {subtree:true,attributes:true,childList:true});
+}"""
+
+
+def verify_progress(pages, observed, size):
+    samples = {}
+    for slot, page in pages.items():
+        page.wait_for_function("""n => document.querySelectorAll(
+            '[data-testid=copy-progress][data-stage=completed]').length === n""", arg=len(pages), timeout=10000)
+        samples[slot] = page.evaluate('copies')
+        passes = page.evaluate('copyPasses')
+        for peer, phases in passes.items():
+            for phase, values in phases.items():
+                assert phase in ('assembly', 'verification')
+                assert values == sorted(values) and 0 <= values[0] <= values[-1] <= size
+        # A short pass may be coalesced by SignalR before another browser renders it.
+        if size >= 288 * MIB and len(pages) == 3:
+            for peer in pages:
+                assert set(passes.get(peer, {})) == {'assembly', 'verification'}, (slot, peer)
+        observed[slot]['copyPasses'] = passes
+        expect(page.locator('.copyStatus[data-ink="6"]')).to_have_count(len(pages))
+        bars = page.get_by_test_id('copy-progress').evaluate_all("""nodes => nodes.map(bar => ({
+            peer:bar.dataset.peer, http:Number(bar.dataset.http), p2p:Number(bar.dataset.p2p),
+            contributions:[...bar.querySelectorAll('[data-bytes]')].map(n=>Number(n.dataset.bytes)).sort()
+        }))""")
+        assert len(bars) == len(pages)
+        for bar in bars:
+            other = observed[bar['peer']]
+            http = sum(min(BLOCK, size-index*BLOCK) for index in other['httpBlocks'])
+            sent = {}
+            for entry in other['receipts']:
+                sender = entry['sender']
+                sent[sender] = sent.get(sender, 0) + entry['end']-entry['start']+1
+            assert bar['http'] == http and bar['p2p'] == size-http
+            assert sorted(bar['contributions']) == sorted(sent.values())
+        observed[slot]['copyBars'] = bars
+        page.locator('#diagram').scroll_into_view_if_needed()
+        print(f'{slot}: copy totals match, checking glow', flush=True)
+        page.wait_for_function('finishedEffects > 0', timeout=5000)
+        observed[slot]['effects'] = page.evaluate('''() => ({
+            http: !!window.httpActivity, peer: !!window.peerActivity, glow: finishedEffects > 0
+        })''')
+        assert observed[slot]['effects']['http']
+        if len(pages) > 1:
+            assert observed[slot]['effects']['peer']
+    for slot, local in samples.items():
+        delays = [round(remote[slot][n]-t, 2) for n, t in local[slot].items()
+                  for other, remote in samples.items() if slot != other and n in remote.get(slot, {}) and 0 < int(n) < size]
+        if len(pages) > 1:
+            assert delays, 'No intermediate progress samples shared'
+            observed[slot]['displayDelayMs'] = dict(count=len(delays), maximum=max(delays))
+
+
 def archive(path, mib):
     with zipfile.ZipFile(path, 'w') as package, package.open(
             'fixture.bin', 'w', force_zip64=mib * MIB >= zipfile.ZIP64_LIMIT) as item:
@@ -355,6 +431,9 @@ def trial(args, work, source, expected, mode):
             stage = 'create room'
             a = pages['A']
             a.goto(origin)
+            a.locator('[name=name], .calls .own').first.wait_for()
+            if not a.locator('[name=name]').count():
+                a.get_by_role('button', name='Своя ссылка').first.click()
             a.locator('[name=name]').fill('A')
             reference = '0' * 64 if mode == 'wrong-reference' else expected
             a.locator('[name=reference]').fill(reference)
@@ -381,13 +460,81 @@ def trial(args, work, source, expected, mode):
                 choose_file(page, browsers[slot], work / f'profile-{slot}', files[slot])
                 page.locator('[name=source]').fill(f'http://127.0.0.1:{server.server_port}{urls[slot]}')
                 page.evaluate(OBSERVE)
+                if args.check_progress:
+                    page.evaluate(TRACK_PROGRESS)
                 page.get_by_role('button', name='Проверить место').click()
                 page.get_by_role('button', name='Начать загрузку').click()
+                if args.check_progress:
+                    page.locator('#diagram').scroll_into_view_if_needed()
+
+            if args.check_progress and mode == 'swarm':
+                stage = 'switch room views without leaving'
+                a.get_by_role('button', name='Моя копия', exact=True).click()
+                expect(a.get_by_test_id('copy-progress')).to_have_count(1)
+                a.locator('#day').click()
+                a.locator('.hdrKey').click()
+                a.locator('dialog [data-range=hdr]').click()
+                a.keyboard.press('Escape')
+                a.keyboard.press('1')
+                expect(a.get_by_test_id('copy-progress')).to_have_count(3)
+                a.locator('#day').click()
+                a.wait_for_function("document.querySelector('.track').dataset.progress > .04")
+                a.evaluate('window.scrollTo(0,0)')
+                a.wait_for_timeout(450)
+                track = a.locator('.track canvas').first
+                first = track.evaluate('canvas => canvas.toDataURL()')
+                a.wait_for_timeout(250)
+                assert first != track.evaluate('canvas => canvas.toDataURL()'), 'Gauge did not animate'
+                stage = 'animated source and copy signals'
+                a.wait_for_function("""() => {
+                    const canvas = document.querySelector('#diagram .paths');
+                    if (!document.querySelector('.track[data-http-active=true]')) return false;
+                    const rect = canvas.getBoundingClientRect();
+                    const scale = canvas.width / rect.width;
+                    const bounds = selector => document.querySelector(selector).getBoundingClientRect();
+                    const sample = (start, end) => {
+                        const x = Math.round((bounds(start).right - rect.left) * scale);
+                        const width = Math.round((bounds(end).left - rect.left) * scale) - x;
+                        if (width <= 0) return 0;
+                        const pixels = canvas.getContext('2d').getImageData(x, 0, width, canvas.height).data;
+                        let alpha = 0;
+                        for (let i = 3; i < pixels.length; i += 4) alpha += pixels[i];
+                        return alpha;
+                    };
+                    const next = [sample('.orbit', '.avatar'), sample('.peer', '.track')];
+                    if (!next.every(Boolean)) return false;
+                    window.signalSample ??= next;
+                    return next.every((value,i) => value !== window.signalSample[i]);
+                }""", polling=125, timeout=10000)
+                if args.design_preview:
+                    args.design_preview.mkdir(parents=True, exist_ok=True)
+                    for width, height in [(1366, 768), (390, 844)]:
+                        a.set_viewport_size(dict(width=width, height=height))
+                        a.wait_for_timeout(650)
+                        a.screenshot(path=args.design_preview / f'room-{width}.png',
+                                     mask=[a.locator('input, textarea')], mask_color='#111620')
+                    a.set_viewport_size(dict(width=1366, height=768))
+                a.locator('.user').nth(1).click()
+                a.wait_for_timeout(250)
+                a.keyboard.press('Escape')
+                a.locator('.hdrKey').click()
+                a.locator('dialog [data-range=sdr]').click()
+                a.keyboard.press('Escape')
+                a.locator('#diagram').scroll_into_view_if_needed()
 
             if mode == 'wrong-reference':
                 stage = 'wrong reference aborts staged export'
                 message = f'Failed · SHA-256 собранного файла {expected} расходится с ожидаемым.'
                 expect(a.get_by_role('alert')).to_have_text(message, timeout=60_000)
+                if args.check_progress:
+                    a.locator('.copyStatus[data-ink="1"]').click()
+                    expect(a.locator('.copyDetail:popover-open')).to_contain_text('SHA-256')
+                    a.keyboard.press('Escape')
+                    a.locator('.downloadDetails summary').click()
+                    a.get_by_role('button', name='Как читать карту блоков').click()
+                    expect(a.locator('#blockHelp')).to_be_visible()
+                    a.keyboard.press('Escape')
+                    expect(a.locator('#blockHelp')).to_be_hidden()
                 size = files['A'].stat().st_size
                 assert size == 0, 'Unverified bytes reached the final file'
                 return dict(mode=mode, size=source.stat().st_size, browsers=versions, expectedSha256=expected,
@@ -423,6 +570,16 @@ def trial(args, work, source, expected, mode):
                           for route in page.get_by_test_id('peer-route').all()}
                 timeline = page.evaluate('testTimeline')
                 receipts = list(timeline.pop('receipts').values())
+                toggle = page.locator('.downloadDetails summary')
+                if args.check_progress or toggle.count():
+                    expect(toggle).to_have_text('Подробности загрузки')
+                    expect(page.locator('.cells')).to_be_hidden()
+                    expect(page.locator('.receipts')).to_be_hidden()
+                    expect(page.get_by_test_id('copy-eta')).to_be_visible()
+                    toggle.click()
+                    expect(page.locator('.cells')).to_be_visible()
+                    if receipts:
+                        expect(page.locator('.receipts')).to_be_visible()
                 http_blocks = []
                 blocks = page.locator('.cells [title$=" · HTTP"]')
                 while True:
@@ -431,11 +588,19 @@ def trial(args, work, source, expected, mode):
                     if not advance.count() or not advance.is_enabled():
                         break
                     advance.click()
+                if toggle.count():
+                    toggle.click()
+                    expect(page.locator('.cells')).to_be_hidden()
+                    expect(page.locator('.receipts')).to_be_hidden()
+                    expect(page.get_by_test_id('file-digest')).to_be_visible()
                 observed[slot] = dict(joined=joined[slot], timeline=timeline, receipts=receipts,
                                       routes=routes, httpBlocks=http_blocks)
                 if mode == 'mixed':
                     observed[slot]['rtcStats'] = page.evaluate(STATS)
 
+            if args.check_progress:
+                stage = 'cross-check receiver progress'
+                verify_progress(pages, observed, source.stat().st_size)
             stage = 'independent file and network checks'
             digests, handoffs, recovery, totals = validate_ranges(source, expected, files, observed, requests, browser_http, mode)
             if mode == 'mixed':
@@ -490,6 +655,8 @@ def main():
     parser.add_argument('--postgres-port', type=int, default=55432)
     parser.add_argument('--settings', type=Path)
     parser.add_argument('--turn-url', default='turn:127.0.0.1:53478?transport=tcp')
+    parser.add_argument('--design-preview', type=Path)
+    parser.add_argument('--check-progress', action='store_true')
     parser.add_argument('--measure-resources', action='store_true')
     parser.add_argument('--evidence', type=Path, required=True)
     args = parser.parse_args()

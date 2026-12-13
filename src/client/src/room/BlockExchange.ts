@@ -16,7 +16,7 @@ type Exchange = {
   receiving: Set<number>;
   blocksChanged: Pulse;
   range(index: number): Range;
-  events: { received(receipt: PeerReceipt): void };
+  events: { received(receipt: PeerReceipt): void; activity(sender: string, active: boolean): void };
   session: RoomConnection;
   recovery: BlockRecovery;
   signal: AbortSignal;
@@ -25,7 +25,7 @@ type Exchange = {
 export async function exchangeBlocks({ peer, member, blocks }: RoomPeer, exchange: Exchange) {
   const { storage, known, receiving, range, events, session, blocksChanged, recovery } = exchange;
   const signal = AbortSignal.any([exchange.signal, peer.signal]);
-  const p2p = storage.processor("P2P");
+  const p2p = storage.processor("P2P", member.id);
   let pending: number | undefined;
   let detach: (() => void) | undefined;
   function release() {
@@ -37,6 +37,7 @@ export async function exchangeBlocks({ peer, member, blocks }: RoomPeer, exchang
     const channel = await blocks.wait(signal);
     const wanted = new Set<number>();
     await channel.ready({
+      receiving: active => events.activity(member.id, active),
       range: (index, sha256) => {
         const bounds = range(index);
         const expected = recovery.expected(index, member.id, sha256);
@@ -108,6 +109,7 @@ export async function exchangeBlocks({ peer, member, blocks }: RoomPeer, exchang
   } catch (error) {
     if (!signal.aborted) peer.close(error instanceof Error ? error : undefined);
   } finally {
+    events.activity(member.id, false);
     detach?.();
     release();
   }

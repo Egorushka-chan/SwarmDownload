@@ -95,6 +95,10 @@ internal sealed class RoomHub(RoomCoordinator coordinator, RoomAccess access, II
     public Task CancelWork() => Reply(async () =>
         await Broadcast(await coordinator.CancelWork(Member, Cancellation)));
 
+    /// <summary>Publishes the receiving browser's current copy and active inputs.</summary>
+    public Task ReportProgress(CopyProgress progress) => Reply(async () =>
+        await Broadcast(await coordinator.ReportProgress(Member, progress, Cancellation)));
+
     /// <summary>Reports the completed file's SHA-256 for comparison.</summary>
     public Task ReportDigest(string sha256) => Reply(async () =>
         await Broadcast(await coordinator.ReportDigest(Member, sha256, Cancellation)));

@@ -195,6 +195,7 @@ def run(args, work, profiles):
             expect(page.get_by_role("heading", name="Verified")).to_be_visible(timeout=180_000)
             expect(page.get_by_test_id("file-digest")).to_have_text(expected)
             assert file_digest(files[slot]) == expected
+        pages["C"].locator(".downloadDetails summary").click()
         expect(pages["C"].get_by_test_id("peer-receipt").first).to_be_visible()
 
         invitation, _ = create_room(pages["C"], ORIGIN, settings["ROOM_OWNER_KEY"], "0" * 64)

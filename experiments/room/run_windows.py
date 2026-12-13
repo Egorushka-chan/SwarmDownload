@@ -171,6 +171,7 @@ def trial(args, work):
             a, b = pages["A"], pages["B"]
             stage = "create room with owner key"
             a.goto(origin)
+            a.get_by_role('button', name='Своя ссылка').first.click()
             a.locator("[name=name]").fill("Владелец A")
             a.locator("[name=reference]").fill(EXPECTED)
             a.locator("[name=key]").fill(secrets.token_hex(24))
@@ -184,8 +185,8 @@ def trial(args, work):
             b.goto(invite.input_value())
             b.locator("[name=name]").fill("Участник B")
             b.get_by_role("button", name="Войти в комнату").click()
-            expect(b.get_by_role("region", name="Участники комнаты").get_by_text("Владелец A")).to_be_visible()
-            expect(a.get_by_role("region", name="Участники комнаты").get_by_text("Участник B")).to_be_visible()
+            expect(b.get_by_role("region", name="Участники комнаты").locator(".peer").get_by_text("Владелец A")).to_be_visible()
+            expect(a.get_by_role("region", name="Участники комнаты").locator(".peer").get_by_text("Участник B")).to_be_visible()
 
             for token, slot in tokens.items():
                 stage = f"choose output in real save dialog {slot}"

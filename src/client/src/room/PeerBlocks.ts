@@ -15,6 +15,7 @@ type Control =
 type Incoming = { index: number; block: ReceivedBlock; received: number; firstFrame: number };
 type Receiver = {
   range(index: number, sha256: string): { start: number; length: number; sha256: string } | "skip" | "busy";
+  receiving(active: boolean): void;
   commit(block: ReceivedBlock, index: number): Promise<boolean>;
   want(index: number): boolean;
 };
@@ -152,7 +153,10 @@ export class PeerBlocks {
       }
     } else if (data instanceof ArrayBuffer && this.incoming && this.receiver) {
       const incoming = this.incoming;
-      if (incoming.received === 0) incoming.firstFrame = performance.now();
+      if (incoming.received === 0) {
+        incoming.firstFrame = performance.now();
+        this.receiver.receiving(true);
+      }
       const { block, received, index } = incoming;
       const length = block.bytes.length;
       const next = received + data.byteLength;
@@ -160,6 +164,7 @@ export class PeerBlocks {
       block.bytes.set(new Uint8Array(data), received);
       incoming.received = next;
       if (next === length) {
+        this.receiver.receiving(false);
         e1.span("dc.assemble", this.label, incoming.firstFrame, performance.now(), index);
         const tCommit = performance.now();
         const accepted = await this.receiver.commit(block, index);

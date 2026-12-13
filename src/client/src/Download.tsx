@@ -1,14 +1,19 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, type ReactNode, useState, type FormEvent } from "react";
 import type { Checkpoint } from "./blocks/opfsMessages";
 import { SourceAccessError } from "./blocks/httpRange";
 import { estimateStorage, type StorageEstimate } from "./blocks/storageEstimate";
 import { CopyDiagnostics, SpacePreview } from "./DownloadSupport";
 import { displayError, type DownloadErrorCode, type DownloadStage, type ErrorStage,
   type Participant, type RoomConnection, type RoomSnapshot } from "./room/RoomConnection";
-import { routeName, type Route } from "./room/PeerConnection";
+import {routeName, type Route} from "./room/PeerConnection";
 import { transfer } from "./room/transfer";
 import type { PeerReceipt } from "./room/BlockExchange";
 import { DownloadRates } from "./room/DownloadRates";
+
+import type { ExportProgress } from "./blocks/opfsMessages";
+import { copyProgress, type CopyProgress } from "./room/CopyProgress";
+import { Flow } from "./design/Flow";
+import { Hero } from "./design/Shell";
 
 type Picker = Window & { showSaveFilePicker?: (options: { suggestedName: string }) => Promise<FileSystemFileHandle> };
 
@@ -23,22 +28,6 @@ export function readInvitation() {
   return id && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id) ? id : null;
 }
 
-export function Participants({ room, participant, routes }: {
-  room: RoomSnapshot; participant: Participant; routes: ReadonlyMap<string, Route>;
-}) {
-  return <section className="panel" aria-label="Участники комнаты">
-    <div className="cardtop"><h2>Участники</h2><span className="counter">{room.participants.length}</span></div>
-    {room.participants.map(member => <div className="peer" key={member.id}>
-      <b className="avatar" aria-hidden="true">{Array.from(member.name)[0]}</b>
-      <div><strong>{member.name}</strong><small>{member.id === participant.id ? "Вы" : member.sourceVerified ? "Источник проверен" : "Источник ожидает проверки"}</small>
-        <small data-testid="member-http-speed" data-peer={member.slot} data-rate={member.httpBytesPerSecond ?? undefined}>
-          HTTP · {formatRate(member.httpBytesPerSecond)}
-        </small></div>
-      {member.id !== participant.id && <PeerRoute slot={member.slot} route={routes.get(member.id)}/>}
-    </div>)}
-  </section>;
-}
-
 function formatRate(rate: number | null) {
   return rate === null ? "Оценка…" : `${(rate / 1024 ** 2).toLocaleString("ru", { maximumFractionDigits: 2 })} МиБ/с`;
 }
@@ -49,13 +38,8 @@ function formatEta(seconds: number) {
   return minutes ? `${minutes} мин ${total % 60} с` : `${total} с`;
 }
 
-function PeerRoute({ slot, route }: { slot: string; route?: Route }) {
-  return <code data-testid="peer-route" data-peer={slot} data-local-candidate={route?.local}
-    data-remote-candidate={route?.remote} data-protocol={route?.protocol}
-    data-relay-protocol={route?.relayProtocol ?? undefined}>{route ? routeName(route) : "Соединение…"}</code>;
-}
-
-export function Download({ session, room, participant, disconnected }: {
+export function Download({ session, room, participant, disconnected, routes, children }: {
+  routes: ReadonlyMap<string, Route>; children: ReactNode;
   session: RoomConnection; room: RoomSnapshot; participant: Participant; disconnected: boolean;
 }) {
   const [output, setOutput] = useState<FileSystemFileHandle | null>(null);
@@ -84,9 +68,23 @@ export function Download({ session, room, participant, disconnected }: {
     room.reference ? "Verified" : peersWithDigest.length > 0 ? "Consistent" : "Ожидается сверка копий");
   const aggregate = room.participants.reduce((sum, member) => sum + (member.httpBytesPerSecond ?? 0), 0);
   const size = room.source?.size ?? 0;
-  const tail = size % room.blockSize;
-  const savedBytes = checkpoints.size * room.blockSize -
-    (tail && checkpoints.has(count - 1) ? room.blockSize - tail : 0);
+  const [inputs,setInputs] = useState(new Set<string>());
+  const [exportProgress, setExportProgress] = useState<ExportProgress>();
+  const issue: CopyProgress["issue"] = sourceError ? "source" : !error ? undefined :
+    error.includes("SHA-256") || errorCode === "BLOCK_INTEGRITY" ? "integrity" :
+    errorCode === "SOURCE_ACCESS" || errorCode === "SOURCE_CHECK_FAILED" ? "source" :
+    errorCode === "SAVE_FAILED" || errorCode === "STORAGE_CHECK_FAILED" ? "storage" : "transfer";
+  const totals = useMemo(() => {
+    if (!count || !size || stage === "preflight" || stage === "ready") return null;
+    return copyProgress(checkpoints, size, room.blockSize, inputs, error ? "failed" : stage);
+  }, [checkpoints, count, size, room.blockSize, inputs, stage, error]);
+  const progress = useMemo(() => totals && {
+    ...totals, ...(totals.stage === "saving" ? exportProgress : {}), issue
+  }, [totals, exportProgress, issue]);
+  useEffect(() => {
+    if (progress && participant.sourceVerified) session.reportProgress(progress);
+  }, [progress, participant.sourceVerified, session]);
+  const savedBytes = progress ? progress.httpBytes + progress.peerBytes : 0;
   const remaining = Math.max(0, size - savedBytes);
   const eta = remaining > 0 && localRates.committed > 0 ? remaining / localRates.committed : null;
   const firstVisibleBlock = mapPage * 256;
@@ -164,8 +162,10 @@ export function Download({ session, room, participant, disconnected }: {
     setSourceError("");
     setBlockErrors([]);
     setBusy(true);
+    setInputs(new Set());
     setCheckpoints(new Map());
     setReceipts([]);
+    setExportProgress(undefined);
     setCount(0);
     setMapPage(0);
     rates.current = new DownloadRates();
@@ -173,7 +173,7 @@ export function Download({ session, room, participant, disconnected }: {
     let transferStage: ErrorStage = "checking-source";
     try {
       setResult(await transfer(session, room, participant, url, output, {
-        status: setStatus, layout: setCount,
+        status: setStatus, layout: setCount, exportProgress: setExportProgress,
         stage: next => { transferStage = next; setStage(next); },
         replacement: submit => setReplaceSource(() => submit),
         sourceError: failure => {
@@ -188,6 +188,13 @@ export function Download({ session, room, participant, disconnected }: {
           if (bytes > 0) rates.current?.add(bytes, entry.source === "P2P");
           setCheckpoints(previous => new Map(previous).set(entry.index, entry));
         },
+        activity: (sender, active) => setInputs(previous => {
+          if (previous.has(sender) === active) return previous;
+          const next = new Set(previous);
+          if (active) next.add(sender);
+          else next.delete(sender);
+          return next;
+        }),
         received: entry => setReceipts(previous => previous.some(receipt => receipt.index === entry.index)
           ? previous : [...previous.slice(-63), entry])
       }));
@@ -207,7 +214,12 @@ export function Download({ session, room, participant, disconnected }: {
   }
 
   return <>
-    <section className="panel">
+    <Hero title={output?.name ?? "Комната загрузки"}/>
+    {disconnected && <p data-testid="coordinator-offline">Связь с координатором прервана. Выполняется переподключение.</p>}
+    <Flow room={room} participant={participant} local={progress} localError={error || sourceError} routes={routes} offline={disconnected}
+      status={status} aggregate={formatRate(aggregate)}>{children}</Flow>
+    <div className="columns">
+    <section className="configFile">
       <h2>Источник и файл сохранения</h2>
       <form onSubmit={start}>
         <label>Прямая ссылка на файл
@@ -235,45 +247,64 @@ export function Download({ session, room, participant, disconnected }: {
         data-start={start} data-end={end} data-attempts={2}>
         Failed · SHA-256 блока {start}–{end} не совпал дважды. Автоматические запросы прекращены.
       </p>)}
-      {status && <p role="status">{status}</p>}
+
       {job && <p data-testid="http-assignment" data-first-block={job.firstBlock} data-end-block={job.endBlock}>
         HTTP · блоки {job.firstBlock}–{job.endBlock - 1}{job.stopRequested && " · передача остатка"}
       </p>}
       <CopyDiagnostics ids={session.diagnostics} stage={stage} disconnected={disconnected}
         code={resultLabel === "Failed" ? "PEER_DIGEST_MISMATCH" : errorCode}/>
     </section>
-    {count > 0 && <section className="mapcard result">
-      <div className="cardtop"><h2>Карта блоков</h2><span className="counter">{checkpoints.size} / {count}</span></div>
+    {count > 0 && <div className="result">
       <p>HTTP комнаты · <span data-testid="room-http-speed" data-rate={aggregate}>{formatRate(aggregate)}</span>
         {" · "}P2P входящая · <span data-testid="incoming-p2p-speed" data-rate={localRates.peer}>{formatRate(localRates.peer)}</span></p>
       <p data-testid="copy-eta" data-seconds={eta ?? undefined}>{result ? "Копия готова" : remaining === 0 && busy
         ? "Проверка и сохранение копии" : eta === null ? "Ожидание оценки времени" : `До готовности копии · ≈ ${formatEta(eta)}`}</p>
-      <div className="cells" aria-label="Источники блоков">
-        {Array.from({ length: Math.min(count - firstVisibleBlock, 256) }, (_, position) => {
-          const index = firstVisibleBlock + position;
-          const label = checkpoints.get(index)?.source ?? "Ожидает";
-          return <span key={index} className={`cell s${label === "HTTP" ? 0 : label === "P2P" ? 1 : 2}`}
-            title={`Блок ${index} · ${label}`}/>;
-        })}
-      </div>
-      <div className="legend">{["HTTP", "P2P", "Ожидает"].map((label, index) =>
-        <span key={label}><i className={`s${index}`}/>{label}</span>)}</div>
-      {count > 256 && <div>
-        <button type="button" disabled={mapPage === 0} onClick={() => setMapPage(mapPage - 1)}>Предыдущие блоки</button>
-        <span> Блоки {firstVisibleBlock}–{Math.min(count, firstVisibleBlock + 256) - 1} </span>
-        <button type="button" disabled={firstVisibleBlock + 256 >= count} onClick={() => setMapPage(mapPage + 1)}>Следующие блоки</button>
-      </div>}
-      <progress aria-label="Сохранённые блоки" value={checkpoints.size} max={count}/>
-    </section>}
-    {receipts.length > 0 && <section className="panel result">
-      <h2>Получено через DataChannel</h2>
-      <ul className="receipts">{receipts.map(entry => <li key={entry.index} data-testid="peer-receipt"
-        data-block={entry.index} data-start={entry.start} data-end={entry.end} data-sha256={entry.sha256} data-peer={entry.peer}
-        data-local-candidate={entry.route?.local} data-remote-candidate={entry.route?.remote}
-        data-protocol={entry.route?.protocol} data-relay-protocol={entry.route?.relayProtocol ?? undefined}>
-        Блок {entry.index} · байты {entry.start}–{entry.end} · {entry.route ? routeName(entry.route) : "WebRTC"}
-      </li>)}</ul>
-    </section>}
+      <details className="downloadDetails">
+        <summary>Подробности загрузки</summary>
+        <section className="mapcard">
+          <div className="cardtop">
+            <div className="inline">
+              <h2>Карта блоков</h2>
+              <button type="button" className="mapHelp" popoverTarget="blockHelp" aria-label="Как читать карту блоков">?</button>
+            </div>
+            <span className="counter">{checkpoints.size} / {count}</span>
+          </div>
+          <div id="blockHelp" popover="auto">
+            <strong>Как читать карту блоков</strong>
+            <p>Каждый квадрат — часть вашего файла. Блоки идут слева направо, строка за строкой. Счётчик показывает, сколько блоков проверено и записано из общего числа.</p>
+            <p>Синие блоки скачаны с сервера по HTTP, фиолетовые получены от участников по P2P. Серые ещё ожидают записи.</p>
+            <p>Когда все блоки на месте, браузер проверяет SHA-256 и сохраняет файл. Дождитесь сообщения «Файл сохранён».</p>
+            <button type="button" popoverTarget="blockHelp" popoverTargetAction="hide">Понятно</button>
+          </div>
+          <div className="cells" aria-label="Источники блоков">
+            {Array.from({ length: Math.min(count - firstVisibleBlock, 256) }, (_, position) => {
+              const index = firstVisibleBlock + position;
+              const label = checkpoints.get(index)?.source ?? "Ожидает";
+              return <span key={index} className={`cell s${label === "HTTP" ? 0 : label === "P2P" ? 1 : 2}`}
+                title={`Блок ${index} · ${label}`}/>;
+            })}
+          </div>
+          <div className="legend">{["HTTP", "P2P", "Ожидает"].map((label, index) =>
+            <span key={label}><i className={`s${index}`}/>{label}</span>)}</div>
+          {count > 256 && <div>
+            <button type="button" disabled={mapPage === 0} onClick={() => setMapPage(mapPage - 1)}>Предыдущие блоки</button>
+            <span> Блоки {firstVisibleBlock}–{Math.min(count, firstVisibleBlock + 256) - 1} </span>
+            <button type="button" disabled={firstVisibleBlock + 256 >= count} onClick={() => setMapPage(mapPage + 1)}>Следующие блоки</button>
+          </div>}
+          <progress aria-label="Сохранённые блоки" value={checkpoints.size} max={count}/>
+        </section>
+        {receipts.length > 0 && <section className="panel result">
+          <h2>Получено через DataChannel</h2>
+          <ul className="receipts">{receipts.map(entry => <li key={entry.index} data-testid="peer-receipt"
+            data-block={entry.index} data-start={entry.start} data-end={entry.end} data-sha256={entry.sha256} data-peer={entry.peer}
+            data-local-candidate={entry.route?.local} data-remote-candidate={entry.route?.remote}
+            data-protocol={entry.route?.protocol} data-relay-protocol={entry.route?.relayProtocol ?? undefined}>
+            Блок {entry.index} · байты {entry.start}–{entry.end} · {entry.route ? routeName(entry.route) : "WebRTC"}
+          </li>)}</ul>
+        </section>}
+      </details>
+    </div>}
+    </div>
     {result && <section className="panel result">
       <h2>{resultLabel}</h2>
       {room.reference && <p>SHA-256 сохранённого файла совпадает с эталоном.</p>}

@@ -1,13 +1,15 @@
 import type { ReceivedBlock } from "./BlockProcessor";
 
+export type ExportProgress = { phase: "assembly" | "verification"; processed: number };
+
 export type BlockSource = "HTTP" | "P2P";
-export type Checkpoint = { index: number; sha256: string; source: BlockSource };
+export type Checkpoint = { index: number; sha256: string; source: BlockSource; senderId?: string };
 export type OpenStorage = { room: string; size: number; blockSize: number };
 export type StorageSnapshot = { checkpoints: Checkpoint[]; sourceFingerprint: string };
 export type StorageCommand =
   | { kind: "open"; settings: OpenStorage }
   | { kind: "rememberSource"; fingerprint: string }
-  | { kind: "commit"; block: ReceivedBlock; source: BlockSource }
+  | { kind: "commit"; block: ReceivedBlock; source: BlockSource; senderId?: string }
   | { kind: "read"; index: number }
   | { kind: "export"; output: FileSystemFileHandle; reference: string | null };
 

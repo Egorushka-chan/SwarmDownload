@@ -1,0 +1,64 @@
+#diagram.live .copyBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px;
+  align-content: center;
+  align-items: center;
+  gap: 5px 16px;
+  padding-block: 8px;
+}
+.live .barLine { display: block; min-width: 0; margin: 0; }
+.live .barCaption { flex-direction: row; flex-wrap: nowrap; align-items: center; }
+.live .barCaption .percent { position: static; color: var(--fg); }
+.copyStats, .copyStats .breakdown, .copyStats .bySender {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: baseline;
+  position: static;
+  min-width: 0;
+  width: auto;
+  gap: 3px 14px;
+}
+.copyStats .breakdown > span { gap: 6px; }
+.copyStats .bySender { font-size: 12px; gap: 2px 8px; min-height: 0; }
+.copyStats .bySender span + span::before { content: "·"; margin-right: 8px; color: var(--quiet); }
+.live .copyStatus {
+  grid-area: 1 / 2 / 4 / 3;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--ice);
+  border-radius: 12px;
+  padding-block: 5px;
+}
+.copyStatus:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.copyStatus small { color: inherit; font-size: 12px; line-height: 1.15; }
+.copyStatus .copyDial { display: grid; place-items: center; width: 44px; aspect-ratio: 1; }
+.copyDial > * { grid-area: 1 / 1; }
+.copyDial > svg { width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke: currentColor; stroke-width: 2.5; }
+.copyDial .glyph { font-size: 17px; }
+.live .copyStatus[data-ink="1"] { color: var(--coral); }
+.live .copyStatus[data-ink="2"] { color: var(--gold); }
+.live .copyStatus[data-ink="5"] { color: var(--p2p); }
+.live .copyStatus[data-ink="6"] { color: #54edd0; }
+[data-theme=light] .live .copyStatus[data-ink="6"] { color: #007561; }
+.copyDetail {
+  margin: auto;
+  width: min(360px, 90vw);
+  padding: 22px;
+  background: var(--raised);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+}
+.copyDetail p { margin: 12px 0; line-height: 1.45; }
+@media (max-width: 760px) {
+  #diagram.live .copyBar { grid-template-columns: minmax(0, 1fr) 64px; gap: 4px 6px; }
+  .live .barCaption, .live .copyStats { grid-column: 1 / -1; }
+  .live .copyStatus { grid-row: 2; gap: 2px; padding: 0; }
+  .copyStatus .copyDial { width: 30px; }
+  .copyDial .glyph { font-size: 13px; }
+  .copyStatus small, .copyStats .bySender { font-size: 10px; }
+  .copyStats, .copyStats .breakdown { gap: 3px 9px; }
+  .copyStats .breakdown > span { gap: 4px; }
+  .copyStats .breakdown b::before { display: none; }
+}

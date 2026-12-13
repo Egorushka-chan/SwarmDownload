@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 import { blockCount, blockHash, blockRange, sha256Pattern } from "./layout";
-import type { BlockSource, Checkpoint, OpenStorage, StorageCommand, StorageRequest, StorageResponse } from "./opfsMessages";
+import type { ExportProgress, BlockSource, Checkpoint, OpenStorage, StorageCommand, StorageRequest, StorageResponse } from "./opfsMessages";
 import { BlockIntegrityError, type ReceivedBlock } from "./BlockProcessor";
 import { createSha256 } from "./streamHash";
 
@@ -64,7 +64,7 @@ class OpfsFile {
     }
   }
 
-  async commit(block: ReceivedBlock, source: BlockSource) {
+  async commit(block: ReceivedBlock, source: BlockSource, senderId?: string) {
     const t0 = performance.now();
     const index = block.offset / this.settings.blockSize;
     const { start, length } = this.range(index);
@@ -84,7 +84,7 @@ class OpfsFile {
     this.payload.flush();
     const t3 = performance.now();
 
-    const checkpoint = { index, sha256: block.expectedSha256, source };
+    const checkpoint = { index, sha256: block.expectedSha256, source, senderId };
     const journal = [...this.blocks.values(), checkpoint];
     const writable = await this.mapFile.createWritable();
     try {
@@ -114,10 +114,12 @@ class OpfsFile {
     const digest = await createSha256();
     let expected = "";
     let digestMs = 0;
+    const assembled = reportPass("assembly", this.settings.size);
     const verified = this.stream().pipeThrough(new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({
       transform(bytes, controller) {
         const started = performance.now();
         digest.update(bytes);
+        assembled(bytes.length);
         digestMs += performance.now() - started;
         controller.enqueue(bytes);
       },
@@ -135,7 +137,7 @@ class OpfsFile {
     if (saved.size !== this.settings.size)
       throw new Error("Failed · Длина или SHA-256 сохранённого файла расходится с проверенной копией.");
     const hashStarted = performance.now();
-    const verifiedAgain = await hashStream(saved.stream());
+    const verifiedAgain = await hashStream(saved.stream(), reportPass("verification", saved.size));
     const hashEnded = performance.now();
     if (verifiedAgain !== expected)
       throw new Error("Failed · Длина или SHA-256 сохранённого файла расходится с проверенной копией.");
@@ -175,7 +177,20 @@ class OpfsFile {
   }
 }
 
-async function hashStream(stream: ReadableStream<Uint8Array>) {
+function reportPass(phase: ExportProgress["phase"], size: number) {
+  let processed = 0, last = -Infinity;
+  function advance(bytes: number) {
+    processed += bytes;
+    const now = performance.now();
+    if (processed < size && now - last < 150) return;
+    last = now;
+    worker.postMessage({ exportProgress: { phase, processed } });
+  }
+  advance(0);
+  return advance;
+}
+
+async function hashStream(stream: ReadableStream<Uint8Array>, advance: (bytes: number) => void) {
   const digest = await createSha256();
   const reader = stream.getReader();
   try {
@@ -183,6 +198,7 @@ async function hashStream(stream: ReadableStream<Uint8Array>) {
       const { done, value } = await reader.read();
       if (done) return digest.digestHex();
       digest.update(value);
+      advance(value.length);
     }
   } finally {
     reader.releaseLock();
@@ -199,7 +215,7 @@ async function execute(command: StorageCommand) {
   if (!storage) throw new Error("Хранилище ещё не открыто.");
   switch (command.kind) {
     case "rememberSource": return storage.rememberSource(command.fingerprint);
-    case "commit": return storage.commit(command.block, command.source);
+    case "commit": return storage.commit(command.block, command.source, command.senderId);
     case "read": return storage.read(command.index);
     case "export": return storage.export(command.output, command.reference);
   }

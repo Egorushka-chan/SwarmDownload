@@ -28,16 +28,18 @@ export async function fetchBlock(
 
 export async function fetchRange(
   url: string, first: number, endBlock: number, size: number, blockSize: number, signal: AbortSignal,
-  commit: (bytes: Uint8Array<ArrayBuffer>, index: number, speed: number) => Promise<boolean>
+  commit: (bytes: Uint8Array<ArrayBuffer>, index: number, speed: number) => Promise<boolean>,
+  activity?: (active: boolean) => void
 ) {
   const start = blockRange(first, size, blockSize).start;
   const end = blockRange(endBlock - 1, size, blockSize).end;
   const started = performance.now();
   const { body } = await openRange(url, { start, end }, signal, size);
+  activity?.(true);
   await readBlocks(body, start, end, blockSize, (bytes, offset) => {
     const speed = (offset + bytes.length - start) * 1000 / Math.max(1, performance.now() - started);
     return commit(bytes, offset / blockSize, speed);
-  });
+  }).finally(() => activity?.(false));
 }
 
 async function openRange(url: string, request: { start: number; end: number }, signal: AbortSignal, knownSize?: number) {

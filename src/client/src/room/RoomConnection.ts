@@ -1,3 +1,4 @@
+import type { CopyProgress } from "./CopyProgress";
 import { HubConnectionBuilder, type HubConnection } from "@microsoft/signalr";
 import type { Slot, SourceLayout } from "../blocks/layout";
 import { PeerConnection, type PeerSignal, type Route } from "./PeerConnection";
@@ -6,7 +7,7 @@ import { Latch } from "./latch";
 
 export type Participant = {
   id: string; name: string; slot: Slot; sourceVerified: boolean; digest: string | null;
-  httpBytesPerSecond: number | null;
+  httpBytesPerSecond: number | null; progress?: CopyProgress | null;
 };
 export type RangeLease = { id: string; participantId: string; firstBlock: number; endBlock: number; stopRequested: boolean };
 export type RoomSnapshot = {
@@ -52,6 +53,8 @@ export class RoomConnection {
   private readonly peerListeners = new Set<(peer: RoomPeer) => void>();
   private readonly roomListeners = new Set<() => void>();
   private readonly signals: { from: string; signal: PeerSignal }[] = [];
+  private progress?: CopyProgress;
+  private publishing = false;
   private closed = false;
   private connected = false;
   private reconnecting = false;
@@ -180,6 +183,25 @@ export class RoomConnection {
     return this.workCall(() => this.hub.invoke<void>("ReportDigest", digest));
   }
 
+  // Keep only the newest snapshot while SignalR is busy. UI updates never delay a block ACK.
+  reportProgress(progress: CopyProgress) {
+    this.progress = progress;
+    if (this.connected && !this.publishing) void this.publishProgress();
+  }
+
+  private async publishProgress() {
+    this.publishing = true;
+    try {
+      while (this.connected && this.progress && !this.closed) {
+        const sent = this.progress;
+        await this.hub.invoke("ReportProgress", sent);
+        if (sent === this.progress) break;
+      }
+    } catch {
+      // Resume republishes the full state. Older servers still support the transfer.
+    } finally { this.publishing = false; }
+  }
+
   reportDownloadError(stage: ErrorStage, code: DownloadErrorCode) {
     if (this.connected) void this.hub.invoke("ReportDownloadError", stage, code).catch(() => undefined);
   }
@@ -239,6 +261,7 @@ export class RoomConnection {
         this.replay = undefined;
         this.update(latest);
         this.events.transport(true);
+        if (this.progress) this.reportProgress(this.progress);
         return;
       } catch {
         this.replay = undefined;

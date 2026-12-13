@@ -23,6 +23,7 @@ from run_ranges_windows import (
 
 def create_room(page, origin, owner, reference=None, test_key=False):
     page.goto(origin)
+    page.get_by_role('button', name='Своя ссылка').first.click()
     page.locator('[name=name]').fill('A')
     key = page.locator('[name=key]')
     button = page.get_by_role('button', name='Создать комнату')
@@ -56,7 +57,7 @@ def join_room(page, owner_page, invitation, slot, test_name=False):
     name = page.locator('[name=name]')
     enter = page.get_by_role('button', name='Войти в комнату')
     display_name = f'Участник {slot}'
-    member = owner_page.get_by_role('region', name='Участники комнаты').get_by_text(display_name, exact=True)
+    member = owner_page.get_by_role('region', name='Участники комнаты').locator('.peer').get_by_text(display_name, exact=True)
     if test_name:
         enter.click()
         assert name.evaluate('(input) => input.validity.valueMissing')

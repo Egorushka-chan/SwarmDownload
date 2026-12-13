@@ -5,4 +5,4 @@ namespace SwarmDownload.Application.Rooms.Admissions;
 /// file hash.
 /// </summary>
 public sealed record Participant(Guid Id, string Name, string Slot, bool SourceVerified, string? Digest = null,
-    double? HttpBytesPerSecond = null);
+    double? HttpBytesPerSecond = null, CopyProgress? Progress = null);

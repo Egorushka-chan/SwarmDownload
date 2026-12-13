@@ -275,6 +275,15 @@ public sealed class RoomCoordinator(IRoomStore store, TimeProvider clock, IRange
     public Task<RoomUpdate> CancelWork(Membership member, CancellationToken cancellation) =>
         ChangeWork(member, (room, id, source) => room.Work.Leave(id, source), cancellation);
 
+    public Task<RoomUpdate> ReportProgress(Membership member, CopyProgress progress, CancellationToken cancellation) =>
+        ChangeWork(member, (room, id, source) =>
+        {
+            progress.Validate(id, source.Size);
+            int index = room.Members.FindIndex(entry => entry.ConnectionId == member.ConnectionId);
+            var entry = room.Members[index];
+            room.Members[index] = entry with { Participant = entry.Participant with { Progress = progress } };
+        }, cancellation);
+
     public Task<RoomUpdate> ReportDigest(Membership member, string sha256, CancellationToken cancellation)
     {
         sha256 = CheckHash(sha256);

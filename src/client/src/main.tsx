@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
-import { Download, invitation, Participants, readInvitation } from "./Download";
+import { Download, invitation, readInvitation } from "./Download";
 import { ServiceStatus } from "./ServiceStatus";
 import type { Route } from "./room/PeerConnection";
 import { displayError, RoomConnection, type RoomSnapshot } from "./room/RoomConnection";
+import { Landing } from "./design/Landing";
+import { Footer, Header, Hero } from "./design/Shell";
+import "./design/hdr.css";
 import "./style.css";
 
 function App() {
@@ -58,7 +61,8 @@ function App() {
       connection.close();
       session.current = null;
     } finally {
-      if (!invite) (form.elements.namedItem("key") as HTMLInputElement).value = "";
+      const key = form.elements.namedItem("key") as HTMLInputElement | null;
+      if (key) key.value = "";
       setBusy(false);
     }
   }
@@ -72,26 +76,24 @@ function App() {
     }
   }
 
-  return <div className="shell">
-    <aside><div className="brand"><span className="mark" aria-hidden="true"><i/><i/><i/></span>SwarmDownload</div></aside>
-    <main>
-      <header><span>SwarmDownload <b>/</b> {title}</span>{room && <a href={location.pathname}>В начало</a>}</header>
-      <article>
-        <div className="intro"><h1>{title}</h1></div>
+  if (!invite && !invalid && location.search !== "?create") return <Landing/>;
+  return <>
+    <div id="app">
+      <Header/>
+      <main className="frame workspace">
         {error && <p role="alert">{error}</p>}
-        {room && participant && session.current ? <>
-          <div className="columns">
-            <Download session={session.current} room={room} participant={participant} disconnected={disconnected}/>
-            <Participants room={room} participant={participant} routes={routes}/>
-          </div>
-          <section className="invite">
-            <h2>Приглашение</h2>
-            <input aria-label="Ссылка-приглашение" readOnly value={invitation(room.id)} onFocus={event => event.target.select()}/>
-            <button type="button" onClick={() => void copyInvite(room.id)}>{copied ? "Скопировано" : "Копировать"}</button>
-            {disconnected && <p data-testid="coordinator-offline">Связь с координатором прервана. Выполняется переподключение.</p>}
-          </section>
-        </> : invalid ? <p>Попросите владельца прислать полную ссылку.</p> :
-          <section className="panel entry">
+        {room && participant && session.current ?
+          <Download session={session.current} room={room} participant={participant} disconnected={disconnected} routes={routes}>
+            <section className="invite">
+              <h2>Приглашение</h2>
+              <input aria-label="Ссылка-приглашение" readOnly value={invitation(room.id)} onFocus={event => event.target.select()}/>
+              <button type="button" onClick={() => void copyInvite(room.id)}>{copied ? "Скопировано" : "Копировать"}</button>
+            </section>
+          </Download> : <>
+          <Hero title={title}/>
+          {invalid ? <p>Попросите владельца прислать полную ссылку.</p> :
+          <section className="entry">
+            <p>{invite ? "Выберите имя, которое увидят участники." : "Для создания нужен ключ владельца. Ссылку на файл вы вставите в комнате."}</p>
             <form onSubmit={enter}>
               <label>Отображаемое имя<input name="name" autoComplete="off" required maxLength={48}/></label>
               {!invite && <>
@@ -103,11 +105,13 @@ function App() {
               <button className="primary" disabled={busy}>{invite ? "Войти в комнату" : "Создать комнату"}</button>
             </form>
           </section>}
-      </article>
-    </main>
-  </div>;
+        </>}
+      </main>
+    </div>
+    <Footer room={!!room}/>
+  </>;
 }
 
 createRoot(document.getElementById("root")!).render(
-  location.search === "?status" ? <main><h1>SwarmDownload</h1><ServiceStatus/></main> : <App/>
+  location.search === "?status" ? <main className="frame"><h1>SwarmDownload</h1><ServiceStatus/></main> : <App/>
 );

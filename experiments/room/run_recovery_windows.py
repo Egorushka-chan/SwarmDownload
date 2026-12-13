@@ -141,6 +141,8 @@ def verify_deadline(args, launch_app, app, a, b, c, origin, invitation, room, ow
 
     def open_form(page, target):
         page.goto(target)
+        if target == origin:
+            page.get_by_role("button", name="Своя ссылка").first.click()
         page.locator('[name=name]').fill('A')
 
     leaving = datetime.now(timezone.utc)
@@ -313,6 +315,7 @@ def trial(args, mode, work):
                 page.on('websocket', on_socket)
             a, b, c = (pages[slot] for slot in 'ABC')
             a.goto(origin)
+            a.get_by_role('button', name='Своя ссылка').first.click()
             a.locator('[name=name]').fill('A')
             a.locator('[name=reference]').fill(expected)
             a.locator('[name=key]').fill(owner)

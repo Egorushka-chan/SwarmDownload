@@ -2,7 +2,7 @@ import { fetchBlock, fetchRange, SourceAccessError } from "../blocks/httpRange";
 import { blockCount, blockHash, blockRange, type SourceLayout } from "../blocks/layout";
 import { OpfsStorage } from "../blocks/OpfsStorage";
 import { BlockIntegrityError } from "../blocks/BlockProcessor";
-import type { Checkpoint } from "../blocks/opfsMessages";
+import type { Checkpoint, ExportProgress } from "../blocks/opfsMessages";
 import { exchangeBlocks, type PeerReceipt } from "./BlockExchange";
 import { BlockRecovery } from "./BlockRecovery";
 import { e1 } from "../perf/e1";
@@ -12,8 +12,10 @@ import { RangeRevoked, type ErrorStage, type Participant, type RoomConnection, t
 export type TransferEvents = {
   status(message: string): void;
   stage(stage: ErrorStage): void;
+  exportProgress?(value: ExportProgress): void;
   layout(count: number): void;
   checkpoint(checkpoint: Checkpoint, newlySavedBytes: number): void;
+  activity(sender: string, active: boolean): void;
   received(receipt: PeerReceipt): void;
   replacement(submit: ((url: string) => void) | null): void;
   sourceError(error: unknown): void;
@@ -57,7 +59,7 @@ export async function transfer(
     blocksChanged.notify();
     workChanged.notify();
   };
-  const storage = new OpfsStorage(record);
+  const storage = new OpfsStorage(record, events.exportProgress);
   const stopRoomListener = session.onRoom(() => workChanged.notify());
   let stopExchange: (() => void) | undefined;
   let startedWork = false;
@@ -187,7 +189,7 @@ export async function transfer(
             const stop = await session.commitHttp(job.id, index, rate);
             e1.span("http.rpc", "http", tRpc, performance.now(), index);
             return !stop || index + 1 === job.endBlock;
-          });
+          }, active => events.activity("HTTP", active));
           finishedLease = job.id;
           await session.endWork(job.id);
         } catch (error) {

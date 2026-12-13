@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SwarmDownload — Демо</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="frame">
+        <button class="brand" id="home" aria-label="SwarmDownload, на главную">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path
+              d="M3 9 15 21Q18 24 21 21L33 9M6 19l9 9q3 3 6 0l9-9M12 5l6 6 6-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="4"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            /></svg
+          >SwarmDownload
+        </button>
+        <div class="links">
+          <b class="demoBadge">Демо</b
+          ><button class="plain" id="info" aria-label="Как это работает" data-icon="help">Как это работает</button
+          ><button class="hdrKey" data-display aria-haspopup="dialog" aria-controls="displayDialog">HDR</button
+          ><button class="round" id="theme"></button>
+        </div>
+      </header>
+      <main>
+        <section class="hero frame">
+          <canvas id="art" aria-hidden="true"></canvas>
+
+          <div id="room">
+            <div class="headline">
+              <button id="back" class="round" data-icon="back" title="На главную" aria-label="На главную"></button>
+              <h1 tabindex="-1"></h1>
+            </div>
+            <div class="actions">
+              <button id="pause" class="btn primary"></button
+              ><button id="reset" data-icon="reset" class="btn">Сбросить</button
+              ><button class="btn" id="skip" data-icon="skip">К финалу</button>
+            </div>
+          </div>
+        </section>
+        <section class="panel frame" aria-label="Схема загрузки">
+          <div class="toolbar">
+            <div class="meta">
+              <span class="inline" data-icon="file"><strong id="stage"></strong></span><span id="amount"></span>
+            </div>
+            <div id="inspect"></div>
+            <div>
+              <button id="quick" data-settings data-icon="adjust" aria-label="Перейти к настройкам сессии">
+                <span id="quickCount"></span>
+              </button>
+            </div>
+          </div>
+          <div id="diagram">
+            <canvas id="network" aria-hidden="true"></canvas>
+            <div id="source">
+              <div class="orbit" data-icon="server"></div>
+              <b>Источник</b><small>HTTP</small>
+            </div>
+            <div id="people" role="group" aria-label="Выделить путь участника"></div>
+            <div id="meters"></div>
+          </div>
+        </section>
+        <section class="frame" id="settings" aria-labelledby="settingTitle">
+          <div class="settingHead">
+            <h2 id="settingTitle" tabindex="-1">Настройки сессии</h2>
+            <div class="viewControls" id="viewControls">
+            <div role="group" id="viewMode" class="switch" aria-label="Что показывать на схеме" aria-describedby="viewHint">
+              <button id="all" aria-pressed="true" data-icon="people" aria-keyshortcuts="1">Вся комната</button>
+
+              <button id="mine" aria-pressed="false" data-icon="laptop" aria-keyshortcuts="2">Моя копия</button>
+            </div>
+            <button type="button" class="round viewHelp" popovertarget="viewHint" aria-label="Что показывают режимы просмотра">?</button>
+          </div>
+          <button id="fold" aria-expanded="true" aria-controls="config viewControls">
+              <span>Свернуть</span><i data-icon="chevron"></i>
+            </button>
+          </div>
+          <div id="viewHint" popover="auto">
+            <strong>Режимы просмотра</strong>
+            <p>«Вся комната» показывает отдельную полосу загрузки для каждого участника.</p>
+            <p>«Моя копия» показывает только ваш файл и вклад других участников.</p>
+            <button type="button" class="small" popovertarget="viewHint" popovertargetaction="hide">Понятно</button>
+          </div>
+          <div id="config">
+            <div class="option members">
+              <h3 data-icon="people">Состав комнаты</h3>
+              <div class="controls" role="group" aria-label="Число участников">
+                <button class="round" id="remove" data-icon="minus" aria-label="Отключить участника"></button
+                ><span id="count" aria-live="polite"></span
+                ><button class="round" id="add" data-icon="add" aria-label="Добавить участника"></button>
+                <button class="small" id="jump">Сразу 10</button>
+              </div>
+              <p id="teamHint">От 1 до 10 участников</p>
+            </div>
+            <div class="option bandwidth">
+              <h3><label for="cap" data-icon="throttle">Лимит HTTP</label></h3>
+              <div class="band">
+                <input
+                  id="cap"
+                  type="range"
+                  min="1"
+                  max="25"
+                  value="25"
+                  step="1"
+                  aria-describedby="capHint"
+                /><output for="cap" id="capValue"></output>
+              </div>
+              <p id="capHint">Скорость с сервера на участника</p>
+            </div>
+            <div class="option exchange">
+              <h3 data-icon="relay" id="p2pName">Обмен P2P</h3>
+              <button
+                id="relay"
+                role="switch"
+                aria-checked="true"
+                aria-labelledby="p2pName"
+                aria-describedby="relayHint"
+              >
+                <i></i><span>Включён</span>
+              </button>
+              <p id="relayHint">Блоки от участников и сервера</p>
+            </div>
+            <div class="option invite">
+              <h3><label for="invite" data-icon="link">Ссылка для приглашения</label><b>Демо</b></h3>
+              <div class="inviteLink">
+                <input
+                  id="invite"
+                  value="https://swarm.example/demo/4F8K"
+                  readonly
+                  spellcheck="false"
+                  aria-describedby="inviteHint"
+                /><button
+                  id="copyInvite"
+                  title="Скопировать пример ссылки"
+                  aria-label="Скопировать пример ссылки"
+                  data-icon="copy"
+                ></button>
+              </div>
+              <p id="inviteHint" role="status">Пример без подключения к комнате</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer id="bottom">
+      <div class="footContent">
+        <div class="footMain">
+          <div class="footBrand">
+            <button class="brand up" aria-label="SwarmDownload, наверх">
+              <svg viewBox="0 0 36 36" aria-hidden="true">
+                <path
+                  d="M3 9 15 21Q18 24 21 21L33 9M6 19l9 9q3 3 6 0l9-9M12 5l6 6 6-6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                /></svg
+              >SwarmDownload
+            </button>
+            <p>Совместная загрузка файлов прямо в браузере.</p>
+            <svg class="threads" viewBox="0 0 310 50" aria-hidden="true"></svg>
+          </div>
+          <nav class="footList forRoom" aria-label="В комнате">
+            <h3>Сессия</h3>
+            <button class="up">Ход загрузки</button><button data-settings>Настройки сессии</button
+            ><button id="footCopy">Скопировать пример ссылки</button>
+          </nav>
+          <nav class="footList" aria-label="Справка">
+            <h3>Помощь</h3>
+            <button class="forRoom" data-dialog="about">Как устроена комната</button>
+            <button class="forRoom" data-dialog="params">Управление загрузкой</button>
+            <button data-dialog="keysHelp">Горячие клавиши</button>
+          </nav>
+          <nav class="footList" aria-label="О прототипе">
+            <h3>Информация</h3>
+            <button data-dialog="project">О прототипе</button>
+            <button data-dialog="privacy">Конфиденциальность</button>
+          </nav>
+          <button class="up round" data-icon="arrUp" aria-label="Наверх" title="Наверх"></button>
+        </div>
+        <div class="footBase">
+          <span>© 2026 SwarmDownload</span>
+          <div class="footRange">
+            <div class="rangeSwitch" role="group" aria-label="Режим экрана">
+              <button data-range="auto" aria-pressed="true">Авто</button
+              ><button data-range="sdr" aria-pressed="false">SDR</button
+              ><button data-range="hdr" aria-pressed="false">HDR</button>
+            </div>
+            <button data-display aria-haspopup="dialog" aria-controls="displayDialog" data-icon="adjust">
+              <span id="footOutput">SDR · sRGB</span>
+            </button>
+          </div>
+          <span class="inline" data-icon="offline">Демо · симуляция</span>
+        </div>
+      </div>
+    </footer>
+    <dialog id="displayDialog" aria-labelledby="rangeTitle">
+      <div class="row">
+        <h2 id="rangeTitle">Свет и цвет</h2>
+        <button class="round close" aria-label="Закрыть" data-icon="close"></button>
+      </div>
+      <div class="rangeSwitch" role="group" aria-label="Режим экрана">
+        <button data-range="auto" aria-pressed="true">Авто</button
+        ><button data-range="sdr" aria-pressed="false">SDR</button
+        ><button data-range="hdr" aria-pressed="false">HDR</button>
+      </div>
+      <div class="rangeStatus"><b id="rangeNow"></b><span id="capability"></span></div>
+      <p id="rangeInfo" role="status"></p>
+      <div class="gainLine">
+        <label for="hdrLevel">Интенсивность HDR</label><output id="levelValue" for="hdrLevel"></output>
+      </div>
+      <input type="range" min="10" max="100" step="5" value="65" id="hdrLevel" aria-describedby="rangeAbout" />
+      <p id="rangeAbout">
+        HDR подсвечивает узлы, сигналы, волну и частицы в полосах. Display P3 расширяет палитру сети, волны и
+        загрузок на совместимых экранах. Текст и фон остаются в SDR.
+      </p>
+      <p id="saveWarning" hidden>Браузер заблокировал сохранение. Выбор действует до закрытия страницы.</p>
+      <button class="btn primary close">Готово</button>
+    </dialog>
+    <dialog id="project" aria-labelledby="projectTitle">
+      <div class="row">
+        <h2 id="projectTitle">О прототипе</h2>
+        <button class="round close" aria-label="Закрыть" data-icon="close"></button>
+      </div>
+      <p>
+        SwarmDownload показывает, как группа может скачать один файл и обменяться его частями в браузере. В демо
+        участвуют от одного до десяти человек.
+      </p>
+      <p>
+        Сеть на главной странице — интерактивная иллюстрация. В комнате симулятор рассчитывает передачу 200 блоков
+        по 16 МиБ, сборку и проверку каждой копии. Реальных загрузок нет.
+      </p>
+      <button class="btn primary close">Понятно</button>
+    </dialog>
+    <dialog id="privacy" aria-labelledby="privacyTitle">
+      <div class="row">
+        <h2 id="privacyTitle">Конфиденциальность</h2>
+        <button class="round close" aria-label="Закрыть" data-icon="close"></button>
+      </div>
+      <p>Это симуляция без загрузки файлов и соединения с комнатой.</p>
+      <p>
+        Режим экрана и интенсивность HDR сохраняются в этом браузере. Для локального файла используется хранилище
+        браузера, для сайта — cookie на один год.
+      </p>
+      <p>
+        В буфер обмена по вашей команде попадает только демонстрационный адрес приглашения. Введённой вами ссылки в
+        нём нет.
+      </p>
+      <button class="btn primary close">Закрыть</button>
+    </dialog>
+    <dialog id="keysHelp" aria-labelledby="keysTitle">
+      <div class="row">
+        <h2 id="keysTitle">Горячие клавиши</h2>
+        <button class="round close" aria-label="Закрыть" data-icon="close"></button>
+      </div>
+      <dl>
+        <dt>Tab</dt>
+        <dd>Перейти к следующему элементу</dd>
+        <dt>Enter</dt>
+        <dd>Нажать выбранную кнопку</dd>
+        <dt>Esc</dt>
+        <dd>Закрыть окно или снять выделение</dd>
+        <dt>1 / 2</dt>
+        <dd>В комнате переключиться между всеми участниками и своей копией</dd>
+        <dt>← / →</dt>
+        <dd>Изменить выбранный лимит HTTP</dd>
+      </dl>
+      <button class="btn primary close">Понятно</button>
+    </dialog>
+    <dialog id="params" aria-labelledby="paramsTitle">
+      <div class="row">
+        <h2 id="paramsTitle">Управление загрузкой</h2>
+        <button class="round close" aria-label="Закрыть" data-icon="close"></button>
+      </div>
+      <p>
+        До начала сборки можно менять состав комнаты. Если участник выходит, полученные от него блоки сохраняются.
+      </p>
+      <p>
+        Лимит HTTP ограничивает скорость загрузки с сервера у каждого участника. Сдвиньте ползунок вправо до конца,
+        чтобы убрать ограничение.
+      </p>
+      <p>
+        При отключении P2P каждый получает недостающие блоки с сервера. Уже доставленные блоки остаются в копии.
+        Сброс начинает ту же сессию заново с выбранными настройками.
+      </p>
+      <button class="btn primary close">Понятно</button>
+    </dialog>
+    <dialog id="about" aria-labelledby="helpTitle">
+      <div class="row">
+        <h2 id="helpTitle">Как это работает</h2>
+        <button class="round close" aria-label="Закрыть" data-icon="close"></button>
+      </div>
+      <ol>
+        <li>
+          Сервер раздаёт разные части файла по HTTP. У каждого своя ссылка. Браузеры обмениваются полученными
+          блоками по P2P.
+        </li>
+        <li>
+          Вся комната — по одной полосе на человека. Синяя часть получена с сервера, фиолетовая — от соседей. Каждый
+          блок учитывается в копии только один раз.
+        </li>
+        <li>
+          Нажмите на имя. Линии ведут только к тем, кто сейчас получает блок от выбранного участника. После доставки
+          в полосе остаётся цветной след. Блоки сгруппированы по отправителю. Повторный клик или Esc снимает
+          выделение.
+        </li>
+        <li>
+          В «Моей копии» видно, сколько данных передал вам каждый сосед. Выбор ракурса находится в настройках
+          сессии. Также можно нажать 1 или 2.
+        </li>
+        <li>
+          После 200 блоков начинается сборка. Снаружи полосы вспыхивает свет, затем браузер завершает проверку
+          копии.
+        </li>
+      </ol>
+      <p>Автономное демо для 1–10 участников. Файл не скачивается, все числа и этапы моделируются.</p>
+      <button class="btn primary close">Понятно</button>
+    </dialog>
+    <div id="status" class="sr" role="status"></div>
+    <script type="module" src="/src/design/demo.js"></script>
+  </body>
+</html>
